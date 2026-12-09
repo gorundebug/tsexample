@@ -20,9 +20,12 @@ export class ScheduledWorkflowPause implements DelayFunction<string> {
 }
 
 /** Construct ScheduledWorkflowPause once while the service graph is initialized. */
+export class ScheduledWorkflowPauseDependencies {}
+
 export async function makeScheduledWorkflowPause(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ScheduledWorkflowPauseDependencies | undefined,
 ): Promise<ScheduledWorkflowPause> {
   void context;
   void environment;

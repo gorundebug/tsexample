@@ -16,9 +16,12 @@ export class AdvanceCycleAnalytics implements MapFunction<AnalyticsEvent, Analyt
 }
 
 /** Construct AdvanceCycleAnalytics asynchronously while the service graph is initialized. */
+export class AdvanceCycleAnalyticsDependencies {}
+
 export async function makeAdvanceCycleAnalytics(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: AdvanceCycleAnalyticsDependencies | undefined,
 ): Promise<AdvanceCycleAnalytics> {
   void context; void environment;
   return new AdvanceCycleAnalytics();

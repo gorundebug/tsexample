@@ -37,9 +37,12 @@ export class OrderProcessedEndpointSink implements KafkaSinkEndpointHandler<Orde
 }
 
 /** Construct OrderProcessedEndpointSink once while the service graph is initialized. */
+export class OrderProcessedEndpointSinkDependencies {}
+
 export async function makeOrderProcessedEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: OrderProcessedEndpointSinkDependencies | undefined,
 ): Promise<OrderProcessedEndpointSink> {
   return new OrderProcessedEndpointSink();
 }

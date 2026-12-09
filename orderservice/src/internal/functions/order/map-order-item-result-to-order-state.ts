@@ -24,9 +24,12 @@ export class MapOrderItemResultToOrderState implements MapFunction<OrderItemResu
 }
 
 /** Construct MapOrderItemResultToOrderState once while the service graph is initialized. */
+export class MapOrderItemResultToOrderStateDependencies {}
+
 export async function makeMapOrderItemResultToOrderState(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: MapOrderItemResultToOrderStateDependencies | undefined,
 ): Promise<MapOrderItemResultToOrderState> {
   return new MapOrderItemResultToOrderState();
 }

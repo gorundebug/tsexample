@@ -16,9 +16,12 @@ export class LocalScheduleSource implements ScheduleEndpointFunction<string> {
 }
 
 /** Construct LocalScheduleSource once while the service graph is initialized. */
+export class LocalScheduleSourceDependencies {}
+
 export async function makeLocalScheduleSource(
   _context: MessageContext,
-  _environment: RuntimeEnvironment
+  _environment: RuntimeEnvironment,
+  _dependencies: LocalScheduleSourceDependencies | undefined,
 ): Promise<LocalScheduleSource> {
   return new LocalScheduleSource();
 }

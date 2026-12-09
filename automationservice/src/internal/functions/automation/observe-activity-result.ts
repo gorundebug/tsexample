@@ -16,9 +16,12 @@ export class ObserveActivityResult implements MapFunction<string, string> {
 }
 
 /** Construct ObserveActivityResult once while the service graph is initialized. */
+export class ObserveActivityResultDependencies {}
+
 export async function makeObserveActivityResult(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ObserveActivityResultDependencies | undefined,
 ): Promise<ObserveActivityResult> {
   void context;
   void environment;

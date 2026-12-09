@@ -19,9 +19,12 @@ export class ProcessOrderItems implements FlatMapFunction<Order, OrderItem> {
 }
 
 /** Construct ProcessOrderItems once while the service graph is initialized. */
+export class ProcessOrderItemsDependencies {}
+
 export async function makeProcessOrderItems(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: ProcessOrderItemsDependencies | undefined,
 ): Promise<ProcessOrderItems> {
   return new ProcessOrderItems();
 }

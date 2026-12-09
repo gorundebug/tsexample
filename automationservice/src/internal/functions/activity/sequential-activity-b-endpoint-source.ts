@@ -21,9 +21,12 @@ export class SequentialActivityBEndpointSource implements TemporalEndpointHandle
 }
 
 /** Construct SequentialActivityBEndpointSource once while the service graph is initialized. */
+export class SequentialActivityBEndpointSourceDependencies {}
+
 export async function makeSequentialActivityBEndpointSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: SequentialActivityBEndpointSourceDependencies | undefined,
 ): Promise<SequentialActivityBEndpointSource> {
   return new SequentialActivityBEndpointSource();
 }

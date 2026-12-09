@@ -18,9 +18,12 @@ export class ProcessScheduledActivity implements MapFunction<string, string> {
 }
 
 /** Construct ProcessScheduledActivity once while the service graph is initialized. */
+export class ProcessScheduledActivityDependencies {}
+
 export async function makeProcessScheduledActivity(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ProcessScheduledActivityDependencies | undefined,
 ): Promise<ProcessScheduledActivity> {
   void context;
   void environment;

@@ -43,9 +43,12 @@ export class AnalyticsPaymentsSource implements DataProducer<AnalyticsEvent>, Cu
 }
 
 /** Construct AnalyticsPaymentsSource asynchronously while the service graph is initialized. */
+export class AnalyticsPaymentsSourceDependencies {}
+
 export async function makeAnalyticsPaymentsSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: AnalyticsPaymentsSourceDependencies | undefined,
 ): Promise<AnalyticsPaymentsSource> {
   return new AnalyticsPaymentsSource();
 }

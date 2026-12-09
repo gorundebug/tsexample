@@ -16,9 +16,12 @@ export class KeyPaymentsForJoin implements KeyByFunction<AnalyticsEvent, string,
 }
 
 /** Construct KeyPaymentsForJoin asynchronously while the service graph is initialized. */
+export class KeyPaymentsForJoinDependencies {}
+
 export async function makeKeyPaymentsForJoin(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: KeyPaymentsForJoinDependencies | undefined,
 ): Promise<KeyPaymentsForJoin> {
   void context; void environment;
   return new KeyPaymentsForJoin();

@@ -79,9 +79,12 @@ export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<ProcessOrde
 }
 
 /** Construct ProcessOrderItemSink once while the service graph is initialized. */
+export class ProcessOrderItemSinkDependencies {}
+
 export async function makeProcessOrderItemSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: ProcessOrderItemSinkDependencies | undefined,
 ): Promise<ProcessOrderItemSink> {
   return new ProcessOrderItemSink();
 }

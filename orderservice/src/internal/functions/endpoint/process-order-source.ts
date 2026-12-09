@@ -143,9 +143,12 @@ function requestHeader(data: HandlerData, name: string): string | undefined {
 }
 
 /** Construct ProcessOrderSource once while the service graph is initialized. */
+export class ProcessOrderSourceDependencies {}
+
 export async function makeProcessOrderSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: ProcessOrderSourceDependencies | undefined,
 ): Promise<ProcessOrderSource> {
   return new ProcessOrderSource(5_000);
 }

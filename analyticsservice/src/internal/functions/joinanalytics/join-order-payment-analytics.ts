@@ -17,9 +17,12 @@ export class JoinOrderPaymentAnalytics implements JoinFunction<string, Analytics
 }
 
 /** Construct JoinOrderPaymentAnalytics asynchronously while the service graph is initialized. */
+export class JoinOrderPaymentAnalyticsDependencies {}
+
 export async function makeJoinOrderPaymentAnalytics(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: JoinOrderPaymentAnalyticsDependencies | undefined,
 ): Promise<JoinOrderPaymentAnalytics> {
   void context; void environment;
   return new JoinOrderPaymentAnalytics();

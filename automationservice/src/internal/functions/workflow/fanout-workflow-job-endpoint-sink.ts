@@ -23,9 +23,12 @@ export class FanoutWorkflowJobEndpointSink implements TemporalEndpointHandler<Fa
 }
 
 /** Construct FanoutWorkflowJobEndpointSink once while the service graph is initialized. */
+export class FanoutWorkflowJobEndpointSinkDependencies {}
+
 export async function makeFanoutWorkflowJobEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: FanoutWorkflowJobEndpointSinkDependencies | undefined,
 ): Promise<FanoutWorkflowJobEndpointSink> {
   return new FanoutWorkflowJobEndpointSink();
 }

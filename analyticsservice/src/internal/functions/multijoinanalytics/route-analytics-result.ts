@@ -20,9 +20,12 @@ export class RouteAnalyticsResult implements BuildSwitchFunction<AnalyticsResult
 }
 
 /** Construct RouteAnalyticsResult asynchronously while the service graph is initialized. */
+export class RouteAnalyticsResultDependencies {}
+
 export async function makeRouteAnalyticsResult(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: RouteAnalyticsResultDependencies | undefined,
 ): Promise<RouteAnalyticsResult> {
   void context; void environment;
   return new RouteAnalyticsResult();

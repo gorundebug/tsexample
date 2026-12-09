@@ -16,9 +16,12 @@ export class ObserveFanoutActivityB implements MapFunction<string, string> {
 }
 
 /** Construct ObserveFanoutActivityB once while the service graph is initialized. */
+export class ObserveFanoutActivityBDependencies {}
+
 export async function makeObserveFanoutActivityB(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ObserveFanoutActivityBDependencies | undefined,
 ): Promise<ObserveFanoutActivityB> {
   void context;
   void environment;

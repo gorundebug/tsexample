@@ -16,9 +16,12 @@ export class ProcessFanoutActivityB implements MapFunction<string, string> {
 }
 
 /** Construct ProcessFanoutActivityB once while the service graph is initialized. */
+export class ProcessFanoutActivityBDependencies {}
+
 export async function makeProcessFanoutActivityB(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ProcessFanoutActivityBDependencies | undefined,
 ): Promise<ProcessFanoutActivityB> {
   void context;
   void environment;

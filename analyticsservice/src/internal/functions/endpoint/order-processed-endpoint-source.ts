@@ -92,9 +92,12 @@ function requiredDate(value: Record<string, unknown>, name: string): Date {
 }
 
 /** Construct OrderProcessedEndpointSource once while the service graph is initialized. */
+export class OrderProcessedEndpointSourceDependencies {}
+
 export async function makeOrderProcessedEndpointSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: OrderProcessedEndpointSourceDependencies | undefined,
 ): Promise<OrderProcessedEndpointSource> {
   return new OrderProcessedEndpointSource();
 }

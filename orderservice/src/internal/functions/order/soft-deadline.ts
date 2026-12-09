@@ -21,9 +21,12 @@ export class SoftDeadline implements DelayFunction<Order> {
 }
 
 /** Construct SoftDeadline once while the service graph is initialized. */
+export class SoftDeadlineDependencies {}
+
 export async function makeSoftDeadline(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: SoftDeadlineDependencies | undefined,
 ): Promise<SoftDeadline> {
   return new SoftDeadline();
 }

@@ -23,9 +23,12 @@ export class ActivityJobEndpointSink implements TemporalEndpointHandler<Activity
 }
 
 /** Construct ActivityJobEndpointSink once while the service graph is initialized. */
+export class ActivityJobEndpointSinkDependencies {}
+
 export async function makeActivityJobEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: ActivityJobEndpointSinkDependencies | undefined,
 ): Promise<ActivityJobEndpointSink> {
   return new ActivityJobEndpointSink();
 }

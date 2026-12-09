@@ -46,9 +46,12 @@ export class GetInventoryItemData implements ProcessFunction<OrderItem, OrderIte
 }
 
 /** Construct GetInventoryItemData once while the service graph is initialized. */
+export class GetInventoryItemDataDependencies {}
+
 export async function makeGetInventoryItemData(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: GetInventoryItemDataDependencies | undefined,
 ): Promise<GetInventoryItemData> {
   return new GetInventoryItemData();
 }

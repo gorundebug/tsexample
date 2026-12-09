@@ -16,9 +16,12 @@ export class KeyPaymentsForMultiJoin implements KeyByFunction<AnalyticsEvent, st
 }
 
 /** Construct KeyPaymentsForMultiJoin asynchronously while the service graph is initialized. */
+export class KeyPaymentsForMultiJoinDependencies {}
+
 export async function makeKeyPaymentsForMultiJoin(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: KeyPaymentsForMultiJoinDependencies | undefined,
 ): Promise<KeyPaymentsForMultiJoin> {
   void context; void environment;
   return new KeyPaymentsForMultiJoin();

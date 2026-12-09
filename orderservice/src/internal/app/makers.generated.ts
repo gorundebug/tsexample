@@ -24,14 +24,14 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceMakers {
-  public orderProcessedEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSink> = makeOrderProcessedEndpointSink;
-  public processOrderItemSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSink> = makeProcessOrderItemSink;
-  public processOrderSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderSource> = makeProcessOrderSource;
-  public mapOrderItemResultToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapOrderItemResultToOrderState> = makeMapOrderItemResultToOrderState;
-  public mapToOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderProcessed> = makeMapToOrderProcessed;
-  public mapToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderState> = makeMapToOrderState;
-  public processOrderItems: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItems> = makeProcessOrderItems;
-  public softDeadline: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SoftDeadline> = makeSoftDeadline;
+  public orderProcessedEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSink> = (context, environment) => makeOrderProcessedEndpointSink(context, environment, undefined);
+  public processOrderItemSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSink> = (context, environment) => makeProcessOrderItemSink(context, environment, undefined);
+  public processOrderSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderSource> = (context, environment) => makeProcessOrderSource(context, environment, undefined);
+  public mapOrderItemResultToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapOrderItemResultToOrderState> = (context, environment) => makeMapOrderItemResultToOrderState(context, environment, undefined);
+  public mapToOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderProcessed> = (context, environment) => makeMapToOrderProcessed(context, environment, undefined);
+  public mapToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderState> = (context, environment) => makeMapToOrderState(context, environment, undefined);
+  public processOrderItems: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItems> = (context, environment) => makeProcessOrderItems(context, environment, undefined);
+  public softDeadline: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SoftDeadline> = (context, environment) => makeSoftDeadline(context, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);

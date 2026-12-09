@@ -27,9 +27,12 @@ export class HighValueAnalyticsSink implements CustomSinkEndpointHandler<HighVal
 }
 
 /** Construct HighValueAnalyticsSink asynchronously while the service graph is initialized. */
+export class HighValueAnalyticsSinkDependencies {}
+
 export async function makeHighValueAnalyticsSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: HighValueAnalyticsSinkDependencies | undefined,
 ): Promise<HighValueAnalyticsSink> {
   return new HighValueAnalyticsSink();
 }

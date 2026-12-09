@@ -16,9 +16,12 @@ export class ContinueCycleAnalytics implements FilterFunction<AnalyticsEvent> {
 }
 
 /** Construct ContinueCycleAnalytics asynchronously while the service graph is initialized. */
+export class ContinueCycleAnalyticsDependencies {}
+
 export async function makeContinueCycleAnalytics(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: ContinueCycleAnalyticsDependencies | undefined,
 ): Promise<ContinueCycleAnalytics> {
   void context; void environment;
   return new ContinueCycleAnalytics();

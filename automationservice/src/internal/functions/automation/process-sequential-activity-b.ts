@@ -16,9 +16,12 @@ export class ProcessSequentialActivityB implements MapFunction<string, string> {
 }
 
 /** Construct ProcessSequentialActivityB once while the service graph is initialized. */
+export class ProcessSequentialActivityBDependencies {}
+
 export async function makeProcessSequentialActivityB(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ProcessSequentialActivityBDependencies | undefined,
 ): Promise<ProcessSequentialActivityB> {
   void context;
   void environment;

@@ -23,9 +23,12 @@ export class SequentialActivityBEndpointSink implements TemporalEndpointHandler<
 }
 
 /** Construct SequentialActivityBEndpointSink once while the service graph is initialized. */
+export class SequentialActivityBEndpointSinkDependencies {}
+
 export async function makeSequentialActivityBEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: SequentialActivityBEndpointSinkDependencies | undefined,
 ): Promise<SequentialActivityBEndpointSink> {
   return new SequentialActivityBEndpointSink();
 }

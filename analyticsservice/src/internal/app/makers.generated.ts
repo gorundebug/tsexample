@@ -60,32 +60,32 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceMakers {
-  public countOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CountOrderProcessed> = makeCountOrderProcessed;
-  public analyticsScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsScheduleSource> = makeAnalyticsScheduleSource;
-  public advanceCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AdvanceCycleAnalytics> = makeAdvanceCycleAnalytics;
-  public completeCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CompleteCycleAnalytics> = makeCompleteCycleAnalytics;
-  public continueCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ContinueCycleAnalytics> = makeContinueCycleAnalytics;
-  public analyticsOrdersSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsOrdersSource> = makeAnalyticsOrdersSource;
-  public analyticsPaymentsSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsPaymentsSource> = makeAnalyticsPaymentsSource;
-  public analyticsShipmentsSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsShipmentsSource> = makeAnalyticsShipmentsSource;
-  public cycleAnalyticsInputSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CycleAnalyticsInputSource> = makeCycleAnalyticsInputSource;
-  public cycleAnalyticsResultSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CycleAnalyticsResultSink> = makeCycleAnalyticsResultSink;
-  public highValueAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<HighValueAnalyticsSink> = makeHighValueAnalyticsSink;
-  public joinedAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<JoinedAnalyticsSink> = makeJoinedAnalyticsSink;
-  public orderProcessedEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSource> = makeOrderProcessedEndpointSource;
-  public standardAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<StandardAnalyticsSink> = makeStandardAnalyticsSink;
-  public substreamAnalyticsInputSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SubstreamAnalyticsInputSource> = makeSubstreamAnalyticsInputSource;
-  public substreamAnalyticsResultSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SubstreamAnalyticsResultSink> = makeSubstreamAnalyticsResultSink;
-  public joinOrderPaymentAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<JoinOrderPaymentAnalytics> = makeJoinOrderPaymentAnalytics;
-  public keyOrdersForJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyOrdersForJoin> = makeKeyOrdersForJoin;
-  public keyPaymentsForJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyPaymentsForJoin> = makeKeyPaymentsForJoin;
-  public keyOrdersForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyOrdersForMultiJoin> = makeKeyOrdersForMultiJoin;
-  public keyPaymentsForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyPaymentsForMultiJoin> = makeKeyPaymentsForMultiJoin;
-  public keyShipmentsForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyShipmentsForMultiJoin> = makeKeyShipmentsForMultiJoin;
-  public multiJoinAnalyticsEvents: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MultiJoinAnalyticsEvents> = makeMultiJoinAnalyticsEvents;
-  public routeAnalyticsResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<RouteAnalyticsResult> = makeRouteAnalyticsResult;
-  public buildSubstreamAnalyticsResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<BuildSubstreamAnalyticsResult> = makeBuildSubstreamAnalyticsResult;
-  public invokeAnalyticsSubstream: (context: MessageContext, environment: RuntimeEnvironment) => Promise<InvokeAnalyticsSubstream> = makeInvokeAnalyticsSubstream;
+  public countOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CountOrderProcessed> = (context, environment) => makeCountOrderProcessed(context, environment, undefined);
+  public analyticsScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsScheduleSource> = (context, environment) => makeAnalyticsScheduleSource(context, environment, undefined);
+  public advanceCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AdvanceCycleAnalytics> = (context, environment) => makeAdvanceCycleAnalytics(context, environment, undefined);
+  public completeCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CompleteCycleAnalytics> = (context, environment) => makeCompleteCycleAnalytics(context, environment, undefined);
+  public continueCycleAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ContinueCycleAnalytics> = (context, environment) => makeContinueCycleAnalytics(context, environment, undefined);
+  public analyticsOrdersSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsOrdersSource> = (context, environment) => makeAnalyticsOrdersSource(context, environment, undefined);
+  public analyticsPaymentsSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsPaymentsSource> = (context, environment) => makeAnalyticsPaymentsSource(context, environment, undefined);
+  public analyticsShipmentsSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<AnalyticsShipmentsSource> = (context, environment) => makeAnalyticsShipmentsSource(context, environment, undefined);
+  public cycleAnalyticsInputSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CycleAnalyticsInputSource> = (context, environment) => makeCycleAnalyticsInputSource(context, environment, undefined);
+  public cycleAnalyticsResultSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<CycleAnalyticsResultSink> = (context, environment) => makeCycleAnalyticsResultSink(context, environment, undefined);
+  public highValueAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<HighValueAnalyticsSink> = (context, environment) => makeHighValueAnalyticsSink(context, environment, undefined);
+  public joinedAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<JoinedAnalyticsSink> = (context, environment) => makeJoinedAnalyticsSink(context, environment, undefined);
+  public orderProcessedEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSource> = (context, environment) => makeOrderProcessedEndpointSource(context, environment, undefined);
+  public standardAnalyticsSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<StandardAnalyticsSink> = (context, environment) => makeStandardAnalyticsSink(context, environment, undefined);
+  public substreamAnalyticsInputSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SubstreamAnalyticsInputSource> = (context, environment) => makeSubstreamAnalyticsInputSource(context, environment, undefined);
+  public substreamAnalyticsResultSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SubstreamAnalyticsResultSink> = (context, environment) => makeSubstreamAnalyticsResultSink(context, environment, undefined);
+  public joinOrderPaymentAnalytics: (context: MessageContext, environment: RuntimeEnvironment) => Promise<JoinOrderPaymentAnalytics> = (context, environment) => makeJoinOrderPaymentAnalytics(context, environment, undefined);
+  public keyOrdersForJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyOrdersForJoin> = (context, environment) => makeKeyOrdersForJoin(context, environment, undefined);
+  public keyPaymentsForJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyPaymentsForJoin> = (context, environment) => makeKeyPaymentsForJoin(context, environment, undefined);
+  public keyOrdersForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyOrdersForMultiJoin> = (context, environment) => makeKeyOrdersForMultiJoin(context, environment, undefined);
+  public keyPaymentsForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyPaymentsForMultiJoin> = (context, environment) => makeKeyPaymentsForMultiJoin(context, environment, undefined);
+  public keyShipmentsForMultiJoin: (context: MessageContext, environment: RuntimeEnvironment) => Promise<KeyShipmentsForMultiJoin> = (context, environment) => makeKeyShipmentsForMultiJoin(context, environment, undefined);
+  public multiJoinAnalyticsEvents: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MultiJoinAnalyticsEvents> = (context, environment) => makeMultiJoinAnalyticsEvents(context, environment, undefined);
+  public routeAnalyticsResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<RouteAnalyticsResult> = (context, environment) => makeRouteAnalyticsResult(context, environment, undefined);
+  public buildSubstreamAnalyticsResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<BuildSubstreamAnalyticsResult> = (context, environment) => makeBuildSubstreamAnalyticsResult(context, environment, undefined);
+  public invokeAnalyticsSubstream: (context: MessageContext, environment: RuntimeEnvironment) => Promise<InvokeAnalyticsSubstream> = (context, environment) => makeInvokeAnalyticsSubstream(context, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);

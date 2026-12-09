@@ -23,9 +23,12 @@ export class FanoutActivityBEndpointSink implements TemporalEndpointHandler<Fano
 }
 
 /** Construct FanoutActivityBEndpointSink once while the service graph is initialized. */
+export class FanoutActivityBEndpointSinkDependencies {}
+
 export async function makeFanoutActivityBEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: FanoutActivityBEndpointSinkDependencies | undefined,
 ): Promise<FanoutActivityBEndpointSink> {
   return new FanoutActivityBEndpointSink();
 }

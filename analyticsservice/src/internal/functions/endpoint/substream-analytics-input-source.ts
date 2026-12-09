@@ -43,9 +43,12 @@ export class SubstreamAnalyticsInputSource implements DataProducer<AnalyticsEven
 }
 
 /** Construct SubstreamAnalyticsInputSource asynchronously while the service graph is initialized. */
+export class SubstreamAnalyticsInputSourceDependencies {}
+
 export async function makeSubstreamAnalyticsInputSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: SubstreamAnalyticsInputSourceDependencies | undefined,
 ): Promise<SubstreamAnalyticsInputSource> {
   return new SubstreamAnalyticsInputSource();
 }

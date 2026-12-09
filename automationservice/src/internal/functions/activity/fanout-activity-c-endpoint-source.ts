@@ -21,9 +21,12 @@ export class FanoutActivityCEndpointSource implements TemporalEndpointHandler<Fa
 }
 
 /** Construct FanoutActivityCEndpointSource once while the service graph is initialized. */
+export class FanoutActivityCEndpointSourceDependencies {}
+
 export async function makeFanoutActivityCEndpointSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: FanoutActivityCEndpointSourceDependencies | undefined,
 ): Promise<FanoutActivityCEndpointSource> {
   return new FanoutActivityCEndpointSource();
 }

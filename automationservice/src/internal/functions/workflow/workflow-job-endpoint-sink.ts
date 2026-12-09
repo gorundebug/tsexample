@@ -23,9 +23,12 @@ export class WorkflowJobEndpointSink implements TemporalEndpointHandler<Workflow
 }
 
 /** Construct WorkflowJobEndpointSink once while the service graph is initialized. */
+export class WorkflowJobEndpointSinkDependencies {}
+
 export async function makeWorkflowJobEndpointSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: WorkflowJobEndpointSinkDependencies | undefined,
 ): Promise<WorkflowJobEndpointSink> {
   return new WorkflowJobEndpointSink();
 }

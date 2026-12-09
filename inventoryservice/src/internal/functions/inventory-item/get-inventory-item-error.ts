@@ -28,9 +28,12 @@ export class GetInventoryItemError implements MapFunction<InventoryFailure, Orde
 }
 
 /** Construct GetInventoryItemError asynchronously while the service graph is initialized. */
+export class GetInventoryItemErrorDependencies {}
+
 export async function makeGetInventoryItemError(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: GetInventoryItemErrorDependencies | undefined,
 ): Promise<GetInventoryItemError> {
   void context; void environment;
   return new GetInventoryItemError();

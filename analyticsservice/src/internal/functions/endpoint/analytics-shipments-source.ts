@@ -43,9 +43,12 @@ export class AnalyticsShipmentsSource implements DataProducer<AnalyticsEvent>, C
 }
 
 /** Construct AnalyticsShipmentsSource asynchronously while the service graph is initialized. */
+export class AnalyticsShipmentsSourceDependencies {}
+
 export async function makeAnalyticsShipmentsSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: AnalyticsShipmentsSourceDependencies | undefined,
 ): Promise<AnalyticsShipmentsSource> {
   return new AnalyticsShipmentsSource();
 }

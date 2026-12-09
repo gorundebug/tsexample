@@ -22,9 +22,12 @@ export class MapToOrderState implements MapFunction<Order, OrderState> {
 }
 
 /** Construct MapToOrderState once while the service graph is initialized. */
+export class MapToOrderStateDependencies {}
+
 export async function makeMapToOrderState(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: MapToOrderStateDependencies | undefined,
 ): Promise<MapToOrderState> {
   return new MapToOrderState();
 }

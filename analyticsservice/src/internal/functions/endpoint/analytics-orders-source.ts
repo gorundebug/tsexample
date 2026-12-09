@@ -43,9 +43,12 @@ export class AnalyticsOrdersSource implements DataProducer<AnalyticsEvent>, Cust
 }
 
 /** Construct AnalyticsOrdersSource asynchronously while the service graph is initialized. */
+export class AnalyticsOrdersSourceDependencies {}
+
 export async function makeAnalyticsOrdersSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: AnalyticsOrdersSourceDependencies | undefined,
 ): Promise<AnalyticsOrdersSource> {
   return new AnalyticsOrdersSource();
 }

@@ -21,9 +21,12 @@ export class ProcessWorkflowJob implements MapFunction<string, string> {
 }
 
 /** Construct ProcessWorkflowJob once while the service graph is initialized. */
+export class ProcessWorkflowJobDependencies {}
+
 export async function makeProcessWorkflowJob(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ProcessWorkflowJobDependencies | undefined,
 ): Promise<ProcessWorkflowJob> {
   void context;
   void environment;

@@ -16,9 +16,12 @@ export class TemporalWorkflowScheduleSource implements ScheduleEndpointFunction<
 }
 
 /** Construct TemporalWorkflowScheduleSource once while the service graph is initialized. */
+export class TemporalWorkflowScheduleSourceDependencies {}
+
 export async function makeTemporalWorkflowScheduleSource(
   _context: MessageContext,
-  _environment: RuntimeEnvironment
+  _environment: RuntimeEnvironment,
+  _dependencies: TemporalWorkflowScheduleSourceDependencies | undefined,
 ): Promise<TemporalWorkflowScheduleSource> {
   return new TemporalWorkflowScheduleSource();
 }

@@ -16,9 +16,12 @@ export class AnalyticsScheduleSource implements ScheduleEndpointFunction<string>
 }
 
 /** Construct AnalyticsScheduleSource once while the service graph is initialized. */
+export class AnalyticsScheduleSourceDependencies {}
+
 export async function makeAnalyticsScheduleSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: AnalyticsScheduleSourceDependencies | undefined,
 ): Promise<AnalyticsScheduleSource> {
   return new AnalyticsScheduleSource();
 }

@@ -27,9 +27,12 @@ export class SubstreamAnalyticsResultSink implements CustomSinkEndpointHandler<S
 }
 
 /** Construct SubstreamAnalyticsResultSink asynchronously while the service graph is initialized. */
+export class SubstreamAnalyticsResultSinkDependencies {}
+
 export async function makeSubstreamAnalyticsResultSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: SubstreamAnalyticsResultSinkDependencies | undefined,
 ): Promise<SubstreamAnalyticsResultSink> {
   return new SubstreamAnalyticsResultSink();
 }

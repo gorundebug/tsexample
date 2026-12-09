@@ -20,9 +20,12 @@ export class BuildSubstreamAnalyticsResult implements MapFunction<AnalyticsEvent
 }
 
 /** Construct BuildSubstreamAnalyticsResult asynchronously while the service graph is initialized. */
+export class BuildSubstreamAnalyticsResultDependencies {}
+
 export async function makeBuildSubstreamAnalyticsResult(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: BuildSubstreamAnalyticsResultDependencies | undefined,
 ): Promise<BuildSubstreamAnalyticsResult> {
   void context; void environment;
   return new BuildSubstreamAnalyticsResult();

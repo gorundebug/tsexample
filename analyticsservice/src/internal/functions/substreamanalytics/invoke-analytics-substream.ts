@@ -25,9 +25,12 @@ export class InvokeAnalyticsSubstream implements MapFunction<AnalyticsEvent, Ana
 }
 
 /** Construct InvokeAnalyticsSubstream asynchronously while the service graph is initialized. */
+export class InvokeAnalyticsSubstreamDependencies {}
+
 export async function makeInvokeAnalyticsSubstream(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: InvokeAnalyticsSubstreamDependencies | undefined,
 ): Promise<InvokeAnalyticsSubstream> {
   void context; void environment;
   throw new Error(

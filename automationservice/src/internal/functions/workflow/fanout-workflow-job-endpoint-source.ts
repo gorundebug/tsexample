@@ -21,9 +21,12 @@ export class FanoutWorkflowJobEndpointSource implements TemporalEndpointHandler<
 }
 
 /** Construct FanoutWorkflowJobEndpointSource once while the service graph is initialized. */
+export class FanoutWorkflowJobEndpointSourceDependencies {}
+
 export async function makeFanoutWorkflowJobEndpointSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: FanoutWorkflowJobEndpointSourceDependencies | undefined,
 ): Promise<FanoutWorkflowJobEndpointSource> {
   return new FanoutWorkflowJobEndpointSource();
 }

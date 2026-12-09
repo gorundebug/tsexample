@@ -28,9 +28,12 @@ export class JoinedAnalyticsSink implements CustomSinkEndpointHandler<JoinedAnal
 }
 
 /** Construct JoinedAnalyticsSink asynchronously while the service graph is initialized. */
+export class JoinedAnalyticsSinkDependencies {}
+
 export async function makeJoinedAnalyticsSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: JoinedAnalyticsSinkDependencies | undefined,
 ): Promise<JoinedAnalyticsSink> {
   return new JoinedAnalyticsSink();
 }

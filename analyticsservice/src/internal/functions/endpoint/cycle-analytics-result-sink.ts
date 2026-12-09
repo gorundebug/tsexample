@@ -27,9 +27,12 @@ export class CycleAnalyticsResultSink implements CustomSinkEndpointHandler<Cycle
 }
 
 /** Construct CycleAnalyticsResultSink asynchronously while the service graph is initialized. */
+export class CycleAnalyticsResultSinkDependencies {}
+
 export async function makeCycleAnalyticsResultSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: CycleAnalyticsResultSinkDependencies | undefined,
 ): Promise<CycleAnalyticsResultSink> {
   return new CycleAnalyticsResultSink();
 }

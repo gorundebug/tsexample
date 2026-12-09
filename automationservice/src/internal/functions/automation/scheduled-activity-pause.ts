@@ -20,9 +20,12 @@ export class ScheduledActivityPause implements DelayFunction<string> {
 }
 
 /** Construct ScheduledActivityPause once while the service graph is initialized. */
+export class ScheduledActivityPauseDependencies {}
+
 export async function makeScheduledActivityPause(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ScheduledActivityPauseDependencies | undefined,
 ): Promise<ScheduledActivityPause> {
   void context;
   void environment;

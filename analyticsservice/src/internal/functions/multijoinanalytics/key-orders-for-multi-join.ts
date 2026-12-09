@@ -16,9 +16,12 @@ export class KeyOrdersForMultiJoin implements KeyByFunction<AnalyticsEvent, stri
 }
 
 /** Construct KeyOrdersForMultiJoin asynchronously while the service graph is initialized. */
+export class KeyOrdersForMultiJoinDependencies {}
+
 export async function makeKeyOrdersForMultiJoin(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: KeyOrdersForMultiJoinDependencies | undefined,
 ): Promise<KeyOrdersForMultiJoin> {
   void context; void environment;
   return new KeyOrdersForMultiJoin();

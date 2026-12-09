@@ -41,9 +41,12 @@ export class CycleAnalyticsInputSource implements DataProducer<AnalyticsEvent>, 
 }
 
 /** Construct CycleAnalyticsInputSource asynchronously while the service graph is initialized. */
+export class CycleAnalyticsInputSourceDependencies {}
+
 export async function makeCycleAnalyticsInputSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: CycleAnalyticsInputSourceDependencies | undefined,
 ): Promise<CycleAnalyticsInputSource> {
   return new CycleAnalyticsInputSource();
 }

@@ -23,9 +23,12 @@ export class CountOrderProcessed implements ProcessFunction<OrderProcessed, Orde
 }
 
 /** Construct CountOrderProcessed once while the service graph is initialized. */
+export class CountOrderProcessedDependencies {}
+
 export async function makeCountOrderProcessed(
   _context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: CountOrderProcessedDependencies | undefined,
 ): Promise<CountOrderProcessed> {
   const counter = environment
     .metrics()

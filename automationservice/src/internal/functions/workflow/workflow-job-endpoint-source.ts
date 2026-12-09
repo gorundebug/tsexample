@@ -21,9 +21,12 @@ export class WorkflowJobEndpointSource implements TemporalEndpointHandler<Workfl
 }
 
 /** Construct WorkflowJobEndpointSource once while the service graph is initialized. */
+export class WorkflowJobEndpointSourceDependencies {}
+
 export async function makeWorkflowJobEndpointSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: WorkflowJobEndpointSourceDependencies | undefined,
 ): Promise<WorkflowJobEndpointSource> {
   return new WorkflowJobEndpointSource();
 }

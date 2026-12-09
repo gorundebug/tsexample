@@ -20,9 +20,12 @@ export class MultiJoinAnalyticsEvents implements MultiJoinFunction<string, Analy
 }
 
 /** Construct MultiJoinAnalyticsEvents asynchronously while the service graph is initialized. */
+export class MultiJoinAnalyticsEventsDependencies {}
+
 export async function makeMultiJoinAnalyticsEvents(
   context: MessageContext,
   environment: RuntimeEnvironment,
+  _dependencies: MultiJoinAnalyticsEventsDependencies | undefined,
 ): Promise<MultiJoinAnalyticsEvents> {
   void context; void environment;
   return new MultiJoinAnalyticsEvents();

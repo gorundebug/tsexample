@@ -18,9 +18,12 @@ export class TemporalActivityScheduleSource implements ScheduleEndpointFunction<
 }
 
 /** Construct TemporalActivityScheduleSource once while the service graph is initialized. */
+export class TemporalActivityScheduleSourceDependencies {}
+
 export async function makeTemporalActivityScheduleSource(
   _context: MessageContext,
-  _environment: RuntimeEnvironment
+  _environment: RuntimeEnvironment,
+  _dependencies: TemporalActivityScheduleSourceDependencies | undefined,
 ): Promise<TemporalActivityScheduleSource> {
   return new TemporalActivityScheduleSource();
 }

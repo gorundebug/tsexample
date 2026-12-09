@@ -27,9 +27,12 @@ export class StandardAnalyticsSink implements CustomSinkEndpointHandler<Standard
 }
 
 /** Construct StandardAnalyticsSink asynchronously while the service graph is initialized. */
+export class StandardAnalyticsSinkDependencies {}
+
 export async function makeStandardAnalyticsSink(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
+  _dependencies: StandardAnalyticsSinkDependencies | undefined,
 ): Promise<StandardAnalyticsSink> {
   return new StandardAnalyticsSink();
 }

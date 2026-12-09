@@ -16,9 +16,12 @@ export class ProcessScheduledWorkflow implements MapFunction<string, string> {
 }
 
 /** Construct ProcessScheduledWorkflow once while the service graph is initialized. */
+export class ProcessScheduledWorkflowDependencies {}
+
 export async function makeProcessScheduledWorkflow(
   context: MessageContext,
-  environment: RuntimeEnvironment
+  environment: RuntimeEnvironment,
+  _dependencies: ProcessScheduledWorkflowDependencies | undefined,
 ): Promise<ProcessScheduledWorkflow> {
   void context;
   void environment;

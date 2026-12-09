@@ -14,9 +14,9 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceMakers {
-  public processOrderItemSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSource> = makeProcessOrderItemSource;
-  public getInventoryItemData: (context: MessageContext, environment: RuntimeEnvironment) => Promise<GetInventoryItemData> = makeGetInventoryItemData;
-  public getInventoryItemError: (context: MessageContext, environment: RuntimeEnvironment) => Promise<GetInventoryItemError> = makeGetInventoryItemError;
+  public processOrderItemSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSource> = (context, environment) => makeProcessOrderItemSource(context, environment, undefined);
+  public getInventoryItemData: (context: MessageContext, environment: RuntimeEnvironment) => Promise<GetInventoryItemData> = (context, environment) => makeGetInventoryItemData(context, environment, undefined);
+  public getInventoryItemError: (context: MessageContext, environment: RuntimeEnvironment) => Promise<GetInventoryItemError> = (context, environment) => makeGetInventoryItemError(context, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);
