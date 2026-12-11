@@ -5,41 +5,77 @@ import { TemporalSubmissionOptions } from "./temporal-submission-options.generat
 
 import {
   makeActivityJobEndpointSink,
+  ActivityJobEndpointSinkDependencies,
   makeActivityJobEndpointSource,
+  ActivityJobEndpointSourceDependencies,
   makeFanoutActivityAEndpointSink,
+  FanoutActivityAEndpointSinkDependencies,
   makeFanoutActivityAEndpointSource,
+  FanoutActivityAEndpointSourceDependencies,
   makeFanoutActivityBEndpointSink,
+  FanoutActivityBEndpointSinkDependencies,
   makeFanoutActivityBEndpointSource,
+  FanoutActivityBEndpointSourceDependencies,
   makeFanoutActivityCEndpointSink,
+  FanoutActivityCEndpointSinkDependencies,
   makeFanoutActivityCEndpointSource,
+  FanoutActivityCEndpointSourceDependencies,
   makeSequentialActivityAEndpointSink,
+  SequentialActivityAEndpointSinkDependencies,
   makeSequentialActivityAEndpointSource,
+  SequentialActivityAEndpointSourceDependencies,
   makeSequentialActivityBEndpointSink,
+  SequentialActivityBEndpointSinkDependencies,
   makeSequentialActivityBEndpointSource,
+  SequentialActivityBEndpointSourceDependencies,
   makeTemporalActivityScheduleSource,
+  TemporalActivityScheduleSourceDependencies,
   makeActivityPause,
+  ActivityPauseDependencies,
   makeObserveActivityResult,
+  ObserveActivityResultDependencies,
   makeObserveFanoutActivityB,
+  ObserveFanoutActivityBDependencies,
   makeObserveFanoutActivityC,
+  ObserveFanoutActivityCDependencies,
   makeObserveWorkflowResult,
+  ObserveWorkflowResultDependencies,
   makeProcessActivityJob,
+  ProcessActivityJobDependencies,
   makeProcessFanoutActivityA,
+  ProcessFanoutActivityADependencies,
   makeProcessFanoutActivityB,
+  ProcessFanoutActivityBDependencies,
   makeProcessFanoutActivityC,
+  ProcessFanoutActivityCDependencies,
   makeProcessScheduledActivity,
+  ProcessScheduledActivityDependencies,
   makeProcessScheduledWorkflow,
+  ProcessScheduledWorkflowDependencies,
   makeProcessSequentialActivityA,
+  ProcessSequentialActivityADependencies,
   makeProcessSequentialActivityB,
+  ProcessSequentialActivityBDependencies,
   makeProcessWorkflowJob,
+  ProcessWorkflowJobDependencies,
   makeScheduledActivityPause,
+  ScheduledActivityPauseDependencies,
   makeScheduledWorkflowPause,
+  ScheduledWorkflowPauseDependencies,
   makeWorkflowPause,
+  WorkflowPauseDependencies,
   makeLocalScheduleSource,
+  LocalScheduleSourceDependencies,
   makeFanoutWorkflowJobEndpointSink,
+  FanoutWorkflowJobEndpointSinkDependencies,
   makeFanoutWorkflowJobEndpointSource,
+  FanoutWorkflowJobEndpointSourceDependencies,
   makeTemporalWorkflowScheduleSource,
+  TemporalWorkflowScheduleSourceDependencies,
   makeWorkflowJobEndpointSink,
+  WorkflowJobEndpointSinkDependencies,
   makeWorkflowJobEndpointSource,
+  WorkflowJobEndpointSourceDependencies,
 } from "../functions/index.generated.js";
 import type {
   ActivityJobEndpointSink,
@@ -80,44 +116,307 @@ import type {
   WorkflowJobEndpointSource,
 } from "../functions/index.generated.js";
 
+// A generated default injects no dependencies. When a maker declares any, only
+// application wiring can supply them, so the default refuses instead of building
+// a silently incomplete function. An unconstructible declaration counts as one.
+function declaresDependencies(declaration: abstract new (...parameters: never[]) => object): boolean {
+  try {
+    return Object.keys(new (declaration as new () => object)()).length !== 0;
+  } catch {
+    return true;
+  }
+}
+
 export class ServiceMakers {
   public temporalSubmissionOptions = new TemporalSubmissionOptions();
-  public activityJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityJobEndpointSink> = (context, environment) => makeActivityJobEndpointSink(context, environment, undefined);
-  public activityJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityJobEndpointSource> = (context, environment) => makeActivityJobEndpointSource(context, environment, undefined);
-  public fanoutActivityAEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityAEndpointSink> = (context, environment) => makeFanoutActivityAEndpointSink(context, environment, undefined);
-  public fanoutActivityAEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityAEndpointSource> = (context, environment) => makeFanoutActivityAEndpointSource(context, environment, undefined);
-  public fanoutActivityBEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityBEndpointSink> = (context, environment) => makeFanoutActivityBEndpointSink(context, environment, undefined);
-  public fanoutActivityBEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityBEndpointSource> = (context, environment) => makeFanoutActivityBEndpointSource(context, environment, undefined);
-  public fanoutActivityCEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityCEndpointSink> = (context, environment) => makeFanoutActivityCEndpointSink(context, environment, undefined);
-  public fanoutActivityCEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityCEndpointSource> = (context, environment) => makeFanoutActivityCEndpointSource(context, environment, undefined);
-  public sequentialActivityAEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityAEndpointSink> = (context, environment) => makeSequentialActivityAEndpointSink(context, environment, undefined);
-  public sequentialActivityAEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityAEndpointSource> = (context, environment) => makeSequentialActivityAEndpointSource(context, environment, undefined);
-  public sequentialActivityBEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityBEndpointSink> = (context, environment) => makeSequentialActivityBEndpointSink(context, environment, undefined);
-  public sequentialActivityBEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityBEndpointSource> = (context, environment) => makeSequentialActivityBEndpointSource(context, environment, undefined);
-  public temporalActivityScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<TemporalActivityScheduleSource> = (context, environment) => makeTemporalActivityScheduleSource(context, environment, undefined);
-  public activityPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityPause> = (context, environment) => makeActivityPause(context, environment, undefined);
-  public observeActivityResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveActivityResult> = (context, environment) => makeObserveActivityResult(context, environment, undefined);
-  public observeFanoutActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveFanoutActivityB> = (context, environment) => makeObserveFanoutActivityB(context, environment, undefined);
-  public observeFanoutActivityC: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveFanoutActivityC> = (context, environment) => makeObserveFanoutActivityC(context, environment, undefined);
-  public observeWorkflowResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveWorkflowResult> = (context, environment) => makeObserveWorkflowResult(context, environment, undefined);
-  public processActivityJob: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessActivityJob> = (context, environment) => makeProcessActivityJob(context, environment, undefined);
-  public processFanoutActivityA: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityA> = (context, environment) => makeProcessFanoutActivityA(context, environment, undefined);
-  public processFanoutActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityB> = (context, environment) => makeProcessFanoutActivityB(context, environment, undefined);
-  public processFanoutActivityC: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityC> = (context, environment) => makeProcessFanoutActivityC(context, environment, undefined);
-  public processScheduledActivity: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessScheduledActivity> = (context, environment) => makeProcessScheduledActivity(context, environment, undefined);
-  public processScheduledWorkflow: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessScheduledWorkflow> = (context, environment) => makeProcessScheduledWorkflow(context, environment, undefined);
-  public processSequentialActivityA: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessSequentialActivityA> = (context, environment) => makeProcessSequentialActivityA(context, environment, undefined);
-  public processSequentialActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessSequentialActivityB> = (context, environment) => makeProcessSequentialActivityB(context, environment, undefined);
-  public processWorkflowJob: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessWorkflowJob> = (context, environment) => makeProcessWorkflowJob(context, environment, undefined);
-  public scheduledActivityPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ScheduledActivityPause> = (context, environment) => makeScheduledActivityPause(context, environment, undefined);
-  public scheduledWorkflowPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ScheduledWorkflowPause> = (context, environment) => makeScheduledWorkflowPause(context, environment, undefined);
-  public workflowPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowPause> = (context, environment) => makeWorkflowPause(context, environment, undefined);
-  public localScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<LocalScheduleSource> = (context, environment) => makeLocalScheduleSource(context, environment, undefined);
-  public fanoutWorkflowJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutWorkflowJobEndpointSink> = (context, environment) => makeFanoutWorkflowJobEndpointSink(context, environment, undefined);
-  public fanoutWorkflowJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutWorkflowJobEndpointSource> = (context, environment) => makeFanoutWorkflowJobEndpointSource(context, environment, undefined);
-  public temporalWorkflowScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<TemporalWorkflowScheduleSource> = (context, environment) => makeTemporalWorkflowScheduleSource(context, environment, undefined);
-  public workflowJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowJobEndpointSink> = (context, environment) => makeWorkflowJobEndpointSink(context, environment, undefined);
-  public workflowJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowJobEndpointSource> = (context, environment) => makeWorkflowJobEndpointSource(context, environment, undefined);
+  public activityJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityJobEndpointSink> = (context, environment) =>
+    declaresDependencies(ActivityJobEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "activityJobEndpointSink uses the generated default, but ActivityJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeActivityJobEndpointSink(context, environment, undefined);
+  public activityJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityJobEndpointSource> = (context, environment) =>
+    declaresDependencies(ActivityJobEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "activityJobEndpointSource uses the generated default, but ActivityJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeActivityJobEndpointSource(context, environment, undefined);
+  public fanoutActivityAEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityAEndpointSink> = (context, environment) =>
+    declaresDependencies(FanoutActivityAEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityAEndpointSink uses the generated default, but FanoutActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityAEndpointSink(context, environment, undefined);
+  public fanoutActivityAEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityAEndpointSource> = (context, environment) =>
+    declaresDependencies(FanoutActivityAEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityAEndpointSource uses the generated default, but FanoutActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityAEndpointSource(context, environment, undefined);
+  public fanoutActivityBEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityBEndpointSink> = (context, environment) =>
+    declaresDependencies(FanoutActivityBEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityBEndpointSink uses the generated default, but FanoutActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityBEndpointSink(context, environment, undefined);
+  public fanoutActivityBEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityBEndpointSource> = (context, environment) =>
+    declaresDependencies(FanoutActivityBEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityBEndpointSource uses the generated default, but FanoutActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityBEndpointSource(context, environment, undefined);
+  public fanoutActivityCEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityCEndpointSink> = (context, environment) =>
+    declaresDependencies(FanoutActivityCEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityCEndpointSink uses the generated default, but FanoutActivityCEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityCEndpointSink(context, environment, undefined);
+  public fanoutActivityCEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutActivityCEndpointSource> = (context, environment) =>
+    declaresDependencies(FanoutActivityCEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutActivityCEndpointSource uses the generated default, but FanoutActivityCEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityCEndpointSource(context, environment, undefined);
+  public sequentialActivityAEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityAEndpointSink> = (context, environment) =>
+    declaresDependencies(SequentialActivityAEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "sequentialActivityAEndpointSink uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityAEndpointSink(context, environment, undefined);
+  public sequentialActivityAEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityAEndpointSource> = (context, environment) =>
+    declaresDependencies(SequentialActivityAEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "sequentialActivityAEndpointSource uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityAEndpointSource(context, environment, undefined);
+  public sequentialActivityBEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityBEndpointSink> = (context, environment) =>
+    declaresDependencies(SequentialActivityBEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "sequentialActivityBEndpointSink uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityBEndpointSink(context, environment, undefined);
+  public sequentialActivityBEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SequentialActivityBEndpointSource> = (context, environment) =>
+    declaresDependencies(SequentialActivityBEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "sequentialActivityBEndpointSource uses the generated default, but SequentialActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityBEndpointSource(context, environment, undefined);
+  public temporalActivityScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<TemporalActivityScheduleSource> = (context, environment) =>
+    declaresDependencies(TemporalActivityScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "temporalActivityScheduleSource uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeTemporalActivityScheduleSource(context, environment, undefined);
+  public activityPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ActivityPause> = (context, environment) =>
+    declaresDependencies(ActivityPauseDependencies)
+      ? Promise.reject(
+          new Error(
+            "activityPause uses the generated default, but ActivityPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeActivityPause(context, environment, undefined);
+  public observeActivityResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveActivityResult> = (context, environment) =>
+    declaresDependencies(ObserveActivityResultDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeActivityResult uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveActivityResult(context, environment, undefined);
+  public observeFanoutActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveFanoutActivityB> = (context, environment) =>
+    declaresDependencies(ObserveFanoutActivityBDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeFanoutActivityB uses the generated default, but ObserveFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveFanoutActivityB(context, environment, undefined);
+  public observeFanoutActivityC: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveFanoutActivityC> = (context, environment) =>
+    declaresDependencies(ObserveFanoutActivityCDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeFanoutActivityC uses the generated default, but ObserveFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveFanoutActivityC(context, environment, undefined);
+  public observeWorkflowResult: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ObserveWorkflowResult> = (context, environment) =>
+    declaresDependencies(ObserveWorkflowResultDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeWorkflowResult uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveWorkflowResult(context, environment, undefined);
+  public processActivityJob: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessActivityJob> = (context, environment) =>
+    declaresDependencies(ProcessActivityJobDependencies)
+      ? Promise.reject(
+          new Error(
+            "processActivityJob uses the generated default, but ProcessActivityJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessActivityJob(context, environment, undefined);
+  public processFanoutActivityA: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityA> = (context, environment) =>
+    declaresDependencies(ProcessFanoutActivityADependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanoutActivityA uses the generated default, but ProcessFanoutActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityA(context, environment, undefined);
+  public processFanoutActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityB> = (context, environment) =>
+    declaresDependencies(ProcessFanoutActivityBDependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanoutActivityB uses the generated default, but ProcessFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityB(context, environment, undefined);
+  public processFanoutActivityC: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessFanoutActivityC> = (context, environment) =>
+    declaresDependencies(ProcessFanoutActivityCDependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanoutActivityC uses the generated default, but ProcessFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityC(context, environment, undefined);
+  public processScheduledActivity: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessScheduledActivity> = (context, environment) =>
+    declaresDependencies(ProcessScheduledActivityDependencies)
+      ? Promise.reject(
+          new Error(
+            "processScheduledActivity uses the generated default, but ProcessScheduledActivityDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessScheduledActivity(context, environment, undefined);
+  public processScheduledWorkflow: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessScheduledWorkflow> = (context, environment) =>
+    declaresDependencies(ProcessScheduledWorkflowDependencies)
+      ? Promise.reject(
+          new Error(
+            "processScheduledWorkflow uses the generated default, but ProcessScheduledWorkflowDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessScheduledWorkflow(context, environment, undefined);
+  public processSequentialActivityA: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessSequentialActivityA> = (context, environment) =>
+    declaresDependencies(ProcessSequentialActivityADependencies)
+      ? Promise.reject(
+          new Error(
+            "processSequentialActivityA uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessSequentialActivityA(context, environment, undefined);
+  public processSequentialActivityB: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessSequentialActivityB> = (context, environment) =>
+    declaresDependencies(ProcessSequentialActivityBDependencies)
+      ? Promise.reject(
+          new Error(
+            "processSequentialActivityB uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessSequentialActivityB(context, environment, undefined);
+  public processWorkflowJob: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessWorkflowJob> = (context, environment) =>
+    declaresDependencies(ProcessWorkflowJobDependencies)
+      ? Promise.reject(
+          new Error(
+            "processWorkflowJob uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessWorkflowJob(context, environment, undefined);
+  public scheduledActivityPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ScheduledActivityPause> = (context, environment) =>
+    declaresDependencies(ScheduledActivityPauseDependencies)
+      ? Promise.reject(
+          new Error(
+            "scheduledActivityPause uses the generated default, but ScheduledActivityPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeScheduledActivityPause(context, environment, undefined);
+  public scheduledWorkflowPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ScheduledWorkflowPause> = (context, environment) =>
+    declaresDependencies(ScheduledWorkflowPauseDependencies)
+      ? Promise.reject(
+          new Error(
+            "scheduledWorkflowPause uses the generated default, but ScheduledWorkflowPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeScheduledWorkflowPause(context, environment, undefined);
+  public workflowPause: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowPause> = (context, environment) =>
+    declaresDependencies(WorkflowPauseDependencies)
+      ? Promise.reject(
+          new Error(
+            "workflowPause uses the generated default, but WorkflowPauseDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeWorkflowPause(context, environment, undefined);
+  public localScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<LocalScheduleSource> = (context, environment) =>
+    declaresDependencies(LocalScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "localScheduleSource uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeLocalScheduleSource(context, environment, undefined);
+  public fanoutWorkflowJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutWorkflowJobEndpointSink> = (context, environment) =>
+    declaresDependencies(FanoutWorkflowJobEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutWorkflowJobEndpointSink uses the generated default, but FanoutWorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutWorkflowJobEndpointSink(context, environment, undefined);
+  public fanoutWorkflowJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<FanoutWorkflowJobEndpointSource> = (context, environment) =>
+    declaresDependencies(FanoutWorkflowJobEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "fanoutWorkflowJobEndpointSource uses the generated default, but FanoutWorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutWorkflowJobEndpointSource(context, environment, undefined);
+  public temporalWorkflowScheduleSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<TemporalWorkflowScheduleSource> = (context, environment) =>
+    declaresDependencies(TemporalWorkflowScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "temporalWorkflowScheduleSource uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeTemporalWorkflowScheduleSource(context, environment, undefined);
+  public workflowJobEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowJobEndpointSink> = (context, environment) =>
+    declaresDependencies(WorkflowJobEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "workflowJobEndpointSink uses the generated default, but WorkflowJobEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeWorkflowJobEndpointSink(context, environment, undefined);
+  public workflowJobEndpointSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<WorkflowJobEndpointSource> = (context, environment) =>
+    declaresDependencies(WorkflowJobEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "workflowJobEndpointSource uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeWorkflowJobEndpointSource(context, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);

@@ -4,13 +4,21 @@ import type { MessageContext, RuntimeEnvironment } from "@gorundebug/tsserviceli
 
 import {
   makeOrderProcessedEndpointSink,
+  OrderProcessedEndpointSinkDependencies,
   makeProcessOrderItemSink,
+  ProcessOrderItemSinkDependencies,
   makeProcessOrderSource,
+  ProcessOrderSourceDependencies,
   makeMapOrderItemResultToOrderState,
+  MapOrderItemResultToOrderStateDependencies,
   makeMapToOrderProcessed,
+  MapToOrderProcessedDependencies,
   makeMapToOrderState,
+  MapToOrderStateDependencies,
   makeProcessOrderItems,
+  ProcessOrderItemsDependencies,
   makeSoftDeadline,
+  SoftDeadlineDependencies,
 } from "../functions/index.generated.js";
 import type {
   OrderProcessedEndpointSink,
@@ -23,15 +31,82 @@ import type {
   SoftDeadline,
 } from "../functions/index.generated.js";
 
+// A generated default injects no dependencies. When a maker declares any, only
+// application wiring can supply them, so the default refuses instead of building
+// a silently incomplete function. An unconstructible declaration counts as one.
+function declaresDependencies(declaration: abstract new (...parameters: never[]) => object): boolean {
+  try {
+    return Object.keys(new (declaration as new () => object)()).length !== 0;
+  } catch {
+    return true;
+  }
+}
+
 export class ServiceMakers {
-  public orderProcessedEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSink> = (context, environment) => makeOrderProcessedEndpointSink(context, environment, undefined);
-  public processOrderItemSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSink> = (context, environment) => makeProcessOrderItemSink(context, environment, undefined);
-  public processOrderSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderSource> = (context, environment) => makeProcessOrderSource(context, environment, undefined);
-  public mapOrderItemResultToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapOrderItemResultToOrderState> = (context, environment) => makeMapOrderItemResultToOrderState(context, environment, undefined);
-  public mapToOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderProcessed> = (context, environment) => makeMapToOrderProcessed(context, environment, undefined);
-  public mapToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderState> = (context, environment) => makeMapToOrderState(context, environment, undefined);
-  public processOrderItems: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItems> = (context, environment) => makeProcessOrderItems(context, environment, undefined);
-  public softDeadline: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SoftDeadline> = (context, environment) => makeSoftDeadline(context, environment, undefined);
+  public orderProcessedEndpointSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<OrderProcessedEndpointSink> = (context, environment) =>
+    declaresDependencies(OrderProcessedEndpointSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "orderProcessedEndpointSink uses the generated default, but OrderProcessedEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeOrderProcessedEndpointSink(context, environment, undefined);
+  public processOrderItemSink: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItemSink> = (context, environment) =>
+    declaresDependencies(ProcessOrderItemSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "processOrderItemSink uses the generated default, but ProcessOrderItemSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessOrderItemSink(context, environment, undefined);
+  public processOrderSource: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderSource> = (context, environment) =>
+    declaresDependencies(ProcessOrderSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "processOrderSource uses the generated default, but ProcessOrderSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessOrderSource(context, environment, undefined);
+  public mapOrderItemResultToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapOrderItemResultToOrderState> = (context, environment) =>
+    declaresDependencies(MapOrderItemResultToOrderStateDependencies)
+      ? Promise.reject(
+          new Error(
+            "mapOrderItemResultToOrderState uses the generated default, but MapOrderItemResultToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeMapOrderItemResultToOrderState(context, environment, undefined);
+  public mapToOrderProcessed: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderProcessed> = (context, environment) =>
+    declaresDependencies(MapToOrderProcessedDependencies)
+      ? Promise.reject(
+          new Error(
+            "mapToOrderProcessed uses the generated default, but MapToOrderProcessedDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeMapToOrderProcessed(context, environment, undefined);
+  public mapToOrderState: (context: MessageContext, environment: RuntimeEnvironment) => Promise<MapToOrderState> = (context, environment) =>
+    declaresDependencies(MapToOrderStateDependencies)
+      ? Promise.reject(
+          new Error(
+            "mapToOrderState uses the generated default, but MapToOrderStateDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeMapToOrderState(context, environment, undefined);
+  public processOrderItems: (context: MessageContext, environment: RuntimeEnvironment) => Promise<ProcessOrderItems> = (context, environment) =>
+    declaresDependencies(ProcessOrderItemsDependencies)
+      ? Promise.reject(
+          new Error(
+            "processOrderItems uses the generated default, but ProcessOrderItemsDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessOrderItems(context, environment, undefined);
+  public softDeadline: (context: MessageContext, environment: RuntimeEnvironment) => Promise<SoftDeadline> = (context, environment) =>
+    declaresDependencies(SoftDeadlineDependencies)
+      ? Promise.reject(
+          new Error(
+            "softDeadline uses the generated default, but SoftDeadlineDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSoftDeadline(context, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);
