@@ -1,3 +1,4 @@
+import type { MultiJoinStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -24,6 +25,7 @@ export class MultiJoinAnalyticsEventsDependencies {}
 
 export async function makeMultiJoinAnalyticsEvents(
   context: MessageContext,
+    _config: MultiJoinStreamConfig,
   environment: RuntimeEnvironment,
   _dependencies: MultiJoinAnalyticsEventsDependencies | undefined,
 ): Promise<MultiJoinAnalyticsEvents> {

@@ -569,7 +569,7 @@ export function initObserveFanOutActivityBStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityB, source as never, functions.observeFanoutActivityB);
+  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityB, source as never, functions.observeFanOutActivityB);
   return stream;
 }
 export function initObserveFanOutActivityCStream(
@@ -580,7 +580,7 @@ export function initObserveFanOutActivityCStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityC, source as never, functions.observeFanoutActivityC);
+  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityC, source as never, functions.observeFanOutActivityC);
   return stream;
 }
 export function initSubmitWorkflowJobStream(
@@ -624,7 +624,7 @@ export function initProcessFanOutActivityAStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityA, source as never, functions.processFanoutActivityA);
+  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityA, source as never, functions.processFanOutActivityA);
   return stream;
 }
 export function initProcessFanOutActivityBStream(
@@ -635,7 +635,7 @@ export function initProcessFanOutActivityBStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityB, source as never, functions.processFanoutActivityB);
+  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityB, source as never, functions.processFanOutActivityB);
   return stream;
 }
 export function initProcessFanOutActivityCStream(
@@ -646,7 +646,7 @@ export function initProcessFanOutActivityCStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityC, source as never, functions.processFanoutActivityC);
+  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityC, source as never, functions.processFanOutActivityC);
   return stream;
 }
 export function initTemporalActivityScheduleStream(

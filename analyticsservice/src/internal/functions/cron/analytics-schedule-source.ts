@@ -1,3 +1,4 @@
+import type { CronEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type {
@@ -42,6 +43,7 @@ export class AnalyticsScheduleSourceDependencies {}
 
 export async function makeAnalyticsScheduleSource(
   _context: MessageContext,
+    _config: CronEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: AnalyticsScheduleSourceDependencies | undefined
 ): Promise<AnalyticsScheduleSource> {

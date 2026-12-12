@@ -18,7 +18,7 @@ export class Service extends ServiceGenerated {
    */
   protected override customMakersInit(context: MessageContext): void | Promise<void> {
     void context;
-    this.makers.invokeAnalyticsSubstream = async () =>
+    this.makers.invokeAnalyticsSubstream = async (_context, _config, _environment) =>
       new InvokeAnalyticsSubstream(this.getAnalyzeAnalyticsSubstreamSubStream());
   }
 

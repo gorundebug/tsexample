@@ -18,9 +18,9 @@ function initDataConnectors(
   clients: ServiceClients,
   _makers: ServiceMakers,
 ) {
-  const [processOrder, processOrderHandler] = makeNodeHttpSourceEndpointConsumer(streams.processOrder, functions.processOrderSource);
-  const processOrderItem = makeGrpcNoStreamingSinkEndpointConsumer(streams.processOrderItem, InventoryServiceApi, InventoryServiceApi.method.processOrderItem, functions.processOrderItemSink);
-  const publishOrderProcessed = makeKafkaSinkEndpointConsumer(streams.publishOrderProcessed, functions.orderProcessedEndpointSink);
+  const [processOrder, processOrderHandler] = makeNodeHttpSourceEndpointConsumer(streams.processOrder, functions.processOrder);
+  const processOrderItem = makeGrpcNoStreamingSinkEndpointConsumer(streams.processOrderItem, InventoryServiceApi, InventoryServiceApi.method.processOrderItem, functions.processOrderItem);
+  const publishOrderProcessed = makeKafkaSinkEndpointConsumer(streams.publishOrderProcessed, functions.publishOrderProcessed);
   return {
     dataConnectors: {
       processOrder,

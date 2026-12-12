@@ -1,3 +1,4 @@
+import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { MessageContext, RuntimeEnvironment, Collector, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -31,6 +32,7 @@ export class SubstreamAnalyticsResultSinkDependencies {}
 
 export async function makeSubstreamAnalyticsResultSink(
   _context: MessageContext,
+    _config: CustomEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: SubstreamAnalyticsResultSinkDependencies | undefined,
 ): Promise<SubstreamAnalyticsResultSink> {

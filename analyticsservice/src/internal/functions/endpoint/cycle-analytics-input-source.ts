@@ -1,3 +1,4 @@
+import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import { MessageContext } from "@gorundebug/tsservicelib/runtime/graph";
@@ -45,6 +46,7 @@ export class CycleAnalyticsInputSourceDependencies {}
 
 export async function makeCycleAnalyticsInputSource(
   _context: MessageContext,
+    _config: CustomEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: CycleAnalyticsInputSourceDependencies | undefined,
 ): Promise<CycleAnalyticsInputSource> {

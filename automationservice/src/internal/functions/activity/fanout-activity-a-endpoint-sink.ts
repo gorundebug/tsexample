@@ -1,3 +1,4 @@
+import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { MessageContext, RuntimeEnvironment, Stream, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
@@ -27,6 +28,7 @@ export class FanoutActivityAEndpointSinkDependencies {}
 
 export async function makeFanoutActivityAEndpointSink(
   _context: MessageContext,
+    _config: TemporalEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: FanoutActivityAEndpointSinkDependencies | undefined,
 ): Promise<FanoutActivityAEndpointSink> {

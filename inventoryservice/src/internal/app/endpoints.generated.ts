@@ -16,7 +16,7 @@ function initDataConnectors(
   clients: ServiceClients,
   _makers: ServiceMakers,
 ) {
-  const processInventoryItem = makeGrpcNoStreamingSourceEndpointConsumer(streams.processInventoryItem, InventoryServiceApi, InventoryServiceApi.method.processOrderItem, functions.processOrderItemSource);
+  const processInventoryItem = makeGrpcNoStreamingSourceEndpointConsumer(streams.processInventoryItem, InventoryServiceApi, InventoryServiceApi.method.processOrderItem, functions.processInventoryItem);
   return {
     dataConnectors: {
       processInventoryItem,

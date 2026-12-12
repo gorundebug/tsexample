@@ -1,3 +1,4 @@
+import type { ProcessStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream, Int64CounterVec } from "@gorundebug/tsservicelib/runtime";
@@ -27,6 +28,7 @@ export class CountOrderProcessedDependencies {}
 
 export async function makeCountOrderProcessed(
   _context: MessageContext,
+    _config: ProcessStreamConfig,
   environment: RuntimeEnvironment,
   _dependencies: CountOrderProcessedDependencies | undefined,
 ): Promise<CountOrderProcessed> {

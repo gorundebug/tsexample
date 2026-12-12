@@ -94,7 +94,7 @@ export function initMapInventoryItemErrorStream(
   right?: unknown,
   sources: readonly unknown[] = [],
 ) {
-  const stream = makeMapStream<InventoryFailure, OrderItemResult>(config.named.streams.mapInventoryItemError, source as never, functions.getInventoryItemError);
+  const stream = makeMapStream<InventoryFailure, OrderItemResult>(config.named.streams.mapInventoryItemError, source as never, functions.mapInventoryItemError);
   return stream;
 }
 export function initMergeInventoryResultStream(

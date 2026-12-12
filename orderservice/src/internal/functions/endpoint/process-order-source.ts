@@ -1,3 +1,4 @@
+import type { HttpEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import { randomUUID } from "node:crypto";
@@ -147,6 +148,7 @@ export class ProcessOrderSourceDependencies {}
 
 export async function makeProcessOrderSource(
   _context: MessageContext,
+    _config: HttpEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: ProcessOrderSourceDependencies | undefined,
 ): Promise<ProcessOrderSource> {

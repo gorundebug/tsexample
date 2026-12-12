@@ -1,3 +1,4 @@
+import type { CronEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type {
@@ -42,6 +43,7 @@ export class LocalScheduleSourceDependencies {}
 
 export async function makeLocalScheduleSource(
   _context: MessageContext,
+    _config: CronEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: LocalScheduleSourceDependencies | undefined
 ): Promise<LocalScheduleSource> {

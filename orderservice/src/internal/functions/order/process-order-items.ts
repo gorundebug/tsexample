@@ -1,3 +1,4 @@
+import type { FlatMapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
@@ -23,6 +24,7 @@ export class ProcessOrderItemsDependencies {}
 
 export async function makeProcessOrderItems(
   _context: MessageContext,
+    _config: FlatMapStreamConfig,
   _environment: RuntimeEnvironment,
   _dependencies: ProcessOrderItemsDependencies | undefined,
 ): Promise<ProcessOrderItems> {

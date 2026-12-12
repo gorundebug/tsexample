@@ -1,3 +1,4 @@
+import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import { MessageContext } from "@gorundebug/tsservicelib/runtime/graph";
@@ -47,6 +48,7 @@ export class AnalyticsOrdersSourceDependencies {}
 
 export async function makeAnalyticsOrdersSource(
   _context: MessageContext,
+    _config: CustomEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: AnalyticsOrdersSourceDependencies | undefined,
 ): Promise<AnalyticsOrdersSource> {

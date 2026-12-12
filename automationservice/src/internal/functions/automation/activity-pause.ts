@@ -1,3 +1,4 @@
+import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -24,6 +25,7 @@ export class ActivityPauseDependencies {}
 
 export async function makeActivityPause(
   context: MessageContext,
+    _config: DelayStreamConfig,
   environment: RuntimeEnvironment,
   _dependencies: ActivityPauseDependencies | undefined,
 ): Promise<ActivityPause> {

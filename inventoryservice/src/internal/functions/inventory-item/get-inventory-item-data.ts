@@ -1,3 +1,4 @@
+import type { ProcessStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 import type { InventoryFailure } from '../../types/inventory-failure.js';
 /** User-owned function implementation. The generator preserves this file. */
 
@@ -50,6 +51,7 @@ export class GetInventoryItemDataDependencies {}
 
 export async function makeGetInventoryItemData(
   _context: MessageContext,
+    _config: ProcessStreamConfig,
   _environment: RuntimeEnvironment,
   _dependencies: GetInventoryItemDataDependencies | undefined,
 ): Promise<GetInventoryItemData> {

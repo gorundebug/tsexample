@@ -9,7 +9,7 @@ import { ServiceIds } from "#internal/config/config.generated.js";
 import { defaultMakers, initFunctions, type ServiceFunctions } from "#internal/app/graph.generated.js";
 
 const groups: readonly (readonly (keyof ServiceFunctions)[])[] = [
-  ["processOrderItemSource", "getInventoryItemData", "getInventoryItemError"],
+  ["getInventoryItemData", "mapInventoryItemError", "processInventoryItem"],
 ];
 
 async function setup() {
@@ -18,7 +18,7 @@ async function setup() {
   return { config, environment, makers: defaultMakers(), context: new MessageContext() };
 }
 
-await test("function groups run all peers concurrently and initialize shared functions once", { timeout: 10000 }, async () => {
+await test("function groups run all peers concurrently and initialize every node independently", { timeout: 10000 }, async () => {
   const { config, environment, makers, context } = await setup();
   const entered = new Set<keyof ServiceFunctions>();
   const completed = new Set<keyof ServiceFunctions>();

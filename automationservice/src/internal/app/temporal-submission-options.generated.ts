@@ -6,12 +6,12 @@ import type { ServiceFunctions } from "./functions.generated.js";
 
 /** Per-Sink typed policies, safe to initialize in the Workflow sandbox. */
 export class TemporalSubmissionOptions {
-  public callFanOutActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["fanoutActivityAEndpointSink"]["getMessageId"]>[3]>;
-  public callFanOutActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["fanoutActivityBEndpointSink"]["getMessageId"]>[3]>;
-  public callFanOutActivityC?: SubmissionOptionsProvider<Parameters<ServiceFunctions["fanoutActivityCEndpointSink"]["getMessageId"]>[3]>;
-  public callSequentialActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["sequentialActivityAEndpointSink"]["getMessageId"]>[3]>;
-  public callSequentialActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["sequentialActivityBEndpointSink"]["getMessageId"]>[3]>;
-  public submitActivityJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["activityJobEndpointSink"]["getMessageId"]>[3]>;
-  public submitWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["workflowJobEndpointSink"]["getMessageId"]>[3]>;
-  public submitFanOutWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["fanoutWorkflowJobEndpointSink"]["getMessageId"]>[3]>;
+  public callFanOutActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityA"]["getMessageId"]>[3]>;
+  public callFanOutActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityB"]["getMessageId"]>[3]>;
+  public callFanOutActivityC?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityC"]["getMessageId"]>[3]>;
+  public callSequentialActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityA"]["getMessageId"]>[3]>;
+  public callSequentialActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityB"]["getMessageId"]>[3]>;
+  public submitActivityJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitActivityJob"]["getMessageId"]>[3]>;
+  public submitWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitWorkflowJob"]["getMessageId"]>[3]>;
+  public submitFanOutWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitFanOutWorkflowJob"]["getMessageId"]>[3]>;
 }

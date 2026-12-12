@@ -1,3 +1,4 @@
+import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
@@ -25,6 +26,7 @@ export class SoftDeadlineDependencies {}
 
 export async function makeSoftDeadline(
   _context: MessageContext,
+    _config: DelayStreamConfig,
   _environment: RuntimeEnvironment,
   _dependencies: SoftDeadlineDependencies | undefined,
 ): Promise<SoftDeadline> {

@@ -1,3 +1,4 @@
+import type { KafkaEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
@@ -41,6 +42,7 @@ export class OrderProcessedEndpointSinkDependencies {}
 
 export async function makeOrderProcessedEndpointSink(
   _context: MessageContext,
+    _config: KafkaEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: OrderProcessedEndpointSinkDependencies | undefined,
 ): Promise<OrderProcessedEndpointSink> {

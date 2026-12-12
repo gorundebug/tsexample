@@ -95,7 +95,7 @@ async function executeGeneratedWorkflow(
         request,
         environment,
         stream: streams.temporalWorkflowSchedule,
-        handler: functions.temporalWorkflowScheduleSource,
+        handler: functions.temporalWorkflowSchedule,
       });
     default:
       throw new Error(`unknown generated Temporal Workflow endpoint ${String(endpointId)}`);

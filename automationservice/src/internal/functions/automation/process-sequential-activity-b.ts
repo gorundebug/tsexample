@@ -1,3 +1,4 @@
+import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -20,6 +21,7 @@ export class ProcessSequentialActivityBDependencies {}
 
 export async function makeProcessSequentialActivityB(
   context: MessageContext,
+    _config: MapStreamConfig,
   environment: RuntimeEnvironment,
   _dependencies: ProcessSequentialActivityBDependencies | undefined,
 ): Promise<ProcessSequentialActivityB> {

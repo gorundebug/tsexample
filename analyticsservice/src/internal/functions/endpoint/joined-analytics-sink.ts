@@ -1,3 +1,4 @@
+import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { MessageContext, RuntimeEnvironment, Collector, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -32,6 +33,7 @@ export class JoinedAnalyticsSinkDependencies {}
 
 export async function makeJoinedAnalyticsSink(
   _context: MessageContext,
+    _config: CustomEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: JoinedAnalyticsSinkDependencies | undefined,
 ): Promise<JoinedAnalyticsSink> {

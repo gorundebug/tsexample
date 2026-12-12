@@ -1,3 +1,4 @@
+import type { CaseStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
 import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
@@ -24,6 +25,7 @@ export class RouteAnalyticsResultDependencies {}
 
 export async function makeRouteAnalyticsResult(
   context: MessageContext,
+    _config: CaseStreamConfig,
   environment: RuntimeEnvironment,
   _dependencies: RouteAnalyticsResultDependencies | undefined,
 ): Promise<RouteAnalyticsResult> {

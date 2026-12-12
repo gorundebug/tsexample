@@ -1,3 +1,4 @@
+import type { GrpcEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { Completion, MessageContext, RuntimeEnvironment, SinkStreamContext } from "@gorundebug/tsservicelib/runtime";
@@ -83,6 +84,7 @@ export class ProcessOrderItemSinkDependencies {}
 
 export async function makeProcessOrderItemSink(
   _context: MessageContext,
+    _config: GrpcEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: ProcessOrderItemSinkDependencies | undefined,
 ): Promise<ProcessOrderItemSink> {

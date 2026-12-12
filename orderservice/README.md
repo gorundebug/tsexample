@@ -58,8 +58,8 @@ Runtime ownership follows responsibilities, not pipeline boundaries:
 | File | Responsibility |
 | --- | --- |
 | `streams.generated.ts` | All streams, global topological initialization, final connections |
-| `makers.generated.ts` | Shared business-function makers, safe to import in workflows |
-| `functions.generated.ts` | One instance per business function and ordered initializer groups |
+| `makers.generated.ts` | Per-node business-function makers, safe to import in workflows |
+| `functions.generated.ts` | One instance per node or endpoint use and ordered initializer groups |
 | `infrastructure-makers.generated.ts` | Configured infrastructure construction |
 | `endpoints.generated.ts` | Endpoint adapters and handlers |
 | `clients.generated.ts`, `servers.generated.ts` | Client and server instances |
@@ -71,8 +71,8 @@ Runtime ownership follows responsibilities, not pipeline boundaries:
 
 Every initializer group starts all of its functions concurrently, even when
 streams using them belong to different pipelines. The next group starts only
-after all peers settle successfully. A shared function is constructed once per
-service graph; each Temporal workflow creates its own makers, functions and
+after all peers settle successfully. Each node constructs its own function instance with its typed stream or endpoint
+config; each Temporal workflow creates its own makers, functions and
 streams. Cross-pipeline links follow the same global dependency order as links
 inside a pipeline. User-owned business implementations and custom hooks remain
 separate and survive regeneration.

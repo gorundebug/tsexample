@@ -44,28 +44,29 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceFunctions {
-  public activityJobEndpointSink!: ActivityJobEndpointSink;
-  public activityJobEndpointSource!: ActivityJobEndpointSource;
-  public fanoutActivityAEndpointSink!: FanoutActivityAEndpointSink;
-  public fanoutActivityAEndpointSource!: FanoutActivityAEndpointSource;
-  public fanoutActivityBEndpointSink!: FanoutActivityBEndpointSink;
-  public fanoutActivityBEndpointSource!: FanoutActivityBEndpointSource;
-  public fanoutActivityCEndpointSink!: FanoutActivityCEndpointSink;
-  public fanoutActivityCEndpointSource!: FanoutActivityCEndpointSource;
-  public sequentialActivityAEndpointSink!: SequentialActivityAEndpointSink;
-  public sequentialActivityAEndpointSource!: SequentialActivityAEndpointSource;
-  public sequentialActivityBEndpointSink!: SequentialActivityBEndpointSink;
-  public sequentialActivityBEndpointSource!: SequentialActivityBEndpointSource;
-  public temporalActivityScheduleSource!: TemporalActivityScheduleSource;
   public activityPause!: ActivityPause;
+  public callFanOutActivityA!: FanoutActivityAEndpointSink;
+  public callFanOutActivityB!: FanoutActivityBEndpointSink;
+  public callFanOutActivityC!: FanoutActivityCEndpointSink;
+  public callSequentialActivityA!: SequentialActivityAEndpointSink;
+  public callSequentialActivityB!: SequentialActivityBEndpointSink;
+  public consumeActivityJob!: ActivityJobEndpointSource;
+  public consumeFanOutActivityA!: FanoutActivityAEndpointSource;
+  public consumeFanOutActivityB!: FanoutActivityBEndpointSource;
+  public consumeFanOutActivityC!: FanoutActivityCEndpointSource;
+  public consumeFanOutWorkflowJob!: FanoutWorkflowJobEndpointSource;
+  public consumeSequentialActivityA!: SequentialActivityAEndpointSource;
+  public consumeSequentialActivityB!: SequentialActivityBEndpointSource;
+  public consumeWorkflowJob!: WorkflowJobEndpointSource;
+  public localSchedule!: LocalScheduleSource;
   public observeActivityResult!: ObserveActivityResult;
-  public observeFanoutActivityB!: ObserveFanoutActivityB;
-  public observeFanoutActivityC!: ObserveFanoutActivityC;
+  public observeFanOutActivityB!: ObserveFanoutActivityB;
+  public observeFanOutActivityC!: ObserveFanoutActivityC;
   public observeWorkflowResult!: ObserveWorkflowResult;
   public processActivityJob!: ProcessActivityJob;
-  public processFanoutActivityA!: ProcessFanoutActivityA;
-  public processFanoutActivityB!: ProcessFanoutActivityB;
-  public processFanoutActivityC!: ProcessFanoutActivityC;
+  public processFanOutActivityA!: ProcessFanoutActivityA;
+  public processFanOutActivityB!: ProcessFanoutActivityB;
+  public processFanOutActivityC!: ProcessFanoutActivityC;
   public processScheduledActivity!: ProcessScheduledActivity;
   public processScheduledWorkflow!: ProcessScheduledWorkflow;
   public processSequentialActivityA!: ProcessSequentialActivityA;
@@ -73,18 +74,17 @@ export class ServiceFunctions {
   public processWorkflowJob!: ProcessWorkflowJob;
   public scheduledActivityPause!: ScheduledActivityPause;
   public scheduledWorkflowPause!: ScheduledWorkflowPause;
+  public submitActivityJob!: ActivityJobEndpointSink;
+  public submitFanOutWorkflowJob!: FanoutWorkflowJobEndpointSink;
+  public submitWorkflowJob!: WorkflowJobEndpointSink;
+  public temporalActivitySchedule!: TemporalActivityScheduleSource;
+  public temporalWorkflowSchedule!: TemporalWorkflowScheduleSource;
   public workflowPause!: WorkflowPause;
-  public localScheduleSource!: LocalScheduleSource;
-  public fanoutWorkflowJobEndpointSink!: FanoutWorkflowJobEndpointSink;
-  public fanoutWorkflowJobEndpointSource!: FanoutWorkflowJobEndpointSource;
-  public temporalWorkflowScheduleSource!: TemporalWorkflowScheduleSource;
-  public workflowJobEndpointSink!: WorkflowJobEndpointSink;
-  public workflowJobEndpointSource!: WorkflowJobEndpointSource;
 }
 
 export async function initFunctions(
   context: MessageContext,
-  _config: ConfigSnapshot,
+  config: ConfigSnapshot,
   environment: RuntimeEnvironment,
   makers: ServiceMakers,
 ): Promise<ServiceFunctions> {
@@ -107,112 +107,112 @@ export async function initFunctions(
     };
     const group = await Promise.allSettled([
       invokeMaker(async () => {
-        functions.activityJobEndpointSink = await makers.activityJobEndpointSink(makerContext, environment);
+        functions.activityPause = await makers.activityPause(makerContext, config.named.streams.activityPause, environment);
       }),
       invokeMaker(async () => {
-        functions.activityJobEndpointSource = await makers.activityJobEndpointSource(makerContext, environment);
+        functions.callFanOutActivityA = await makers.callFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityAEndpointSink = await makers.fanoutActivityAEndpointSink(makerContext, environment);
+        functions.callFanOutActivityB = await makers.callFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityAEndpointSource = await makers.fanoutActivityAEndpointSource(makerContext, environment);
+        functions.callFanOutActivityC = await makers.callFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityBEndpointSink = await makers.fanoutActivityBEndpointSink(makerContext, environment);
+        functions.callSequentialActivityA = await makers.callSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityBEndpointSource = await makers.fanoutActivityBEndpointSource(makerContext, environment);
+        functions.callSequentialActivityB = await makers.callSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityCEndpointSink = await makers.fanoutActivityCEndpointSink(makerContext, environment);
+        functions.consumeActivityJob = await makers.consumeActivityJob(makerContext, config.named.endpoints.activityJob, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutActivityCEndpointSource = await makers.fanoutActivityCEndpointSource(makerContext, environment);
+        functions.consumeFanOutActivityA = await makers.consumeFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.sequentialActivityAEndpointSink = await makers.sequentialActivityAEndpointSink(makerContext, environment);
+        functions.consumeFanOutActivityB = await makers.consumeFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.sequentialActivityAEndpointSource = await makers.sequentialActivityAEndpointSource(makerContext, environment);
+        functions.consumeFanOutActivityC = await makers.consumeFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, environment);
       }),
       invokeMaker(async () => {
-        functions.sequentialActivityBEndpointSink = await makers.sequentialActivityBEndpointSink(makerContext, environment);
+        functions.consumeFanOutWorkflowJob = await makers.consumeFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, environment);
       }),
       invokeMaker(async () => {
-        functions.sequentialActivityBEndpointSource = await makers.sequentialActivityBEndpointSource(makerContext, environment);
+        functions.consumeSequentialActivityA = await makers.consumeSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.temporalActivityScheduleSource = await makers.temporalActivityScheduleSource(makerContext, environment);
+        functions.consumeSequentialActivityB = await makers.consumeSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.activityPause = await makers.activityPause(makerContext, environment);
+        functions.consumeWorkflowJob = await makers.consumeWorkflowJob(makerContext, config.named.endpoints.workflowJob, environment);
       }),
       invokeMaker(async () => {
-        functions.observeActivityResult = await makers.observeActivityResult(makerContext, environment);
+        functions.localSchedule = await makers.localSchedule(makerContext, config.named.endpoints.localSchedule, environment);
       }),
       invokeMaker(async () => {
-        functions.observeFanoutActivityB = await makers.observeFanoutActivityB(makerContext, environment);
+        functions.observeActivityResult = await makers.observeActivityResult(makerContext, config.named.streams.observeActivityResult, environment);
       }),
       invokeMaker(async () => {
-        functions.observeFanoutActivityC = await makers.observeFanoutActivityC(makerContext, environment);
+        functions.observeFanOutActivityB = await makers.observeFanOutActivityB(makerContext, config.named.streams.observeFanOutActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.observeWorkflowResult = await makers.observeWorkflowResult(makerContext, environment);
+        functions.observeFanOutActivityC = await makers.observeFanOutActivityC(makerContext, config.named.streams.observeFanOutActivityC, environment);
       }),
       invokeMaker(async () => {
-        functions.processActivityJob = await makers.processActivityJob(makerContext, environment);
+        functions.observeWorkflowResult = await makers.observeWorkflowResult(makerContext, config.named.streams.observeWorkflowResult, environment);
       }),
       invokeMaker(async () => {
-        functions.processFanoutActivityA = await makers.processFanoutActivityA(makerContext, environment);
+        functions.processActivityJob = await makers.processActivityJob(makerContext, config.named.streams.processActivityJob, environment);
       }),
       invokeMaker(async () => {
-        functions.processFanoutActivityB = await makers.processFanoutActivityB(makerContext, environment);
+        functions.processFanOutActivityA = await makers.processFanOutActivityA(makerContext, config.named.streams.processFanOutActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.processFanoutActivityC = await makers.processFanoutActivityC(makerContext, environment);
+        functions.processFanOutActivityB = await makers.processFanOutActivityB(makerContext, config.named.streams.processFanOutActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.processScheduledActivity = await makers.processScheduledActivity(makerContext, environment);
+        functions.processFanOutActivityC = await makers.processFanOutActivityC(makerContext, config.named.streams.processFanOutActivityC, environment);
       }),
       invokeMaker(async () => {
-        functions.processScheduledWorkflow = await makers.processScheduledWorkflow(makerContext, environment);
+        functions.processScheduledActivity = await makers.processScheduledActivity(makerContext, config.named.streams.processScheduledActivity, environment);
       }),
       invokeMaker(async () => {
-        functions.processSequentialActivityA = await makers.processSequentialActivityA(makerContext, environment);
+        functions.processScheduledWorkflow = await makers.processScheduledWorkflow(makerContext, config.named.streams.processScheduledWorkflow, environment);
       }),
       invokeMaker(async () => {
-        functions.processSequentialActivityB = await makers.processSequentialActivityB(makerContext, environment);
+        functions.processSequentialActivityA = await makers.processSequentialActivityA(makerContext, config.named.streams.processSequentialActivityA, environment);
       }),
       invokeMaker(async () => {
-        functions.processWorkflowJob = await makers.processWorkflowJob(makerContext, environment);
+        functions.processSequentialActivityB = await makers.processSequentialActivityB(makerContext, config.named.streams.processSequentialActivityB, environment);
       }),
       invokeMaker(async () => {
-        functions.scheduledActivityPause = await makers.scheduledActivityPause(makerContext, environment);
+        functions.processWorkflowJob = await makers.processWorkflowJob(makerContext, config.named.streams.processWorkflowJob, environment);
       }),
       invokeMaker(async () => {
-        functions.scheduledWorkflowPause = await makers.scheduledWorkflowPause(makerContext, environment);
+        functions.scheduledActivityPause = await makers.scheduledActivityPause(makerContext, config.named.streams.scheduledActivityPause, environment);
       }),
       invokeMaker(async () => {
-        functions.workflowPause = await makers.workflowPause(makerContext, environment);
+        functions.scheduledWorkflowPause = await makers.scheduledWorkflowPause(makerContext, config.named.streams.scheduledWorkflowPause, environment);
       }),
       invokeMaker(async () => {
-        functions.localScheduleSource = await makers.localScheduleSource(makerContext, environment);
+        functions.submitActivityJob = await makers.submitActivityJob(makerContext, config.named.endpoints.activityJob, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutWorkflowJobEndpointSink = await makers.fanoutWorkflowJobEndpointSink(makerContext, environment);
+        functions.submitFanOutWorkflowJob = await makers.submitFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, environment);
       }),
       invokeMaker(async () => {
-        functions.fanoutWorkflowJobEndpointSource = await makers.fanoutWorkflowJobEndpointSource(makerContext, environment);
+        functions.submitWorkflowJob = await makers.submitWorkflowJob(makerContext, config.named.endpoints.workflowJob, environment);
       }),
       invokeMaker(async () => {
-        functions.temporalWorkflowScheduleSource = await makers.temporalWorkflowScheduleSource(makerContext, environment);
+        functions.temporalActivitySchedule = await makers.temporalActivitySchedule(makerContext, config.named.endpoints.temporalActivitySchedule, environment);
       }),
       invokeMaker(async () => {
-        functions.workflowJobEndpointSink = await makers.workflowJobEndpointSink(makerContext, environment);
+        functions.temporalWorkflowSchedule = await makers.temporalWorkflowSchedule(makerContext, config.named.endpoints.temporalWorkflowSchedule, environment);
       }),
       invokeMaker(async () => {
-        functions.workflowJobEndpointSource = await makers.workflowJobEndpointSource(makerContext, environment);
+        functions.workflowPause = await makers.workflowPause(makerContext, config.named.streams.workflowPause, environment);
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.

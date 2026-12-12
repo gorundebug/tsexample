@@ -1,3 +1,4 @@
+import type { GrpcEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type { Completion, MessageContext, RuntimeEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime";
@@ -55,6 +56,7 @@ export class ProcessOrderItemSourceDependencies {}
 
 export async function makeProcessOrderItemSource(
   _context: MessageContext,
+    _config: GrpcEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: ProcessOrderItemSourceDependencies | undefined,
 ): Promise<ProcessOrderItemSource> {

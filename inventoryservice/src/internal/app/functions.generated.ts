@@ -11,14 +11,14 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceFunctions {
-  public processOrderItemSource!: ProcessOrderItemSource;
   public getInventoryItemData!: GetInventoryItemData;
-  public getInventoryItemError!: GetInventoryItemError;
+  public mapInventoryItemError!: GetInventoryItemError;
+  public processInventoryItem!: ProcessOrderItemSource;
 }
 
 export async function initFunctions(
   context: MessageContext,
-  _config: ConfigSnapshot,
+  config: ConfigSnapshot,
   environment: RuntimeEnvironment,
   makers: ServiceMakers,
 ): Promise<ServiceFunctions> {
@@ -41,13 +41,13 @@ export async function initFunctions(
     };
     const group = await Promise.allSettled([
       invokeMaker(async () => {
-        functions.processOrderItemSource = await makers.processOrderItemSource(makerContext, environment);
+        functions.getInventoryItemData = await makers.getInventoryItemData(makerContext, config.named.streams.getInventoryItemData, environment);
       }),
       invokeMaker(async () => {
-        functions.getInventoryItemData = await makers.getInventoryItemData(makerContext, environment);
+        functions.mapInventoryItemError = await makers.mapInventoryItemError(makerContext, config.named.streams.mapInventoryItemError, environment);
       }),
       invokeMaker(async () => {
-        functions.getInventoryItemError = await makers.getInventoryItemError(makerContext, environment);
+        functions.processInventoryItem = await makers.processInventoryItem(makerContext, config.named.endpoints.processOrderItem, environment);
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.

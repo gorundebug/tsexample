@@ -1,3 +1,4 @@
+import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
 import type {
@@ -42,6 +43,7 @@ export class TemporalWorkflowScheduleSourceDependencies {}
 
 export async function makeTemporalWorkflowScheduleSource(
   _context: MessageContext,
+    _config: TemporalEndpointConfig,
   _environment: RuntimeEnvironment,
   _dependencies: TemporalWorkflowScheduleSourceDependencies | undefined
 ): Promise<TemporalWorkflowScheduleSource> {

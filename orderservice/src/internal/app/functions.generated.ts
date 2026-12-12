@@ -16,19 +16,19 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceFunctions {
-  public orderProcessedEndpointSink!: OrderProcessedEndpointSink;
-  public processOrderItemSink!: ProcessOrderItemSink;
-  public processOrderSource!: ProcessOrderSource;
   public mapOrderItemResultToOrderState!: MapOrderItemResultToOrderState;
   public mapToOrderProcessed!: MapToOrderProcessed;
   public mapToOrderState!: MapToOrderState;
+  public processOrder!: ProcessOrderSource;
+  public processOrderItem!: ProcessOrderItemSink;
   public processOrderItems!: ProcessOrderItems;
+  public publishOrderProcessed!: OrderProcessedEndpointSink;
   public softDeadline!: SoftDeadline;
 }
 
 export async function initFunctions(
   context: MessageContext,
-  _config: ConfigSnapshot,
+  config: ConfigSnapshot,
   environment: RuntimeEnvironment,
   makers: ServiceMakers,
 ): Promise<ServiceFunctions> {
@@ -51,28 +51,28 @@ export async function initFunctions(
     };
     const group = await Promise.allSettled([
       invokeMaker(async () => {
-        functions.orderProcessedEndpointSink = await makers.orderProcessedEndpointSink(makerContext, environment);
+        functions.mapOrderItemResultToOrderState = await makers.mapOrderItemResultToOrderState(makerContext, config.named.streams.mapOrderItemResultToOrderState, environment);
       }),
       invokeMaker(async () => {
-        functions.processOrderItemSink = await makers.processOrderItemSink(makerContext, environment);
+        functions.mapToOrderProcessed = await makers.mapToOrderProcessed(makerContext, config.named.streams.mapToOrderProcessed, environment);
       }),
       invokeMaker(async () => {
-        functions.processOrderSource = await makers.processOrderSource(makerContext, environment);
+        functions.mapToOrderState = await makers.mapToOrderState(makerContext, config.named.streams.mapToOrderState, environment);
       }),
       invokeMaker(async () => {
-        functions.mapOrderItemResultToOrderState = await makers.mapOrderItemResultToOrderState(makerContext, environment);
+        functions.processOrder = await makers.processOrder(makerContext, config.named.endpoints.processOrder, environment);
       }),
       invokeMaker(async () => {
-        functions.mapToOrderProcessed = await makers.mapToOrderProcessed(makerContext, environment);
+        functions.processOrderItem = await makers.processOrderItem(makerContext, config.named.endpoints.processOrderItem, environment);
       }),
       invokeMaker(async () => {
-        functions.mapToOrderState = await makers.mapToOrderState(makerContext, environment);
+        functions.processOrderItems = await makers.processOrderItems(makerContext, config.named.streams.processOrderItems, environment);
       }),
       invokeMaker(async () => {
-        functions.processOrderItems = await makers.processOrderItems(makerContext, environment);
+        functions.publishOrderProcessed = await makers.publishOrderProcessed(makerContext, config.named.endpoints.orderProcessed, environment);
       }),
       invokeMaker(async () => {
-        functions.softDeadline = await makers.softDeadline(makerContext, environment);
+        functions.softDeadline = await makers.softDeadline(makerContext, config.named.streams.softDeadline, environment);
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.

@@ -34,37 +34,37 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceFunctions {
+  public analyticsSchedule!: AnalyticsScheduleSource;
+  public consumeOrderProcessed!: OrderProcessedEndpointSource;
   public countOrderProcessed!: CountOrderProcessed;
-  public analyticsScheduleSource!: AnalyticsScheduleSource;
+  public analyticsOrders!: AnalyticsOrdersSource;
+  public analyticsPayments!: AnalyticsPaymentsSource;
+  public analyticsShipments!: AnalyticsShipmentsSource;
   public advanceCycleAnalytics!: AdvanceCycleAnalytics;
   public completeCycleAnalytics!: CompleteCycleAnalytics;
   public continueCycleAnalytics!: ContinueCycleAnalytics;
-  public analyticsOrdersSource!: AnalyticsOrdersSource;
-  public analyticsPaymentsSource!: AnalyticsPaymentsSource;
-  public analyticsShipmentsSource!: AnalyticsShipmentsSource;
-  public cycleAnalyticsInputSource!: CycleAnalyticsInputSource;
-  public cycleAnalyticsResultSink!: CycleAnalyticsResultSink;
-  public highValueAnalyticsSink!: HighValueAnalyticsSink;
-  public joinedAnalyticsSink!: JoinedAnalyticsSink;
-  public orderProcessedEndpointSource!: OrderProcessedEndpointSource;
-  public standardAnalyticsSink!: StandardAnalyticsSink;
-  public substreamAnalyticsInputSource!: SubstreamAnalyticsInputSource;
-  public substreamAnalyticsResultSink!: SubstreamAnalyticsResultSink;
+  public cycleAnalyticsInput!: CycleAnalyticsInputSource;
+  public writeCycleAnalytics!: CycleAnalyticsResultSink;
   public joinOrderPaymentAnalytics!: JoinOrderPaymentAnalytics;
   public keyOrdersForJoin!: KeyOrdersForJoin;
   public keyPaymentsForJoin!: KeyPaymentsForJoin;
+  public writeJoinedAnalytics!: JoinedAnalyticsSink;
   public keyOrdersForMultiJoin!: KeyOrdersForMultiJoin;
   public keyPaymentsForMultiJoin!: KeyPaymentsForMultiJoin;
   public keyShipmentsForMultiJoin!: KeyShipmentsForMultiJoin;
   public multiJoinAnalyticsEvents!: MultiJoinAnalyticsEvents;
   public routeAnalyticsResult!: RouteAnalyticsResult;
+  public writeHighValueAnalytics!: HighValueAnalyticsSink;
+  public writeStandardAnalytics!: StandardAnalyticsSink;
   public buildSubstreamAnalyticsResult!: BuildSubstreamAnalyticsResult;
   public invokeAnalyticsSubstream!: InvokeAnalyticsSubstream;
+  public substreamAnalyticsInput!: SubstreamAnalyticsInputSource;
+  public writeSubstreamAnalytics!: SubstreamAnalyticsResultSink;
 }
 
 export async function initFunctions(
   context: MessageContext,
-  _config: ConfigSnapshot,
+  config: ConfigSnapshot,
   environment: RuntimeEnvironment,
   makers: ServiceMakers,
 ): Promise<ServiceFunctions> {
@@ -87,82 +87,82 @@ export async function initFunctions(
     };
     const group = await Promise.allSettled([
       invokeMaker(async () => {
-        functions.countOrderProcessed = await makers.countOrderProcessed(makerContext, environment);
+        functions.analyticsSchedule = await makers.analyticsSchedule(makerContext, config.named.endpoints.analyticsSchedule, environment);
       }),
       invokeMaker(async () => {
-        functions.analyticsScheduleSource = await makers.analyticsScheduleSource(makerContext, environment);
+        functions.consumeOrderProcessed = await makers.consumeOrderProcessed(makerContext, config.named.endpoints.orderProcessed, environment);
       }),
       invokeMaker(async () => {
-        functions.advanceCycleAnalytics = await makers.advanceCycleAnalytics(makerContext, environment);
+        functions.countOrderProcessed = await makers.countOrderProcessed(makerContext, config.named.streams.countOrderProcessed, environment);
       }),
       invokeMaker(async () => {
-        functions.completeCycleAnalytics = await makers.completeCycleAnalytics(makerContext, environment);
+        functions.analyticsOrders = await makers.analyticsOrders(makerContext, config.named.endpoints.analyticsOrders, environment);
       }),
       invokeMaker(async () => {
-        functions.continueCycleAnalytics = await makers.continueCycleAnalytics(makerContext, environment);
+        functions.analyticsPayments = await makers.analyticsPayments(makerContext, config.named.endpoints.analyticsPayments, environment);
       }),
       invokeMaker(async () => {
-        functions.analyticsOrdersSource = await makers.analyticsOrdersSource(makerContext, environment);
+        functions.analyticsShipments = await makers.analyticsShipments(makerContext, config.named.endpoints.analyticsShipments, environment);
       }),
       invokeMaker(async () => {
-        functions.analyticsPaymentsSource = await makers.analyticsPaymentsSource(makerContext, environment);
+        functions.advanceCycleAnalytics = await makers.advanceCycleAnalytics(makerContext, config.named.streams.advanceCycleAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.analyticsShipmentsSource = await makers.analyticsShipmentsSource(makerContext, environment);
+        functions.completeCycleAnalytics = await makers.completeCycleAnalytics(makerContext, config.named.streams.completeCycleAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.cycleAnalyticsInputSource = await makers.cycleAnalyticsInputSource(makerContext, environment);
+        functions.continueCycleAnalytics = await makers.continueCycleAnalytics(makerContext, config.named.streams.continueCycleAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.cycleAnalyticsResultSink = await makers.cycleAnalyticsResultSink(makerContext, environment);
+        functions.cycleAnalyticsInput = await makers.cycleAnalyticsInput(makerContext, config.named.endpoints.cycleAnalyticsInput, environment);
       }),
       invokeMaker(async () => {
-        functions.highValueAnalyticsSink = await makers.highValueAnalyticsSink(makerContext, environment);
+        functions.writeCycleAnalytics = await makers.writeCycleAnalytics(makerContext, config.named.endpoints.cycleAnalyticsResult, environment);
       }),
       invokeMaker(async () => {
-        functions.joinedAnalyticsSink = await makers.joinedAnalyticsSink(makerContext, environment);
+        functions.joinOrderPaymentAnalytics = await makers.joinOrderPaymentAnalytics(makerContext, config.named.streams.joinOrderPaymentAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.orderProcessedEndpointSource = await makers.orderProcessedEndpointSource(makerContext, environment);
+        functions.keyOrdersForJoin = await makers.keyOrdersForJoin(makerContext, config.named.streams.keyOrdersForJoin, environment);
       }),
       invokeMaker(async () => {
-        functions.standardAnalyticsSink = await makers.standardAnalyticsSink(makerContext, environment);
+        functions.keyPaymentsForJoin = await makers.keyPaymentsForJoin(makerContext, config.named.streams.keyPaymentsForJoin, environment);
       }),
       invokeMaker(async () => {
-        functions.substreamAnalyticsInputSource = await makers.substreamAnalyticsInputSource(makerContext, environment);
+        functions.writeJoinedAnalytics = await makers.writeJoinedAnalytics(makerContext, config.named.endpoints.joinedAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.substreamAnalyticsResultSink = await makers.substreamAnalyticsResultSink(makerContext, environment);
+        functions.keyOrdersForMultiJoin = await makers.keyOrdersForMultiJoin(makerContext, config.named.streams.keyOrdersForMultiJoin, environment);
       }),
       invokeMaker(async () => {
-        functions.joinOrderPaymentAnalytics = await makers.joinOrderPaymentAnalytics(makerContext, environment);
+        functions.keyPaymentsForMultiJoin = await makers.keyPaymentsForMultiJoin(makerContext, config.named.streams.keyPaymentsForMultiJoin, environment);
       }),
       invokeMaker(async () => {
-        functions.keyOrdersForJoin = await makers.keyOrdersForJoin(makerContext, environment);
+        functions.keyShipmentsForMultiJoin = await makers.keyShipmentsForMultiJoin(makerContext, config.named.streams.keyShipmentsForMultiJoin, environment);
       }),
       invokeMaker(async () => {
-        functions.keyPaymentsForJoin = await makers.keyPaymentsForJoin(makerContext, environment);
+        functions.multiJoinAnalyticsEvents = await makers.multiJoinAnalyticsEvents(makerContext, config.named.streams.multiJoinAnalyticsEvents, environment);
       }),
       invokeMaker(async () => {
-        functions.keyOrdersForMultiJoin = await makers.keyOrdersForMultiJoin(makerContext, environment);
+        functions.routeAnalyticsResult = await makers.routeAnalyticsResult(makerContext, config.named.streams.routeAnalyticsResult, environment);
       }),
       invokeMaker(async () => {
-        functions.keyPaymentsForMultiJoin = await makers.keyPaymentsForMultiJoin(makerContext, environment);
+        functions.writeHighValueAnalytics = await makers.writeHighValueAnalytics(makerContext, config.named.endpoints.highValueAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.keyShipmentsForMultiJoin = await makers.keyShipmentsForMultiJoin(makerContext, environment);
+        functions.writeStandardAnalytics = await makers.writeStandardAnalytics(makerContext, config.named.endpoints.standardAnalytics, environment);
       }),
       invokeMaker(async () => {
-        functions.multiJoinAnalyticsEvents = await makers.multiJoinAnalyticsEvents(makerContext, environment);
+        functions.buildSubstreamAnalyticsResult = await makers.buildSubstreamAnalyticsResult(makerContext, config.named.streams.buildSubstreamAnalyticsResult, environment);
       }),
       invokeMaker(async () => {
-        functions.routeAnalyticsResult = await makers.routeAnalyticsResult(makerContext, environment);
+        functions.invokeAnalyticsSubstream = await makers.invokeAnalyticsSubstream(makerContext, config.named.streams.invokeAnalyticsSubstream, environment);
       }),
       invokeMaker(async () => {
-        functions.buildSubstreamAnalyticsResult = await makers.buildSubstreamAnalyticsResult(makerContext, environment);
+        functions.substreamAnalyticsInput = await makers.substreamAnalyticsInput(makerContext, config.named.endpoints.substreamAnalyticsInput, environment);
       }),
       invokeMaker(async () => {
-        functions.invokeAnalyticsSubstream = await makers.invokeAnalyticsSubstream(makerContext, environment);
+        functions.writeSubstreamAnalytics = await makers.writeSubstreamAnalytics(makerContext, config.named.endpoints.substreamAnalyticsResult, environment);
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.
