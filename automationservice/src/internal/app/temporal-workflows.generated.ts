@@ -6,19 +6,17 @@ export {
 } from "@gorundebug/tsservicelib/datasource/temporal/workflow";
 
 import {
-  FunctionCollector,
   MessageContext,
   RuntimeConfig,
   makeDefaultSerdeRegistry,
 } from "@gorundebug/tsservicelib/runtime/graph";
 import {
-  ScheduleBackend,
   TemporalWorkflowEnvironment,
   currentTemporalWorkflowMessageContext,
   executeTemporalWorkflowEndpoint,
+  executeTemporalScheduleWorkflowEndpoint,
   makeTemporalWorkflowSinkEndpointConsumer,
   makeTemporalWorkflowSinkEndpointConsumerWithResult,
-  makeScheduleTrigger,
   type EndpointWireResult,
   type EndpointWorkflowRequest,
 } from "@gorundebug/tsservicelib/datasource/temporal/workflow";
@@ -93,34 +91,11 @@ async function executeGeneratedWorkflow(
         },
       });
     case EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE:
-      return executeTemporalWorkflowEndpoint({
+      return executeTemporalScheduleWorkflowEndpoint({
         request,
         environment,
         stream: streams.temporalWorkflowSchedule,
-        activate: (messageContext, envelope) => {
-          if (
-            !envelope.scheduled ||
-            envelope.scheduleId === "" ||
-            envelope.scheduledAtUnixMillis <= 0 ||
-            envelope.firedAtUnixMillis <= 0
-          ) {
-            throw new Error("invalid Temporal schedule envelope");
-          }
-          const trigger = makeScheduleTrigger(
-            envelope.endpointId,
-            envelope.scheduleId,
-            new Date(envelope.scheduledAtUnixMillis).toISOString(),
-            new Date(envelope.firedAtUnixMillis).toISOString(),
-            ScheduleBackend.Temporal,
-          );
-          return functions.temporalWorkflowScheduleSource.onTrigger(
-            messageContext,
-            trigger,
-            new FunctionCollector((nextContext, value) =>
-              streams.temporalWorkflowSchedule.consume(nextContext, value),
-            ),
-          );
-        },
+        handler: functions.temporalWorkflowScheduleSource,
       });
     default:
       throw new Error(`unknown generated Temporal Workflow endpoint ${String(endpointId)}`);

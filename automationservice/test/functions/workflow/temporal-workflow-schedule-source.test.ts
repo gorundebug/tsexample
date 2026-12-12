@@ -1,8 +1,8 @@
+import { makeTestStreamContext } from "../../support/stream.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  FunctionCollector,
   MessageContext,
   ScheduleBackend,
   makeScheduleTrigger
@@ -10,7 +10,7 @@ import {
 
 import { TemporalWorkflowScheduleSource } from "#internal/functions/workflow/temporal-workflow-schedule-source.js";
 
-void test("TemporalWorkflowScheduleSource converts the trigger to a Workflow input", async () => {
+void test("TemporalWorkflowScheduleSource converts the trigger to a Workflow input", async (t) => {
   const function_ = new TemporalWorkflowScheduleSource();
   const collected: string[] = [];
   const trigger = makeScheduleTrigger(
@@ -21,13 +21,11 @@ void test("TemporalWorkflowScheduleSource converts the trigger to a Workflow inp
     ScheduleBackend.Temporal
   );
 
-  await function_.onTrigger(
-    new MessageContext(),
-    trigger,
-    new FunctionCollector((_context, value) => {
-      collected.push(value);
-    })
-  );
+  const context = new MessageContext(t.signal);
+  const sc = makeTestStreamContext<string, string, Error>(collected, []);
+  const begun = function_.beginRequest(context, sc);
+  await function_.consumeMessage(begun.context, sc, begun.state, trigger);
+  function_.endRequest(begun.context, sc, undefined, begun.state);
 
   assert.deepEqual(collected, [`scheduled-workflow:workflow-schedule:${trigger.triggerId}`]);
 });

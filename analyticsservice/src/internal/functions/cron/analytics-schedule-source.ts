@@ -1,18 +1,40 @@
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { MessageContext, RuntimeEnvironment, Collector, ScheduleEndpointFunction, ScheduleTrigger } from "@gorundebug/tsservicelib/runtime/graph";
+import type {
+  MessageContext,
+  RuntimeEnvironment,
+  StreamContext,
+  ScheduleEndpointFunction,
+  ScheduleTrigger
+} from "@gorundebug/tsservicelib/runtime/graph";
 
 export type AnalyticsScheduleSourceHandlerState = undefined;
 
 /** Create an analytics job message identifying the local scheduled firing. */
-export class AnalyticsScheduleSource implements ScheduleEndpointFunction<string> {
-  public onTrigger(
-    context: MessageContext,
-    trigger: Readonly<ScheduleTrigger>,
-    out: Collector<string>,
-  ): void | Promise<void> {
-    return out.out(context, `analytics:${trigger.scheduleId}:${trigger.triggerId}`);
+export class AnalyticsScheduleSource implements ScheduleEndpointFunction<
+  AnalyticsScheduleSourceHandlerState,
+  string,
+  string,
+  Error
+> {
+  public beginRequest(context: MessageContext, _stream: StreamContext<string, string, Error>) {
+    return { context, state: undefined };
   }
+
+  public consumeMessage(
+    context: MessageContext,
+    sc: StreamContext<string, string, Error>,
+    _state: AnalyticsScheduleSourceHandlerState,
+    trigger: Readonly<ScheduleTrigger>
+  ): void | Promise<void> {
+    return sc.collect(context, `analytics:${trigger.scheduleId}:${trigger.triggerId}`);
+  }
+  public endRequest(
+    _context: MessageContext,
+    _stream: StreamContext<string, string, Error>,
+    _error: Error | undefined,
+    _state: AnalyticsScheduleSourceHandlerState | undefined
+  ): void {}
 }
 
 /** Construct AnalyticsScheduleSource once while the service graph is initialized. */
@@ -21,7 +43,7 @@ export class AnalyticsScheduleSourceDependencies {}
 export async function makeAnalyticsScheduleSource(
   _context: MessageContext,
   _environment: RuntimeEnvironment,
-  _dependencies: AnalyticsScheduleSourceDependencies | undefined,
+  _dependencies: AnalyticsScheduleSourceDependencies | undefined
 ): Promise<AnalyticsScheduleSource> {
   return new AnalyticsScheduleSource();
 }
