@@ -35,9 +35,17 @@ export async function makeActivityPause(
   void environment;
 
   const result = new ActivityPause(_config.duration);
-  environment.registerConfigListener((snapshot) => {
+  const parse = (snapshot: import("@gorundebug/tsservicelib/runtime").RuntimeConfig) => {
     const updated = snapshot.streamById(_config.id);
-    if (updated) result.delayMs = requireDelayStreamConfig(updated).duration;
+    if (!updated) throw new Error("delay stream missing");
+    return requireDelayStreamConfig(updated).duration;
+  };
+  environment.registerConfigListener({
+    verifyConfig(snapshot) {
+      try { parse(snapshot); return undefined; }
+      catch (error) { return error instanceof Error ? error : new Error(String(error)); }
+    },
+    applyConfig(snapshot) { result.delayMs = parse(snapshot); }
   });
   return result;
 }

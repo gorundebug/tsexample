@@ -19,6 +19,7 @@ import {
   makeTemporalWorkflowSinkEndpointConsumerWithResult,
   type EndpointWireResult,
   type EndpointWorkflowRequest,
+  deserializeConfigSnapshot,
 } from "@gorundebug/tsservicelib/datasource/temporal/workflow";
 
 import {
@@ -38,12 +39,13 @@ async function executeGeneratedWorkflow(
   request: EndpointWorkflowRequest,
   endpointId: number,
 ): Promise<EndpointWireResult> {
-  const runtime = new RuntimeConfig(request.runtimeConfig);
+  const recordedConfig = deserializeConfigSnapshot(request.runtimeConfig);
+  const runtime = new RuntimeConfig(recordedConfig);
   const config = new ConfigSnapshot(runtime);
   const registry = makeDefaultSerdeRegistry();
   registerGeneratedSerdes(registry);
   const environment = new TemporalWorkflowEnvironment(
-    request.runtimeConfig,
+    recordedConfig,
     ServiceIds.AUTOMATION_SERVICE,
     registry,
     {

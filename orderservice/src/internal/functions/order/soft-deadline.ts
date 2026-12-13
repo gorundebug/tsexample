@@ -32,9 +32,17 @@ export async function makeSoftDeadline(
   _dependencies: SoftDeadlineDependencies | undefined,
 ): Promise<SoftDeadline> {
   const result = new SoftDeadline(_config.duration);
-  _environment.registerConfigListener((snapshot) => {
+  const parse = (snapshot: import("@gorundebug/tsservicelib/runtime").RuntimeConfig) => {
     const updated = snapshot.streamById(_config.id);
-    if (updated) result.delayMs = requireDelayStreamConfig(updated).duration;
+    if (!updated) throw new Error("delay stream missing");
+    return requireDelayStreamConfig(updated).duration;
+  };
+  _environment.registerConfigListener({
+    verifyConfig(snapshot) {
+      try { parse(snapshot); return undefined; }
+      catch (error) { return error instanceof Error ? error : new Error(String(error)); }
+    },
+    applyConfig(snapshot) { result.delayMs = parse(snapshot); }
   });
   return result;
 }
