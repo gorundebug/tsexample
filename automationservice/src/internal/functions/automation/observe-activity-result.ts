@@ -1,7 +1,7 @@
 import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
 /** Preserve the result returned through the on-demand Activity endpoint. */
@@ -22,7 +22,7 @@ export class ObserveActivityResultDependencies {}
 export async function makeObserveActivityResult(
   context: MessageContext,
     _config: MapStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: ObserveActivityResultDependencies | undefined,
 ): Promise<ObserveActivityResult> {
   void context;

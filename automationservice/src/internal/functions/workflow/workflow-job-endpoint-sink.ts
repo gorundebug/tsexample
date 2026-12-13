@@ -1,7 +1,7 @@
 import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { MessageContext, RuntimeEnvironment, Stream, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
+import type { MessageContext, ServiceEnvironment, Stream, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   TemporalEndpointHandler,
 } from "@gorundebug/tsservicelib/datasink/temporal";
@@ -29,7 +29,7 @@ export class WorkflowJobEndpointSinkDependencies {}
 export async function makeWorkflowJobEndpointSink(
   _context: MessageContext,
     _config: TemporalEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: WorkflowJobEndpointSinkDependencies | undefined,
 ): Promise<WorkflowJobEndpointSink> {
   return new WorkflowJobEndpointSink();

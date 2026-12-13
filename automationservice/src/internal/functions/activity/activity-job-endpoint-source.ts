@@ -1,7 +1,7 @@
 import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { MessageContext, RuntimeEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
+import type { MessageContext, ServiceEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   TemporalEndpointHandler,
 } from "@gorundebug/tsservicelib/datasource/temporal";
@@ -27,7 +27,7 @@ export class ActivityJobEndpointSourceDependencies {}
 export async function makeActivityJobEndpointSource(
   _context: MessageContext,
     _config: TemporalEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: ActivityJobEndpointSourceDependencies | undefined,
 ): Promise<ActivityJobEndpointSource> {
   return new ActivityJobEndpointSource();

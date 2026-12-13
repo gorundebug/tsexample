@@ -1,7 +1,7 @@
 import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type { SubStream } from "@gorundebug/tsservicelib/runtime/graph";
 import { SubStreamCollectorFunc } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
@@ -31,7 +31,7 @@ export class InvokeAnalyticsSubstreamDependencies {}
 export async function makeInvokeAnalyticsSubstream(
   context: MessageContext,
     _config: MapStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: InvokeAnalyticsSubstreamDependencies | undefined,
 ): Promise<InvokeAnalyticsSubstream> {
   void context; void environment;

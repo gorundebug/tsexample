@@ -1,7 +1,7 @@
 import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { MessageContext, RuntimeEnvironment, Collector, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { MessageContext, ServiceEnvironment, Collector, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   EndpointHandler as CustomSinkEndpointHandler,
 } from "@gorundebug/tsservicelib/datasink/localsink";
@@ -34,7 +34,7 @@ export class JoinedAnalyticsSinkDependencies {}
 export async function makeJoinedAnalyticsSink(
   _context: MessageContext,
     _config: CustomEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: JoinedAnalyticsSinkDependencies | undefined,
 ): Promise<JoinedAnalyticsSink> {
   return new JoinedAnalyticsSink();

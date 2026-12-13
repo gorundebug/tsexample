@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   FunctionCollector,
   MessageContext,
-  type RuntimeEnvironment,
+  type ServiceEnvironment,
   type Stream,
   type StreamConfig,
 } from "@gorundebug/tsservicelib/runtime";
@@ -52,7 +52,7 @@ class TestStream implements Stream {
   public readonly name = "countOrderProcessed";
   public readonly transformationName = "process";
 
-  public runtimeEnvironment(): RuntimeEnvironment {
+  public runtimeEnvironment(): ServiceEnvironment {
     throw new Error("not used by CountOrderProcessed");
   }
 

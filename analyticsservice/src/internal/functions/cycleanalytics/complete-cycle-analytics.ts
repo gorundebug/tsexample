@@ -1,7 +1,7 @@
 import type { FilterStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   FilterFunction,
 } from "@gorundebug/tsservicelib/transformation";
@@ -22,7 +22,7 @@ export class CompleteCycleAnalyticsDependencies {}
 export async function makeCompleteCycleAnalytics(
   context: MessageContext,
     _config: FilterStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: CompleteCycleAnalyticsDependencies | undefined,
 ): Promise<CompleteCycleAnalytics> {
   void context; void environment;

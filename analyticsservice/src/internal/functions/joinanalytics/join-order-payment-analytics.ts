@@ -1,7 +1,7 @@
 import type { JoinStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   JoinFunction,
 } from "@gorundebug/tsservicelib/transformation";
@@ -23,7 +23,7 @@ export class JoinOrderPaymentAnalyticsDependencies {}
 export async function makeJoinOrderPaymentAnalytics(
   context: MessageContext,
     _config: JoinStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: JoinOrderPaymentAnalyticsDependencies | undefined,
 ): Promise<JoinOrderPaymentAnalytics> {
   void context; void environment;

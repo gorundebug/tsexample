@@ -4,7 +4,7 @@ import test from "node:test";
 import { ScheduledWorkflowPause } from "#internal/functions/automation/scheduled-workflow-pause.js";
 
 void test("ScheduledWorkflowPause exposes its canonical function contract", () => {
-  const function_ = new ScheduledWorkflowPause();
+  const function_ = new ScheduledWorkflowPause(100);
   assert.equal(typeof function_.duration, "function");
   assert.equal(typeof function_.delayError, "function");
 });

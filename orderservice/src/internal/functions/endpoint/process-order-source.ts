@@ -3,7 +3,7 @@ import type { HttpEndpointConfig } from "@gorundebug/tsservicelib/runtime/config
 
 import { randomUUID } from "node:crypto";
 
-import type { MessageContext, RuntimeEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime";
+import type { MessageContext, ServiceEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime";
 import type {
   EndpointHandler as HttpSourceEndpointHandler,
   HandlerData,
@@ -149,7 +149,7 @@ export class ProcessOrderSourceDependencies {}
 export async function makeProcessOrderSource(
   _context: MessageContext,
     _config: HttpEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: ProcessOrderSourceDependencies | undefined,
 ): Promise<ProcessOrderSource> {
   return new ProcessOrderSource(5_000);

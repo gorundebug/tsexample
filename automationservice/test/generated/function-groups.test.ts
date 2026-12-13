@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { MessageContext, RuntimeConfigStore, ServiceEnvironment } from "@gorundebug/tsservicelib/runtime";
+import { MessageContext, RuntimeConfigStore, ServiceRuntimeEnvironment } from "@gorundebug/tsservicelib/runtime";
 
 import { Config } from "#internal/config/config.js";
 import { ServiceIds } from "#internal/config/config.generated.js";
@@ -14,7 +14,7 @@ const groups: readonly (readonly (keyof ServiceFunctions)[])[] = [
 
 async function setup() {
   const config = await Config.load([]);
-  const environment = new ServiceEnvironment(new RuntimeConfigStore(config.runtime), ServiceIds.AUTOMATION_SERVICE);
+  const environment = new ServiceRuntimeEnvironment(new RuntimeConfigStore(config.runtime), ServiceIds.AUTOMATION_SERVICE);
   return { config, environment, makers: defaultMakers(), context: new MessageContext() };
 }
 

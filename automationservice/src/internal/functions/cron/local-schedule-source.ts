@@ -3,7 +3,7 @@ import type { CronEndpointConfig } from "@gorundebug/tsservicelib/runtime/config
 
 import type {
   MessageContext,
-  RuntimeEnvironment,
+  ServiceEnvironment,
   StreamContext,
   ScheduleEndpointFunction,
   ScheduleTrigger
@@ -44,7 +44,7 @@ export class LocalScheduleSourceDependencies {}
 export async function makeLocalScheduleSource(
   _context: MessageContext,
     _config: CronEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: LocalScheduleSourceDependencies | undefined
 ): Promise<LocalScheduleSource> {
   return new LocalScheduleSource();

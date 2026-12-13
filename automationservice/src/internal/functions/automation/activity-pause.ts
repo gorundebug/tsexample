@@ -1,14 +1,16 @@
 import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import { requireDelayStreamConfig } from "@gorundebug/tsservicelib/runtime/graph";
 import type { DelayFunction } from "@gorundebug/tsservicelib/transformation";
 
 /** Apply the ordinary local Delay while processing an on-demand Temporal Activity. */
 export class ActivityPause implements DelayFunction<string> {
-  public duration(_context: MessageContext, stream: Stream, _value: Readonly<string>): number {
-    return requireDelayStreamConfig(stream.config()).duration;
+  public constructor(public delayMs: number) {}
+
+  public duration(_context: MessageContext, _stream: Stream, _value: Readonly<string>): number {
+    return this.delayMs;
   }
 
   public delayError(
@@ -26,11 +28,16 @@ export class ActivityPauseDependencies {}
 export async function makeActivityPause(
   context: MessageContext,
     _config: DelayStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: ActivityPauseDependencies | undefined,
 ): Promise<ActivityPause> {
   void context;
   void environment;
 
-  return new ActivityPause();
+  const result = new ActivityPause(_config.duration);
+  environment.registerConfigListener((snapshot) => {
+    const updated = snapshot.streamById(_config.id);
+    if (updated) result.delayMs = requireDelayStreamConfig(updated).duration;
+  });
+  return result;
 }

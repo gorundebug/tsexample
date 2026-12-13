@@ -1,7 +1,7 @@
 import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
 import type {
   MapFunction,
 } from "@gorundebug/tsservicelib/transformation";
@@ -28,7 +28,7 @@ export class MapToOrderStateDependencies {}
 export async function makeMapToOrderState(
   _context: MessageContext,
     _config: MapStreamConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: MapToOrderStateDependencies | undefined,
 ): Promise<MapToOrderState> {
   return new MapToOrderState();

@@ -1,7 +1,7 @@
 import type { KeyByStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   KeyByFunction,
 } from "@gorundebug/tsservicelib/transformation";
@@ -22,7 +22,7 @@ export class KeyOrdersForJoinDependencies {}
 export async function makeKeyOrdersForJoin(
   context: MessageContext,
     _config: KeyByStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: KeyOrdersForJoinDependencies | undefined,
 ): Promise<KeyOrdersForJoin> {
   void context; void environment;

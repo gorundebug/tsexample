@@ -1,7 +1,7 @@
 import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, RuntimeEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   MapFunction,
 } from "@gorundebug/tsservicelib/transformation";
@@ -22,7 +22,7 @@ export class AdvanceCycleAnalyticsDependencies {}
 export async function makeAdvanceCycleAnalytics(
   context: MessageContext,
     _config: MapStreamConfig,
-  environment: RuntimeEnvironment,
+  environment: ServiceEnvironment,
   _dependencies: AdvanceCycleAnalyticsDependencies | undefined,
 ): Promise<AdvanceCycleAnalytics> {
   void context; void environment;

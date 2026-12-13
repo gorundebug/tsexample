@@ -1,7 +1,7 @@
 import type { CustomEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { Consumer, Context, MessageContext, RuntimeEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
+import type { Consumer, Context, MessageContext, ServiceEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
   DataProducer,
   EndpointHandler as CustomSourceEndpointHandler,
@@ -49,7 +49,7 @@ export class SubstreamAnalyticsInputSourceDependencies {}
 export async function makeSubstreamAnalyticsInputSource(
   _context: MessageContext,
     _config: CustomEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: SubstreamAnalyticsInputSourceDependencies | undefined,
 ): Promise<SubstreamAnalyticsInputSource> {
   return new SubstreamAnalyticsInputSource();

@@ -3,7 +3,7 @@ import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/co
 
 import type {
   MessageContext,
-  RuntimeEnvironment,
+  ServiceEnvironment,
   StreamContext,
   ScheduleEndpointFunction,
   ScheduleTrigger
@@ -44,7 +44,7 @@ export class TemporalWorkflowScheduleSourceDependencies {}
 export async function makeTemporalWorkflowScheduleSource(
   _context: MessageContext,
     _config: TemporalEndpointConfig,
-  _environment: RuntimeEnvironment,
+  _environment: ServiceEnvironment,
   _dependencies: TemporalWorkflowScheduleSourceDependencies | undefined
 ): Promise<TemporalWorkflowScheduleSource> {
   return new TemporalWorkflowScheduleSource();
