@@ -1,5 +1,6 @@
 import {
   FunctionCollector,
+  Properties,
   StreamContext,
   StubSerde,
   makeStreamSerde,
@@ -14,7 +15,7 @@ import type { RuntimeEnvironment, Stream, StreamConfig } from "@gorundebug/tsser
 const config: StreamConfig = {
   id: 1,
   name: "test",
-  properties: {},
+  properties: new Properties(),
   type: "Map",
   pipeline: "test",
   idService: 4,

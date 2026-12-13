@@ -1,5 +1,6 @@
 import {
   FunctionCollector,
+  Properties,
   SinkStreamContext,
   StreamContext,
   StubSerde,
@@ -18,7 +19,7 @@ import {
 const defaultConfig: StreamConfig = {
   id: 1,
   name: "test",
-  properties: {},
+  properties: new Properties(),
   type: "Map",
   pipeline: "test",
   idService: 1,
