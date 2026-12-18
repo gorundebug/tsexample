@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `map` |
-| File | `automationservice/src/internal/functions/process-scheduled-activity.ts` |
-| Test | `automationservice/test/functions/process-scheduled-activity.test.ts` |
+| File | `automationservice/src/internal/functions/automation/process-scheduled-activity.ts` |
+| Test | `automationservice/test/functions/automation/process-scheduled-activity.test.ts` |
 | Service | `Automation Service` |
 
 
@@ -24,8 +24,11 @@ Return the visible result of one scheduled Activity execution.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `automationservice/src/internal/functions/process-scheduled-activity.ts` and preserve its generated contract
-- [ ] Implement meaningful assertions in `automationservice/test/functions/process-scheduled-activity.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] automationservice/task23.md — ProcessScheduledActivity — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `automationservice/src/internal/functions/automation/process-scheduled-activity.ts` and preserve its generated contract
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `automationservice/test/functions/automation/process-scheduled-activity.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] automationservice/task23.md — ProcessScheduledActivity — TypeScript — done`

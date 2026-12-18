@@ -32,7 +32,9 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
   const result = new RecordingResult();
   const sender = new RecordingSender();
 
-  await function_.consumeMessage(context, stream, undefined, request, result, sender);
+  const begin = function_.beginRequest(context, stream);
+  assert.equal(begin.context, context);
+  await function_.consumeMessage(begin.context, stream, begin.state, request, result, sender);
 
   assert.deepEqual(values, [
     { orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 0 },
@@ -63,6 +65,10 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
     reserved: value.reserved,
     status: value.status,
   })), [{ availableQty: 3, reserved: true, status: "CONFIRMED" }]);
+  function_.eof(context, stream, begin.state);
+  function_.endRequest(context, stream, undefined, begin.state);
+  function_.endRequest(context, stream, new Error("request failed"), begin.state);
+  assert.equal(sender.values.length, 1);
 });
 
 class RecordingSender implements Sender<ProcessOrderItemResponse> {

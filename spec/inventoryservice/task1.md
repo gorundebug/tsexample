@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `grpc-source` |
-| File | `inventoryservice/src/internal/functions/process-order-item-source.ts` |
-| Test | `inventoryservice/test/functions/process-order-item-source.test.ts` |
+| File | `inventoryservice/src/internal/functions/endpoint/process-order-item-source.ts` |
+| Test | `inventoryservice/test/functions/endpoint/process-order-item-source.test.ts` |
 | Service | `Inventory Service` |
 
 
@@ -36,11 +36,14 @@ If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `inventoryservice/src/internal/functions/process-order-item-source.ts` and preserve its generated contract
-- [ ] Inspect emitted message type `OrderItem` in `model_ts/src/types/order-item.ts`
-- [ ] Inspect graph result type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
-- [ ] Implement meaningful assertions in `inventoryservice/test/functions/process-order-item-source.test.ts`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task1.md — ProcessOrderItemSource — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `inventoryservice/src/internal/functions/endpoint/process-order-item-source.ts` and preserve its generated contract
+- [x] Inspect emitted message type `OrderItem` in `model_ts/src/types/order-item.ts`
+- [x] Inspect graph result type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `inventoryservice/test/functions/endpoint/process-order-item-source.test.ts`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task1.md — ProcessOrderItemSource — TypeScript — done`

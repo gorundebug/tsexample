@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `kafka-source` |
-| File | `analyticsservice/src/internal/functions/order-processed-endpoint-source.ts` |
-| Test | `analyticsservice/test/functions/order-processed-endpoint-source.test.ts` |
+| File | `analyticsservice/src/internal/functions/endpoint/order-processed-endpoint-source.ts` |
+| Test | `analyticsservice/test/functions/endpoint/order-processed-endpoint-source.test.ts` |
 | Service | `Analytics Service` |
 
 
@@ -28,10 +28,13 @@ Consumers decode the event and mark its Kafka message processed only after the p
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `analyticsservice/src/internal/functions/order-processed-endpoint-source.ts` and preserve its generated contract
-- [ ] Inspect emitted message type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
-- [ ] Inspect graph result type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
-- [ ] Implement meaningful assertions in `analyticsservice/test/functions/order-processed-endpoint-source.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task13.md — OrderProcessedEndpointSource — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/endpoint/order-processed-endpoint-source.ts` and preserve its generated contract
+- [x] Inspect emitted message type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
+- [x] Inspect graph result type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/endpoint/order-processed-endpoint-source.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task13.md — OrderProcessedEndpointSource — TypeScript — done`

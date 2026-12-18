@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `process` |
-| File | `analyticsservice/src/internal/functions/count-order-processed.ts` |
-| Test | `analyticsservice/test/functions/count-order-processed.test.ts` |
+| File | `analyticsservice/src/internal/functions/analytics/count-order-processed.ts` |
+| Test | `analyticsservice/test/functions/analytics/count-order-processed.test.ts` |
 | Service | `Analytics Service` |
 
 
@@ -26,10 +26,13 @@ Count successful and unsuccessful orders independently, then return the event un
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `analyticsservice/src/internal/functions/count-order-processed.ts` and preserve its generated contract
-- [ ] Inspect input type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
-- [ ] Inspect output type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
-- [ ] Implement meaningful assertions in `analyticsservice/test/functions/count-order-processed.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task1.md — CountOrderProcessed — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/analytics/count-order-processed.ts` and preserve its generated contract
+- [x] Inspect input type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
+- [x] Inspect output type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/analytics/count-order-processed.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task1.md — CountOrderProcessed — TypeScript — done`

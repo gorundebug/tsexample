@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `delay` |
-| File | `automationservice/src/internal/functions/activity-pause.ts` |
-| Test | `automationservice/test/functions/activity-pause.test.ts` |
+| File | `automationservice/src/internal/functions/automation/activity-pause.ts` |
+| Test | `automationservice/test/functions/automation/activity-pause.test.ts` |
 | Service | `Automation Service` |
 
 
@@ -24,8 +24,11 @@ Apply the ordinary local Delay while processing an on-demand Temporal Activity.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `automationservice/src/internal/functions/activity-pause.ts` and preserve its generated contract
-- [ ] Implement meaningful assertions in `automationservice/test/functions/activity-pause.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] automationservice/task14.md — ActivityPause — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `automationservice/src/internal/functions/automation/activity-pause.ts` and preserve its generated contract
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `automationservice/test/functions/automation/activity-pause.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] automationservice/task14.md — ActivityPause — TypeScript — done`

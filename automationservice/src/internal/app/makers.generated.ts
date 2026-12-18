@@ -139,6 +139,70 @@ export class ServiceMakers {
           ),
         )
       : makeActivityPause(context, config, environment, undefined);
+  public consumeActivityJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<ActivityJobEndpointSource> = (context, config, environment) =>
+    declaresDependencies(ActivityJobEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeActivityJob uses the generated default, but ActivityJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeActivityJobEndpointSource(context, config, environment, undefined);
+  public processActivityJob: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessActivityJob> = (context, config, environment) =>
+    declaresDependencies(ProcessActivityJobDependencies)
+      ? Promise.reject(
+          new Error(
+            "processActivityJob uses the generated default, but ProcessActivityJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessActivityJob(context, config, environment, undefined);
+  public consumeFanOutActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityAEndpointSource> = (context, config, environment) =>
+    declaresDependencies(FanoutActivityAEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeFanOutActivityA uses the generated default, but FanoutActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityAEndpointSource(context, config, environment, undefined);
+  public processFanOutActivityA: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityA> = (context, config, environment) =>
+    declaresDependencies(ProcessFanoutActivityADependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanOutActivityA uses the generated default, but ProcessFanoutActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityA(context, config, environment, undefined);
+  public consumeFanOutActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityBEndpointSource> = (context, config, environment) =>
+    declaresDependencies(FanoutActivityBEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeFanOutActivityB uses the generated default, but FanoutActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityBEndpointSource(context, config, environment, undefined);
+  public processFanOutActivityB: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityB> = (context, config, environment) =>
+    declaresDependencies(ProcessFanoutActivityBDependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanOutActivityB uses the generated default, but ProcessFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityB(context, config, environment, undefined);
+  public consumeFanOutActivityC: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityCEndpointSource> = (context, config, environment) =>
+    declaresDependencies(FanoutActivityCEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeFanOutActivityC uses the generated default, but FanoutActivityCEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeFanoutActivityCEndpointSource(context, config, environment, undefined);
+  public processFanOutActivityC: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityC> = (context, config, environment) =>
+    declaresDependencies(ProcessFanoutActivityCDependencies)
+      ? Promise.reject(
+          new Error(
+            "processFanOutActivityC uses the generated default, but ProcessFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessFanoutActivityC(context, config, environment, undefined);
   public callFanOutActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityAEndpointSink> = (context, config, environment) =>
     declaresDependencies(FanoutActivityAEndpointSinkDependencies)
       ? Promise.reject(
@@ -163,54 +227,6 @@ export class ServiceMakers {
           ),
         )
       : makeFanoutActivityCEndpointSink(context, config, environment, undefined);
-  public callSequentialActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityAEndpointSink> = (context, config, environment) =>
-    declaresDependencies(SequentialActivityAEndpointSinkDependencies)
-      ? Promise.reject(
-          new Error(
-            "callSequentialActivityA uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSequentialActivityAEndpointSink(context, config, environment, undefined);
-  public callSequentialActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityBEndpointSink> = (context, config, environment) =>
-    declaresDependencies(SequentialActivityBEndpointSinkDependencies)
-      ? Promise.reject(
-          new Error(
-            "callSequentialActivityB uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSequentialActivityBEndpointSink(context, config, environment, undefined);
-  public consumeActivityJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<ActivityJobEndpointSource> = (context, config, environment) =>
-    declaresDependencies(ActivityJobEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeActivityJob uses the generated default, but ActivityJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeActivityJobEndpointSource(context, config, environment, undefined);
-  public consumeFanOutActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityAEndpointSource> = (context, config, environment) =>
-    declaresDependencies(FanoutActivityAEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeFanOutActivityA uses the generated default, but FanoutActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeFanoutActivityAEndpointSource(context, config, environment, undefined);
-  public consumeFanOutActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityBEndpointSource> = (context, config, environment) =>
-    declaresDependencies(FanoutActivityBEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeFanOutActivityB uses the generated default, but FanoutActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeFanoutActivityBEndpointSource(context, config, environment, undefined);
-  public consumeFanOutActivityC: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutActivityCEndpointSource> = (context, config, environment) =>
-    declaresDependencies(FanoutActivityCEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeFanOutActivityC uses the generated default, but FanoutActivityCEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeFanoutActivityCEndpointSource(context, config, environment, undefined);
   public consumeFanOutWorkflowJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<FanoutWorkflowJobEndpointSource> = (context, config, environment) =>
     declaresDependencies(FanoutWorkflowJobEndpointSourceDependencies)
       ? Promise.reject(
@@ -219,46 +235,6 @@ export class ServiceMakers {
           ),
         )
       : makeFanoutWorkflowJobEndpointSource(context, config, environment, undefined);
-  public consumeSequentialActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityAEndpointSource> = (context, config, environment) =>
-    declaresDependencies(SequentialActivityAEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeSequentialActivityA uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSequentialActivityAEndpointSource(context, config, environment, undefined);
-  public consumeSequentialActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityBEndpointSource> = (context, config, environment) =>
-    declaresDependencies(SequentialActivityBEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeSequentialActivityB uses the generated default, but SequentialActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSequentialActivityBEndpointSource(context, config, environment, undefined);
-  public consumeWorkflowJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<WorkflowJobEndpointSource> = (context, config, environment) =>
-    declaresDependencies(WorkflowJobEndpointSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "consumeWorkflowJob uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeWorkflowJobEndpointSource(context, config, environment, undefined);
-  public localSchedule: (context: MessageContext, config: RuntimeConfig.CronEndpointConfig, environment: ServiceEnvironment) => Promise<LocalScheduleSource> = (context, config, environment) =>
-    declaresDependencies(LocalScheduleSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "localSchedule uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeLocalScheduleSource(context, config, environment, undefined);
-  public observeActivityResult: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ObserveActivityResult> = (context, config, environment) =>
-    declaresDependencies(ObserveActivityResultDependencies)
-      ? Promise.reject(
-          new Error(
-            "observeActivityResult uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeObserveActivityResult(context, config, environment, undefined);
   public observeFanOutActivityB: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ObserveFanoutActivityB> = (context, config, environment) =>
     declaresDependencies(ObserveFanoutActivityBDependencies)
       ? Promise.reject(
@@ -275,46 +251,6 @@ export class ServiceMakers {
           ),
         )
       : makeObserveFanoutActivityC(context, config, environment, undefined);
-  public observeWorkflowResult: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ObserveWorkflowResult> = (context, config, environment) =>
-    declaresDependencies(ObserveWorkflowResultDependencies)
-      ? Promise.reject(
-          new Error(
-            "observeWorkflowResult uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeObserveWorkflowResult(context, config, environment, undefined);
-  public processActivityJob: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessActivityJob> = (context, config, environment) =>
-    declaresDependencies(ProcessActivityJobDependencies)
-      ? Promise.reject(
-          new Error(
-            "processActivityJob uses the generated default, but ProcessActivityJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessActivityJob(context, config, environment, undefined);
-  public processFanOutActivityA: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityA> = (context, config, environment) =>
-    declaresDependencies(ProcessFanoutActivityADependencies)
-      ? Promise.reject(
-          new Error(
-            "processFanOutActivityA uses the generated default, but ProcessFanoutActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessFanoutActivityA(context, config, environment, undefined);
-  public processFanOutActivityB: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityB> = (context, config, environment) =>
-    declaresDependencies(ProcessFanoutActivityBDependencies)
-      ? Promise.reject(
-          new Error(
-            "processFanOutActivityB uses the generated default, but ProcessFanoutActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessFanoutActivityB(context, config, environment, undefined);
-  public processFanOutActivityC: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessFanoutActivityC> = (context, config, environment) =>
-    declaresDependencies(ProcessFanoutActivityCDependencies)
-      ? Promise.reject(
-          new Error(
-            "processFanOutActivityC uses the generated default, but ProcessFanoutActivityCDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessFanoutActivityC(context, config, environment, undefined);
   public processScheduledActivity: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessScheduledActivity> = (context, config, environment) =>
     declaresDependencies(ProcessScheduledActivityDependencies)
       ? Promise.reject(
@@ -323,38 +259,6 @@ export class ServiceMakers {
           ),
         )
       : makeProcessScheduledActivity(context, config, environment, undefined);
-  public processScheduledWorkflow: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessScheduledWorkflow> = (context, config, environment) =>
-    declaresDependencies(ProcessScheduledWorkflowDependencies)
-      ? Promise.reject(
-          new Error(
-            "processScheduledWorkflow uses the generated default, but ProcessScheduledWorkflowDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessScheduledWorkflow(context, config, environment, undefined);
-  public processSequentialActivityA: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessSequentialActivityA> = (context, config, environment) =>
-    declaresDependencies(ProcessSequentialActivityADependencies)
-      ? Promise.reject(
-          new Error(
-            "processSequentialActivityA uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessSequentialActivityA(context, config, environment, undefined);
-  public processSequentialActivityB: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessSequentialActivityB> = (context, config, environment) =>
-    declaresDependencies(ProcessSequentialActivityBDependencies)
-      ? Promise.reject(
-          new Error(
-            "processSequentialActivityB uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessSequentialActivityB(context, config, environment, undefined);
-  public processWorkflowJob: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessWorkflowJob> = (context, config, environment) =>
-    declaresDependencies(ProcessWorkflowJobDependencies)
-      ? Promise.reject(
-          new Error(
-            "processWorkflowJob uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeProcessWorkflowJob(context, config, environment, undefined);
   public scheduledActivityPause: (context: MessageContext, config: RuntimeConfig.DelayStreamConfig, environment: ServiceEnvironment) => Promise<ScheduledActivityPause> = (context, config, environment) =>
     declaresDependencies(ScheduledActivityPauseDependencies)
       ? Promise.reject(
@@ -363,6 +267,22 @@ export class ServiceMakers {
           ),
         )
       : makeScheduledActivityPause(context, config, environment, undefined);
+  public temporalActivitySchedule: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<TemporalActivityScheduleSource> = (context, config, environment) =>
+    declaresDependencies(TemporalActivityScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "temporalActivitySchedule uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeTemporalActivityScheduleSource(context, config, environment, undefined);
+  public processScheduledWorkflow: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessScheduledWorkflow> = (context, config, environment) =>
+    declaresDependencies(ProcessScheduledWorkflowDependencies)
+      ? Promise.reject(
+          new Error(
+            "processScheduledWorkflow uses the generated default, but ProcessScheduledWorkflowDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessScheduledWorkflow(context, config, environment, undefined);
   public scheduledWorkflowPause: (context: MessageContext, config: RuntimeConfig.DelayStreamConfig, environment: ServiceEnvironment) => Promise<ScheduledWorkflowPause> = (context, config, environment) =>
     declaresDependencies(ScheduledWorkflowPauseDependencies)
       ? Promise.reject(
@@ -371,6 +291,70 @@ export class ServiceMakers {
           ),
         )
       : makeScheduledWorkflowPause(context, config, environment, undefined);
+  public temporalWorkflowSchedule: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<TemporalWorkflowScheduleSource> = (context, config, environment) =>
+    declaresDependencies(TemporalWorkflowScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "temporalWorkflowSchedule uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeTemporalWorkflowScheduleSource(context, config, environment, undefined);
+  public consumeSequentialActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityAEndpointSource> = (context, config, environment) =>
+    declaresDependencies(SequentialActivityAEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeSequentialActivityA uses the generated default, but SequentialActivityAEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityAEndpointSource(context, config, environment, undefined);
+  public processSequentialActivityA: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessSequentialActivityA> = (context, config, environment) =>
+    declaresDependencies(ProcessSequentialActivityADependencies)
+      ? Promise.reject(
+          new Error(
+            "processSequentialActivityA uses the generated default, but ProcessSequentialActivityADependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessSequentialActivityA(context, config, environment, undefined);
+  public consumeSequentialActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityBEndpointSource> = (context, config, environment) =>
+    declaresDependencies(SequentialActivityBEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeSequentialActivityB uses the generated default, but SequentialActivityBEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSequentialActivityBEndpointSource(context, config, environment, undefined);
+  public processSequentialActivityB: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessSequentialActivityB> = (context, config, environment) =>
+    declaresDependencies(ProcessSequentialActivityBDependencies)
+      ? Promise.reject(
+          new Error(
+            "processSequentialActivityB uses the generated default, but ProcessSequentialActivityBDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessSequentialActivityB(context, config, environment, undefined);
+  public localSchedule: (context: MessageContext, config: RuntimeConfig.CronEndpointConfig, environment: ServiceEnvironment) => Promise<LocalScheduleSource> = (context, config, environment) =>
+    declaresDependencies(LocalScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "localSchedule uses the generated default, but LocalScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeLocalScheduleSource(context, config, environment, undefined);
+  public observeActivityResult: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ObserveActivityResult> = (context, config, environment) =>
+    declaresDependencies(ObserveActivityResultDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeActivityResult uses the generated default, but ObserveActivityResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveActivityResult(context, config, environment, undefined);
+  public observeWorkflowResult: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ObserveWorkflowResult> = (context, config, environment) =>
+    declaresDependencies(ObserveWorkflowResultDependencies)
+      ? Promise.reject(
+          new Error(
+            "observeWorkflowResult uses the generated default, but ObserveWorkflowResultDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeObserveWorkflowResult(context, config, environment, undefined);
   public submitActivityJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<ActivityJobEndpointSink> = (context, config, environment) =>
     declaresDependencies(ActivityJobEndpointSinkDependencies)
       ? Promise.reject(
@@ -395,22 +379,38 @@ export class ServiceMakers {
           ),
         )
       : makeWorkflowJobEndpointSink(context, config, environment, undefined);
-  public temporalActivitySchedule: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<TemporalActivityScheduleSource> = (context, config, environment) =>
-    declaresDependencies(TemporalActivityScheduleSourceDependencies)
+  public callSequentialActivityA: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityAEndpointSink> = (context, config, environment) =>
+    declaresDependencies(SequentialActivityAEndpointSinkDependencies)
       ? Promise.reject(
           new Error(
-            "temporalActivitySchedule uses the generated default, but TemporalActivityScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+            "callSequentialActivityA uses the generated default, but SequentialActivityAEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
           ),
         )
-      : makeTemporalActivityScheduleSource(context, config, environment, undefined);
-  public temporalWorkflowSchedule: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<TemporalWorkflowScheduleSource> = (context, config, environment) =>
-    declaresDependencies(TemporalWorkflowScheduleSourceDependencies)
+      : makeSequentialActivityAEndpointSink(context, config, environment, undefined);
+  public callSequentialActivityB: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<SequentialActivityBEndpointSink> = (context, config, environment) =>
+    declaresDependencies(SequentialActivityBEndpointSinkDependencies)
       ? Promise.reject(
           new Error(
-            "temporalWorkflowSchedule uses the generated default, but TemporalWorkflowScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+            "callSequentialActivityB uses the generated default, but SequentialActivityBEndpointSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
           ),
         )
-      : makeTemporalWorkflowScheduleSource(context, config, environment, undefined);
+      : makeSequentialActivityBEndpointSink(context, config, environment, undefined);
+  public consumeWorkflowJob: (context: MessageContext, config: RuntimeConfig.TemporalEndpointConfig, environment: ServiceEnvironment) => Promise<WorkflowJobEndpointSource> = (context, config, environment) =>
+    declaresDependencies(WorkflowJobEndpointSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "consumeWorkflowJob uses the generated default, but WorkflowJobEndpointSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeWorkflowJobEndpointSource(context, config, environment, undefined);
+  public processWorkflowJob: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<ProcessWorkflowJob> = (context, config, environment) =>
+    declaresDependencies(ProcessWorkflowJobDependencies)
+      ? Promise.reject(
+          new Error(
+            "processWorkflowJob uses the generated default, but ProcessWorkflowJobDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeProcessWorkflowJob(context, config, environment, undefined);
   public workflowPause: (context: MessageContext, config: RuntimeConfig.DelayStreamConfig, environment: ServiceEnvironment) => Promise<WorkflowPause> = (context, config, environment) =>
     declaresDependencies(WorkflowPauseDependencies)
       ? Promise.reject(

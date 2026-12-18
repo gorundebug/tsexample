@@ -17,9 +17,9 @@ import type { ServiceFunctions } from "./functions.generated.js";
 
 export class ServiceStreams {
   public cycleAnalyticsLink!: ReturnType<typeof initCycleAnalyticsLinkStream>;
-  public analyticsSchedule!: ReturnType<typeof initAnalyticsScheduleStream>;
   public consumeOrderProcessed!: ReturnType<typeof initConsumeOrderProcessedStream>;
   public countOrderProcessed!: ReturnType<typeof initCountOrderProcessedStream>;
+  public analyticsSchedule!: ReturnType<typeof initAnalyticsScheduleStream>;
   public analyticsOrders!: ReturnType<typeof initAnalyticsOrdersStream>;
   public analyticsPayments!: ReturnType<typeof initAnalyticsPaymentsStream>;
   public analyticsShipments!: ReturnType<typeof initAnalyticsShipmentsStream>;
@@ -32,6 +32,9 @@ export class ServiceStreams {
   public completeCycleAnalytics!: ReturnType<typeof initCompleteCycleAnalyticsStream>;
   public continueCycleAnalytics!: ReturnType<typeof initContinueCycleAnalyticsStream>;
   public writeCycleAnalytics!: ReturnType<typeof initWriteCycleAnalyticsStream>;
+  public substreamAnalyticsInput!: ReturnType<typeof initSubstreamAnalyticsInputStream>;
+  public invokeAnalyticsSubstream!: ReturnType<typeof initInvokeAnalyticsSubstreamStream>;
+  public writeSubstreamAnalytics!: ReturnType<typeof initWriteSubstreamAnalyticsStream>;
   public keyOrdersForJoin!: ReturnType<typeof initKeyOrdersForJoinStream>;
   public keyPaymentsForJoin!: ReturnType<typeof initKeyPaymentsForJoinStream>;
   public joinOrderPaymentAnalytics!: ReturnType<typeof initJoinOrderPaymentAnalyticsStream>;
@@ -47,9 +50,6 @@ export class ServiceStreams {
   public writeStandardAnalytics!: ReturnType<typeof initWriteStandardAnalyticsStream>;
   public analyzeAnalyticsSubstream!: ReturnType<typeof initAnalyzeAnalyticsSubstreamStream>;
   public buildSubstreamAnalyticsResult!: ReturnType<typeof initBuildSubstreamAnalyticsResultStream>;
-  public substreamAnalyticsInput!: ReturnType<typeof initSubstreamAnalyticsInputStream>;
-  public invokeAnalyticsSubstream!: ReturnType<typeof initInvokeAnalyticsSubstreamStream>;
-  public writeSubstreamAnalytics!: ReturnType<typeof initWriteSubstreamAnalyticsStream>;
 
   public initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): void {
     const initializedCycleAnalyticsLink = initCycleAnalyticsLinkStream(
@@ -59,13 +59,6 @@ export class ServiceStreams {
       [],
     );
     this.cycleAnalyticsLink = initializedCycleAnalyticsLink;
-    const initializedAnalyticsSchedule = initAnalyticsScheduleStream(
-      config, environment, functions,
-      undefined,
-      undefined,
-      [],
-    );
-    this.analyticsSchedule = initializedAnalyticsSchedule;
     const initializedConsumeOrderProcessed = initConsumeOrderProcessedStream(
       config, environment, functions,
       undefined,
@@ -80,6 +73,13 @@ export class ServiceStreams {
       [],
     );
     this.countOrderProcessed = initializedCountOrderProcessed;
+    const initializedAnalyticsSchedule = initAnalyticsScheduleStream(
+      config, environment, functions,
+      undefined,
+      undefined,
+      [],
+    );
+    this.analyticsSchedule = initializedAnalyticsSchedule;
     const initializedAnalyticsOrders = initAnalyticsOrdersStream(
       config, environment, functions,
       undefined,
@@ -164,6 +164,27 @@ export class ServiceStreams {
       [],
     );
     this.writeCycleAnalytics = initializedWriteCycleAnalytics;
+    const initializedSubstreamAnalyticsInput = initSubstreamAnalyticsInputStream(
+      config, environment, functions,
+      undefined,
+      undefined,
+      [],
+    );
+    this.substreamAnalyticsInput = initializedSubstreamAnalyticsInput;
+    const initializedInvokeAnalyticsSubstream = initInvokeAnalyticsSubstreamStream(
+      config, environment, functions,
+      this.substreamAnalyticsInput,
+      undefined,
+      [],
+    );
+    this.invokeAnalyticsSubstream = initializedInvokeAnalyticsSubstream;
+    const initializedWriteSubstreamAnalytics = initWriteSubstreamAnalyticsStream(
+      config, environment, functions,
+      this.invokeAnalyticsSubstream,
+      undefined,
+      [],
+    );
+    this.writeSubstreamAnalytics = initializedWriteSubstreamAnalytics;
     const initializedKeyOrdersForJoin = initKeyOrdersForJoinStream(
       config, environment, functions,
       this.splitAnalyticsOrders.addStream(),
@@ -269,27 +290,6 @@ export class ServiceStreams {
       [],
     );
     this.buildSubstreamAnalyticsResult = initializedBuildSubstreamAnalyticsResult;
-    const initializedSubstreamAnalyticsInput = initSubstreamAnalyticsInputStream(
-      config, environment, functions,
-      undefined,
-      undefined,
-      [],
-    );
-    this.substreamAnalyticsInput = initializedSubstreamAnalyticsInput;
-    const initializedInvokeAnalyticsSubstream = initInvokeAnalyticsSubstreamStream(
-      config, environment, functions,
-      this.substreamAnalyticsInput,
-      undefined,
-      [],
-    );
-    this.invokeAnalyticsSubstream = initializedInvokeAnalyticsSubstream;
-    const initializedWriteSubstreamAnalytics = initWriteSubstreamAnalyticsStream(
-      config, environment, functions,
-      this.invokeAnalyticsSubstream,
-      undefined,
-      [],
-    );
-    this.writeSubstreamAnalytics = initializedWriteSubstreamAnalytics;
   }
 
   public build(): void {
@@ -316,17 +316,6 @@ export function initCycleAnalyticsLinkStream(
   const stream = makeLinkStream<AnalyticsEvent>(config.named.streams.cycleAnalyticsLink, environment);
   return stream;
 }
-export function initAnalyticsScheduleStream(
-  config: ConfigSnapshot,
-  environment: RuntimeEnvironment,
-  functions: ServiceFunctions,
-  source?: unknown,
-  right?: unknown,
-  sources: readonly unknown[] = [],
-) {
-  const stream = makeInputStream<string, unknown, Error>(config.named.streams.analyticsSchedule, environment);
-  return stream;
-}
 export function initConsumeOrderProcessedStream(
   config: ConfigSnapshot,
   environment: RuntimeEnvironment,
@@ -347,6 +336,17 @@ export function initCountOrderProcessedStream(
   sources: readonly unknown[] = [],
 ) {
   const stream = makeProcessStream<OrderProcessed, OrderProcessed, Error>(config.named.streams.countOrderProcessed, source as never, functions.countOrderProcessed);
+  return stream;
+}
+export function initAnalyticsScheduleStream(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions,
+  source?: unknown,
+  right?: unknown,
+  sources: readonly unknown[] = [],
+) {
+  const stream = makeInputStream<string, unknown, Error>(config.named.streams.analyticsSchedule, environment);
   return stream;
 }
 export function initAnalyticsOrdersStream(
@@ -479,6 +479,39 @@ export function initWriteCycleAnalyticsStream(
   sources: readonly unknown[] = [],
 ) {
   const stream = makeSinkStream<AnalyticsEvent, Error>(config.named.streams.writeCycleAnalytics, source as never);
+  return stream;
+}
+export function initSubstreamAnalyticsInputStream(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions,
+  source?: unknown,
+  right?: unknown,
+  sources: readonly unknown[] = [],
+) {
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.substreamAnalyticsInput, environment);
+  return stream;
+}
+export function initInvokeAnalyticsSubstreamStream(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions,
+  source?: unknown,
+  right?: unknown,
+  sources: readonly unknown[] = [],
+) {
+  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.invokeAnalyticsSubstream, source as never, functions.invokeAnalyticsSubstream);
+  return stream;
+}
+export function initWriteSubstreamAnalyticsStream(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions,
+  source?: unknown,
+  right?: unknown,
+  sources: readonly unknown[] = [],
+) {
+  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeSubstreamAnalytics, source as never);
   return stream;
 }
 export function initKeyOrdersForJoinStream(
@@ -646,38 +679,5 @@ export function initBuildSubstreamAnalyticsResultStream(
   sources: readonly unknown[] = [],
 ) {
   const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.buildSubstreamAnalyticsResult, source as never, functions.buildSubstreamAnalyticsResult);
-  return stream;
-}
-export function initSubstreamAnalyticsInputStream(
-  config: ConfigSnapshot,
-  environment: RuntimeEnvironment,
-  functions: ServiceFunctions,
-  source?: unknown,
-  right?: unknown,
-  sources: readonly unknown[] = [],
-) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.substreamAnalyticsInput, environment);
-  return stream;
-}
-export function initInvokeAnalyticsSubstreamStream(
-  config: ConfigSnapshot,
-  environment: RuntimeEnvironment,
-  functions: ServiceFunctions,
-  source?: unknown,
-  right?: unknown,
-  sources: readonly unknown[] = [],
-) {
-  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.invokeAnalyticsSubstream, source as never, functions.invokeAnalyticsSubstream);
-  return stream;
-}
-export function initWriteSubstreamAnalyticsStream(
-  config: ConfigSnapshot,
-  environment: RuntimeEnvironment,
-  functions: ServiceFunctions,
-  source?: unknown,
-  right?: unknown,
-  sources: readonly unknown[] = [],
-) {
-  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeSubstreamAnalytics, source as never);
   return stream;
 }

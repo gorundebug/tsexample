@@ -8,15 +8,15 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `map` |
-| File | `inventoryservice/src/internal/functions/get-inventory-item-error.ts` |
-| Test | `inventoryservice/test/functions/get-inventory-item-error.test.ts` |
+| File | `inventoryservice/src/internal/functions/inventory-item/get-inventory-item-error.ts` |
+| Test | `inventoryservice/test/functions/inventory-item/get-inventory-item-error.test.ts` |
 | Service | `Inventory Service` |
 
 
 ## Behaviour
 
-When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-Preserve the order and item identity and requested quantity, and record the failure.
+When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.
+Preserve the order and item identity, requested quantity, unit price, and failure message.
 
 
 
@@ -27,10 +27,13 @@ Preserve the order and item identity and requested quantity, and record the fail
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `inventoryservice/src/internal/functions/get-inventory-item-error.ts` and preserve its generated contract
-- [ ] Inspect input type `InventoryFailure` in `inventoryservice/src/internal/types/inventory-failure.ts`
-- [ ] Inspect output type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
-- [ ] Implement meaningful assertions in `inventoryservice/test/functions/get-inventory-item-error.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `inventoryservice/src/internal/functions/inventory-item/get-inventory-item-error.ts` and preserve its generated contract
+- [x] Inspect input type `InventoryFailure` in `inventoryservice/src/internal/types/inventory-failure.ts`
+- [x] Inspect output type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `inventoryservice/test/functions/inventory-item/get-inventory-item-error.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — GetInventoryItemError — TypeScript — done`

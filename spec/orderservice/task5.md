@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `map` |
-| File | `orderservice/src/internal/functions/map-to-order-processed.ts` |
-| Test | `orderservice/test/functions/map-to-order-processed.test.ts` |
+| File | `orderservice/src/internal/functions/order/map-to-order-processed.ts` |
+| Test | `orderservice/test/functions/order/map-to-order-processed.test.ts` |
 | Service | `Order Service` |
 
 
@@ -27,10 +27,13 @@ Preserve the order ID, status, and processing time. Count all item results and r
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `orderservice/src/internal/functions/map-to-order-processed.ts` and preserve its generated contract
-- [ ] Inspect input type `OrderState` in `orderservice/src/internal/types/order-state.ts`
-- [ ] Inspect output type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
-- [ ] Implement meaningful assertions in `orderservice/test/functions/map-to-order-processed.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `orderservice/src/internal/functions/order/map-to-order-processed.ts` and preserve its generated contract
+- [x] Inspect input type `OrderState` in `orderservice/src/internal/types/order-state.ts`
+- [x] Inspect output type `OrderProcessed` in `model_ts/src/types/order-processed.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/test/functions/order/map-to-order-processed.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task5.md — MapToOrderProcessed — TypeScript — done`

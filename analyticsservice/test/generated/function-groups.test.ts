@@ -9,7 +9,7 @@ import { ServiceIds } from "#internal/config/config.generated.js";
 import { defaultMakers, initFunctions, type ServiceFunctions } from "#internal/app/graph.generated.js";
 
 const groups: readonly (readonly (keyof ServiceFunctions)[])[] = [
-  ["analyticsSchedule", "consumeOrderProcessed", "countOrderProcessed", "analyticsOrders", "analyticsPayments", "analyticsShipments", "advanceCycleAnalytics", "completeCycleAnalytics", "continueCycleAnalytics", "cycleAnalyticsInput", "writeCycleAnalytics", "joinOrderPaymentAnalytics", "keyOrdersForJoin", "keyPaymentsForJoin", "writeJoinedAnalytics", "keyOrdersForMultiJoin", "keyPaymentsForMultiJoin", "keyShipmentsForMultiJoin", "multiJoinAnalyticsEvents", "routeAnalyticsResult", "writeHighValueAnalytics", "writeStandardAnalytics", "buildSubstreamAnalyticsResult", "invokeAnalyticsSubstream", "substreamAnalyticsInput", "writeSubstreamAnalytics"],
+  ["consumeOrderProcessed", "countOrderProcessed", "analyticsSchedule", "analyticsOrders", "analyticsPayments", "analyticsShipments", "advanceCycleAnalytics", "completeCycleAnalytics", "continueCycleAnalytics", "cycleAnalyticsInput", "writeCycleAnalytics", "invokeAnalyticsSubstream", "substreamAnalyticsInput", "writeSubstreamAnalytics", "joinOrderPaymentAnalytics", "keyOrdersForJoin", "keyPaymentsForJoin", "writeJoinedAnalytics", "keyOrdersForMultiJoin", "keyPaymentsForMultiJoin", "keyShipmentsForMultiJoin", "multiJoinAnalyticsEvents", "routeAnalyticsResult", "writeHighValueAnalytics", "writeStandardAnalytics", "buildSubstreamAnalyticsResult"],
 ];
 
 async function setup() {

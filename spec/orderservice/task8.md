@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `delay` |
-| File | `orderservice/src/internal/functions/soft-deadline.ts` |
-| Test | `orderservice/test/functions/soft-deadline.test.ts` |
+| File | `orderservice/src/internal/functions/order/soft-deadline.ts` |
+| Test | `orderservice/test/functions/order/soft-deadline.test.ts` |
 | Service | `Order Service` |
 
 
@@ -27,10 +27,13 @@ When no request deadline exists, use the configured duration itself. Never wait 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `orderservice/src/internal/functions/soft-deadline.ts` and preserve its generated contract
-- [ ] Inspect input type `Order` in `orderservice/src/internal/types/order.ts`
-- [ ] Inspect output type `Order` in `orderservice/src/internal/types/order.ts`
-- [ ] Implement meaningful assertions in `orderservice/test/functions/soft-deadline.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task8.md — SoftDeadline — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `orderservice/src/internal/functions/order/soft-deadline.ts` and preserve its generated contract
+- [x] Inspect input type `Order` in `orderservice/src/internal/types/order.ts`
+- [x] Inspect output type `Order` in `orderservice/src/internal/types/order.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/test/functions/order/soft-deadline.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task8.md — SoftDeadline — TypeScript — done`

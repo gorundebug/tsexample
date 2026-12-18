@@ -1,15 +1,27 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-
-import type { SubStream } from "@gorundebug/tsservicelib/runtime/graph";
-
+import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runtime";
 import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.generated.js";
-import { InvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
+import type { SubStream } from "@gorundebug/tsservicelib/runtime/graph";
+import { InvokeAnalyticsSubstreamDependencies, makeInvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
 
-void test("InvokeAnalyticsSubstream exposes its canonical function contract", () => {
+void test("Invokes the typed dependency and forwards the returned result", async () => {
+  const context = new MessageContext();
+  const value: AnalyticsEvent = { key: "substream", value: 7, kind: "input" };
+  const result: AnalyticsResult = { key: "substream", total: 14, kind: "substream" };
+  const collected: AnalyticsResult[] = [];
   const substream: SubStream<AnalyticsEvent, AnalyticsResult> = {
-    consume: async () => undefined,
+    async consume(actualContext, actualValue, out) {
+      assert.equal(actualContext, context);
+      assert.equal(actualValue, value);
+      assert.equal(await out.out(actualContext, result), true);
+    },
   };
-  const function_ = new InvokeAnalyticsSubstream(substream);
-  assert.equal(typeof function_.map, "function");
+  await assert.rejects(makeInvokeAnalyticsSubstream(context, undefined!, undefined!, undefined), /required/);
+  const fn = await makeInvokeAnalyticsSubstream(context, undefined!, undefined!, new InvokeAnalyticsSubstreamDependencies(substream));
+  await fn.map(context, undefined!, value, new FunctionCollector((actualContext, actual) => {
+    assert.equal(actualContext, context);
+    collected.push(actual);
+  }));
+  assert.deepEqual(collected, [result]);
 });

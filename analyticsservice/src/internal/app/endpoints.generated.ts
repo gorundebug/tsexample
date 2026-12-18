@@ -15,32 +15,32 @@ function initDataConnectors(
   clients: ServiceClients,
   _makers: ServiceMakers,
 ) {
-  const analyticsSchedule = makeCronEndpointConsumer(streams.analyticsSchedule, functions.analyticsSchedule);
   const consumeOrderProcessed = makeKafkaSourceEndpointConsumer(streams.consumeOrderProcessed, functions.consumeOrderProcessed);
+  const analyticsSchedule = makeCronEndpointConsumer(streams.analyticsSchedule, functions.analyticsSchedule);
   const analyticsOrders = makeCustomSourceEndpointConsumer(streams.analyticsOrders, functions.analyticsOrders, functions.analyticsOrders);
   const analyticsPayments = makeCustomSourceEndpointConsumer(streams.analyticsPayments, functions.analyticsPayments, functions.analyticsPayments);
   const analyticsShipments = makeCustomSourceEndpointConsumer(streams.analyticsShipments, functions.analyticsShipments, functions.analyticsShipments);
   const cycleAnalyticsInput = makeCustomSourceEndpointConsumer(streams.cycleAnalyticsInput, functions.cycleAnalyticsInput, functions.cycleAnalyticsInput);
   const writeCycleAnalytics = makeCustomSinkEndpointConsumer(streams.writeCycleAnalytics, functions.writeCycleAnalytics);
+  const substreamAnalyticsInput = makeCustomSourceEndpointConsumer(streams.substreamAnalyticsInput, functions.substreamAnalyticsInput, functions.substreamAnalyticsInput);
+  const writeSubstreamAnalytics = makeCustomSinkEndpointConsumer(streams.writeSubstreamAnalytics, functions.writeSubstreamAnalytics);
   const writeJoinedAnalytics = makeCustomSinkEndpointConsumer(streams.writeJoinedAnalytics, functions.writeJoinedAnalytics);
   const writeHighValueAnalytics = makeCustomSinkEndpointConsumer(streams.writeHighValueAnalytics, functions.writeHighValueAnalytics);
   const writeStandardAnalytics = makeCustomSinkEndpointConsumer(streams.writeStandardAnalytics, functions.writeStandardAnalytics);
-  const substreamAnalyticsInput = makeCustomSourceEndpointConsumer(streams.substreamAnalyticsInput, functions.substreamAnalyticsInput, functions.substreamAnalyticsInput);
-  const writeSubstreamAnalytics = makeCustomSinkEndpointConsumer(streams.writeSubstreamAnalytics, functions.writeSubstreamAnalytics);
   return {
     dataConnectors: {
-      analyticsSchedule,
       consumeOrderProcessed,
+      analyticsSchedule,
       analyticsOrders,
       analyticsPayments,
       analyticsShipments,
       cycleAnalyticsInput,
       writeCycleAnalytics,
+      substreamAnalyticsInput,
+      writeSubstreamAnalytics,
       writeJoinedAnalytics,
       writeHighValueAnalytics,
       writeStandardAnalytics,
-      substreamAnalyticsInput,
-      writeSubstreamAnalytics,
     },
     handlers: {
     },

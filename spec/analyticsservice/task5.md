@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `filter` |
-| File | `analyticsservice/src/internal/functions/continue-cycle-analytics.ts` |
-| Test | `analyticsservice/test/functions/continue-cycle-analytics.test.ts` |
+| File | `analyticsservice/src/internal/functions/cycleanalytics/continue-cycle-analytics.ts` |
+| Test | `analyticsservice/test/functions/cycleanalytics/continue-cycle-analytics.test.ts` |
 | Service | `Analytics Service` |
 
 
@@ -25,9 +25,12 @@ Keep intermediate analytics events whose cycle counter is below three.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `analyticsservice/src/internal/functions/continue-cycle-analytics.ts` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/src/internal/types/analytics-event.ts`
-- [ ] Implement meaningful assertions in `analyticsservice/test/functions/continue-cycle-analytics.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task5.md — ContinueCycleAnalytics — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/cycleanalytics/continue-cycle-analytics.ts` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/src/internal/types/analytics-event.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/cycleanalytics/continue-cycle-analytics.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task5.md — ContinueCycleAnalytics — TypeScript — done`

@@ -105,7 +105,7 @@ const DEFAULT_CONFIG = {
       "yPos": -562
     },
     "mapInventoryItemError": {
-      "functionDescription": "When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.\nPreserve the order and item identity and requested quantity, and record the failure.\n",
+      "functionDescription": "When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.\nPreserve the order and item identity, requested quantity, unit price, and failure message.\n",
       "functionInitializerGroup": "",
       "functionModule": "",
       "functionName": "GetInventoryItemError",
@@ -180,15 +180,13 @@ const DEFAULT_CONFIG = {
   },
   "links": {
     "getInventoryItemDataToMergeInventoryResult": {
-      "callSemantics": 5,
+      "callSemantics": 2,
       "from": 1,
       "to": 3
     },
     "processInventoryItemToGetInventoryItemData": {
-      "callSemantics": 4,
+      "callSemantics": 2,
       "from": 4,
-      "poolName": "Inventory Priority Workers",
-      "priority": 10,
       "to": 1
     }
   },

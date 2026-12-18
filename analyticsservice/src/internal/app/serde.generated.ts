@@ -34,12 +34,12 @@ export function registerGeneratedSerdes(registry: SerdeRegistry): void {
   registry.register(serdeTypes.automationJob, registry.require(stringSerdeType));
   registry.register(serdeTypes.orderProcessed, makeStreamSerde(new JsonSerde(serdeTypes.orderProcessed)));
   registry.registerStreamValueType(StreamIds.CYCLE_ANALYTICS_LINK, serdeTypes.analyticsEvent);
-  registry.registerStreamValueType(StreamIds.ANALYTICS_SCHEDULE, serdeTypes.automationJob);
-  registry.registerStreamErrorType(StreamIds.ANALYTICS_SCHEDULE, errorSerdeType);
   registry.registerStreamValueType(StreamIds.CONSUME_ORDER_PROCESSED, serdeTypes.orderProcessed);
   registry.registerStreamErrorType(StreamIds.CONSUME_ORDER_PROCESSED, errorSerdeType);
   registry.registerStreamValueType(StreamIds.COUNT_ORDER_PROCESSED, serdeTypes.orderProcessed);
   registry.registerStreamErrorType(StreamIds.COUNT_ORDER_PROCESSED, errorSerdeType);
+  registry.registerStreamValueType(StreamIds.ANALYTICS_SCHEDULE, serdeTypes.automationJob);
+  registry.registerStreamErrorType(StreamIds.ANALYTICS_SCHEDULE, errorSerdeType);
   registry.registerStreamValueType(StreamIds.ANALYTICS_ORDERS, serdeTypes.analyticsEvent);
   registry.registerStreamErrorType(StreamIds.ANALYTICS_ORDERS, errorSerdeType);
   registry.registerStreamValueType(StreamIds.ANALYTICS_PAYMENTS, serdeTypes.analyticsEvent);
@@ -57,6 +57,11 @@ export function registerGeneratedSerdes(registry: SerdeRegistry): void {
   registry.registerStreamValueType(StreamIds.CONTINUE_CYCLE_ANALYTICS, serdeTypes.analyticsEvent);
   registry.registerStreamValueType(StreamIds.WRITE_CYCLE_ANALYTICS, serdeTypes.analyticsEvent);
   registry.registerStreamErrorType(StreamIds.WRITE_CYCLE_ANALYTICS, errorSerdeType);
+  registry.registerStreamValueType(StreamIds.SUBSTREAM_ANALYTICS_INPUT, serdeTypes.analyticsEvent);
+  registry.registerStreamErrorType(StreamIds.SUBSTREAM_ANALYTICS_INPUT, errorSerdeType);
+  registry.registerStreamValueType(StreamIds.INVOKE_ANALYTICS_SUBSTREAM, serdeTypes.analyticsResult);
+  registry.registerStreamValueType(StreamIds.WRITE_SUBSTREAM_ANALYTICS, serdeTypes.analyticsResult);
+  registry.registerStreamErrorType(StreamIds.WRITE_SUBSTREAM_ANALYTICS, errorSerdeType);
   registry.registerStreamValueType(StreamIds.KEY_ORDERS_FOR_JOIN, serdeTypes.analyticsEvent);
   registry.registerStreamValueType(StreamIds.KEY_PAYMENTS_FOR_JOIN, serdeTypes.analyticsEvent);
   registry.registerStreamValueType(StreamIds.JOIN_ORDER_PAYMENT_ANALYTICS, serdeTypes.analyticsResult);
@@ -76,9 +81,4 @@ export function registerGeneratedSerdes(registry: SerdeRegistry): void {
   registry.registerStreamValueType(StreamIds.ANALYZE_ANALYTICS_SUBSTREAM, serdeTypes.analyticsEvent);
   registry.registerStreamErrorType(StreamIds.ANALYZE_ANALYTICS_SUBSTREAM, errorSerdeType);
   registry.registerStreamValueType(StreamIds.BUILD_SUBSTREAM_ANALYTICS_RESULT, serdeTypes.analyticsResult);
-  registry.registerStreamValueType(StreamIds.SUBSTREAM_ANALYTICS_INPUT, serdeTypes.analyticsEvent);
-  registry.registerStreamErrorType(StreamIds.SUBSTREAM_ANALYTICS_INPUT, errorSerdeType);
-  registry.registerStreamValueType(StreamIds.INVOKE_ANALYTICS_SUBSTREAM, serdeTypes.analyticsResult);
-  registry.registerStreamValueType(StreamIds.WRITE_SUBSTREAM_ANALYTICS, serdeTypes.analyticsResult);
-  registry.registerStreamErrorType(StreamIds.WRITE_SUBSTREAM_ANALYTICS, errorSerdeType);
 }

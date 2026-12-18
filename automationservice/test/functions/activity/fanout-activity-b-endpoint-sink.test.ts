@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-
+import { MessageContext } from "@gorundebug/tsservicelib/runtime";
 import { FanoutActivityBEndpointSink } from "#internal/functions/activity/fanout-activity-b-endpoint-sink.js";
 
-void test("FanoutActivityBEndpointSink exposes its canonical function contract", () => {
-  const function_ = new FanoutActivityBEndpointSink();
+void test("Correlates durable invocation with stream identity", async () => {
+  const fn = new FanoutActivityBEndpointSink();
+  const context = new MessageContext().withStreamId("job-1");
+  const state = await fn.beginRequest(context, undefined!);
+  assert.equal(fn.getMessageId(context, undefined!, state, "payload"), "job-1");
+  assert.equal(fn.getMessageId(new MessageContext(), undefined!, state, "payload"), "");
+  await fn.endRequest(context, undefined!, undefined, state);
 });

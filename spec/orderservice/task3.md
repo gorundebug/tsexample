@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `http-source` |
-| File | `orderservice/src/internal/functions/process-order-source.ts` |
-| Test | `orderservice/test/functions/process-order-source.test.ts` |
+| File | `orderservice/src/internal/functions/endpoint/process-order-source.ts` |
+| Test | `orderservice/test/functions/endpoint/process-order-source.test.ts` |
 | Service | `Order Service` |
 
 
@@ -37,11 +37,14 @@ Calculate the total from processed item prices, falling back to the submitted to
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `orderservice/src/internal/functions/process-order-source.ts` and preserve its generated contract
-- [ ] Inspect emitted message type `Order` in `orderservice/src/internal/types/order.ts`
-- [ ] Inspect graph result type `OrderState` in `orderservice/src/internal/types/order-state.ts`
-- [ ] Implement meaningful assertions in `orderservice/test/functions/process-order-source.test.ts`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `orderservice/src/internal/functions/endpoint/process-order-source.ts` and preserve its generated contract
+- [x] Inspect emitted message type `Order` in `orderservice/src/internal/types/order.ts`
+- [x] Inspect graph result type `OrderState` in `orderservice/src/internal/types/order-state.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/test/functions/endpoint/process-order-source.test.ts`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task3.md — ProcessOrderSource — TypeScript — done`

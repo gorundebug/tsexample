@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `flatMap` |
-| File | `orderservice/src/internal/functions/process-order-items.ts` |
-| Test | `orderservice/test/functions/process-order-items.test.ts` |
+| File | `orderservice/src/internal/functions/order/process-order-items.ts` |
+| Test | `orderservice/test/functions/order/process-order-items.test.ts` |
 | Service | `Order Service` |
 
 
@@ -27,10 +27,13 @@ Preserve each item's data and assign the parent order ID.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `orderservice/src/internal/functions/process-order-items.ts` and preserve its generated contract
-- [ ] Inspect input type `Order` in `orderservice/src/internal/types/order.ts`
-- [ ] Inspect output type `OrderItem` in `model_ts/src/types/order-item.ts`
-- [ ] Implement meaningful assertions in `orderservice/test/functions/process-order-items.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task7.md — ProcessOrderItems — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `orderservice/src/internal/functions/order/process-order-items.ts` and preserve its generated contract
+- [x] Inspect input type `Order` in `orderservice/src/internal/types/order.ts`
+- [x] Inspect output type `OrderItem` in `model_ts/src/types/order-item.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/test/functions/order/process-order-items.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task7.md — ProcessOrderItems — TypeScript — done`

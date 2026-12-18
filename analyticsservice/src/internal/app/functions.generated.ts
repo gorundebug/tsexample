@@ -34,9 +34,9 @@ import type {
 } from "../functions/index.generated.js";
 
 export class ServiceFunctions {
-  public analyticsSchedule!: AnalyticsScheduleSource;
   public consumeOrderProcessed!: OrderProcessedEndpointSource;
   public countOrderProcessed!: CountOrderProcessed;
+  public analyticsSchedule!: AnalyticsScheduleSource;
   public analyticsOrders!: AnalyticsOrdersSource;
   public analyticsPayments!: AnalyticsPaymentsSource;
   public analyticsShipments!: AnalyticsShipmentsSource;
@@ -45,6 +45,9 @@ export class ServiceFunctions {
   public continueCycleAnalytics!: ContinueCycleAnalytics;
   public cycleAnalyticsInput!: CycleAnalyticsInputSource;
   public writeCycleAnalytics!: CycleAnalyticsResultSink;
+  public invokeAnalyticsSubstream!: InvokeAnalyticsSubstream;
+  public substreamAnalyticsInput!: SubstreamAnalyticsInputSource;
+  public writeSubstreamAnalytics!: SubstreamAnalyticsResultSink;
   public joinOrderPaymentAnalytics!: JoinOrderPaymentAnalytics;
   public keyOrdersForJoin!: KeyOrdersForJoin;
   public keyPaymentsForJoin!: KeyPaymentsForJoin;
@@ -57,9 +60,6 @@ export class ServiceFunctions {
   public writeHighValueAnalytics!: HighValueAnalyticsSink;
   public writeStandardAnalytics!: StandardAnalyticsSink;
   public buildSubstreamAnalyticsResult!: BuildSubstreamAnalyticsResult;
-  public invokeAnalyticsSubstream!: InvokeAnalyticsSubstream;
-  public substreamAnalyticsInput!: SubstreamAnalyticsInputSource;
-  public writeSubstreamAnalytics!: SubstreamAnalyticsResultSink;
 }
 
 export async function initFunctions(
@@ -87,13 +87,13 @@ export async function initFunctions(
     };
     const group = await Promise.allSettled([
       invokeMaker(async () => {
-        functions.analyticsSchedule = await makers.analyticsSchedule(makerContext, config.named.endpoints.analyticsSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.analyticsSchedule.id, name: config.named.endpoints.analyticsSchedule.name, initialGeneration: config.runtime.generation() }));
-      }),
-      invokeMaker(async () => {
         functions.consumeOrderProcessed = await makers.consumeOrderProcessed(makerContext, config.named.endpoints.orderProcessed, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.orderProcessed.id, name: config.named.endpoints.orderProcessed.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
         functions.countOrderProcessed = await makers.countOrderProcessed(makerContext, config.named.streams.countOrderProcessed, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.countOrderProcessed.id, name: config.named.streams.countOrderProcessed.name, initialGeneration: config.runtime.generation() }));
+      }),
+      invokeMaker(async () => {
+        functions.analyticsSchedule = await makers.analyticsSchedule(makerContext, config.named.endpoints.analyticsSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.analyticsSchedule.id, name: config.named.endpoints.analyticsSchedule.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
         functions.analyticsOrders = await makers.analyticsOrders(makerContext, config.named.endpoints.analyticsOrders, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.analyticsOrders.id, name: config.named.endpoints.analyticsOrders.name, initialGeneration: config.runtime.generation() }));
@@ -118,6 +118,15 @@ export async function initFunctions(
       }),
       invokeMaker(async () => {
         functions.writeCycleAnalytics = await makers.writeCycleAnalytics(makerContext, config.named.endpoints.cycleAnalyticsResult, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.cycleAnalyticsResult.id, name: config.named.endpoints.cycleAnalyticsResult.name, initialGeneration: config.runtime.generation() }));
+      }),
+      invokeMaker(async () => {
+        functions.invokeAnalyticsSubstream = await makers.invokeAnalyticsSubstream(makerContext, config.named.streams.invokeAnalyticsSubstream, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.invokeAnalyticsSubstream.id, name: config.named.streams.invokeAnalyticsSubstream.name, initialGeneration: config.runtime.generation() }));
+      }),
+      invokeMaker(async () => {
+        functions.substreamAnalyticsInput = await makers.substreamAnalyticsInput(makerContext, config.named.endpoints.substreamAnalyticsInput, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.substreamAnalyticsInput.id, name: config.named.endpoints.substreamAnalyticsInput.name, initialGeneration: config.runtime.generation() }));
+      }),
+      invokeMaker(async () => {
+        functions.writeSubstreamAnalytics = await makers.writeSubstreamAnalytics(makerContext, config.named.endpoints.substreamAnalyticsResult, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.substreamAnalyticsResult.id, name: config.named.endpoints.substreamAnalyticsResult.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
         functions.joinOrderPaymentAnalytics = await makers.joinOrderPaymentAnalytics(makerContext, config.named.streams.joinOrderPaymentAnalytics, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.joinOrderPaymentAnalytics.id, name: config.named.streams.joinOrderPaymentAnalytics.name, initialGeneration: config.runtime.generation() }));
@@ -154,15 +163,6 @@ export async function initFunctions(
       }),
       invokeMaker(async () => {
         functions.buildSubstreamAnalyticsResult = await makers.buildSubstreamAnalyticsResult(makerContext, config.named.streams.buildSubstreamAnalyticsResult, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.buildSubstreamAnalyticsResult.id, name: config.named.streams.buildSubstreamAnalyticsResult.name, initialGeneration: config.runtime.generation() }));
-      }),
-      invokeMaker(async () => {
-        functions.invokeAnalyticsSubstream = await makers.invokeAnalyticsSubstream(makerContext, config.named.streams.invokeAnalyticsSubstream, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.invokeAnalyticsSubstream.id, name: config.named.streams.invokeAnalyticsSubstream.name, initialGeneration: config.runtime.generation() }));
-      }),
-      invokeMaker(async () => {
-        functions.substreamAnalyticsInput = await makers.substreamAnalyticsInput(makerContext, config.named.endpoints.substreamAnalyticsInput, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.substreamAnalyticsInput.id, name: config.named.endpoints.substreamAnalyticsInput.name, initialGeneration: config.runtime.generation() }));
-      }),
-      invokeMaker(async () => {
-        functions.writeSubstreamAnalytics = await makers.writeSubstreamAnalytics(makerContext, config.named.endpoints.substreamAnalyticsResult, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.substreamAnalyticsResult.id, name: config.named.endpoints.substreamAnalyticsResult.name, initialGeneration: config.runtime.generation() }));
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.

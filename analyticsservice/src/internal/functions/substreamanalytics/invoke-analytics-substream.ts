@@ -26,16 +26,19 @@ export class InvokeAnalyticsSubstream implements MapFunction<AnalyticsEvent, Ana
 }
 
 /** Construct InvokeAnalyticsSubstream asynchronously while the service graph is initialized. */
-export class InvokeAnalyticsSubstreamDependencies {}
+export class InvokeAnalyticsSubstreamDependencies {
+  public constructor(public readonly analyzeAnalyticsSubstream: SubStream<AnalyticsEvent, AnalyticsResult>) {}
+}
 
 export async function makeInvokeAnalyticsSubstream(
   context: MessageContext,
     _config: MapStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: InvokeAnalyticsSubstreamDependencies | undefined,
+  dependencies: InvokeAnalyticsSubstreamDependencies | undefined,
 ): Promise<InvokeAnalyticsSubstream> {
   void context; void environment;
-  throw new Error(
-    "InvokeAnalyticsSubstream must be constructed by Service.customMakersInit with the analyzeAnalyticsSubstream handle",
-  );
+  if (dependencies?.analyzeAnalyticsSubstream === undefined) {
+    throw new Error("analytics SubStream is required");
+  }
+  return new InvokeAnalyticsSubstream(dependencies.analyzeAnalyticsSubstream);
 }

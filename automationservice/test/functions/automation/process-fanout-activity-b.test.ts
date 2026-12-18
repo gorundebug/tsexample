@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-
+import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runtime";
 import { ProcessFanoutActivityB } from "#internal/functions/automation/process-fanout-activity-b.js";
 
-void test("ProcessFanoutActivityB exposes its canonical function contract", () => {
-  const function_ = new ProcessFanoutActivityB();
-  assert.equal(typeof function_.map, "function");
+void test("Returns expected typed job result", async () => {
+  const context = new MessageContext();
+  const collected: string[] = [];
+  await new ProcessFanoutActivityB().map(context, undefined!, "job-1", new FunctionCollector((actualContext, value) => {
+    assert.equal(actualContext, context);
+    collected.push(value);
+  }));
+  assert.deepEqual(collected, ["fanout:b:job-1"]);
 });

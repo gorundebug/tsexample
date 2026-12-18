@@ -63,25 +63,7 @@ export abstract class ServiceGenerated {
       },
     });
     const environment = app.environment();
-    const messageContext = new MessageContext();
-    await ServiceMakers.initMakers(messageContext, (context) => this.customMakersInit(context));
-    await initInfrastructure(
-      messageContext, config, environment, this.infrastructureMakers,
-      this.servers, this.clients, this.connectors,
-    );
-    this.functions = await initFunctionsParallel(
-      messageContext, config, environment, this.makers,
-    );
-    await this.customFunctionsInit(messageContext);
-    this.connectors.initRuntimeConnectors(environment);
-    this.streams = initStreams(config, environment, this.functions);
-    const bindings = this.endpoints.bind(this.streams, this.functions, this.clients, this.makers);
-    this.dataConnectors = bindings.dataConnectors;
-    this.handlers = bindings.handlers;
-
     const context = Context.background();
-    await this.onStart(context);
-    await app.start(context);
     const stop = async (): Promise<void> => {
       const stopContext = context.bounded(environment.serviceConfig().shutdownTimeout);
       const [shutdown] = await settleWithinDeadline(stopContext, [(async () => {
@@ -97,13 +79,45 @@ export abstract class ServiceGenerated {
         throw errorFromUnknown(shutdown.reason);
       }
     };
-    let terminationError: Error | undefined;
+    let failure: Error | undefined;
     try {
-      terminationError = await waitForTermination();
+      const messageContext = new MessageContext();
+      await ServiceMakers.initMakers(messageContext, (context) => this.customMakersInit(context));
+      await initInfrastructure(
+        messageContext, config, environment, this.infrastructureMakers,
+        this.servers, this.clients, this.connectors,
+      );
+      this.functions = await initFunctionsParallel(
+        messageContext, config, environment, this.makers,
+      );
+      await this.customFunctionsInit(messageContext);
+      this.connectors.initRuntimeConnectors(environment);
+      this.streams = initStreams(config, environment, this.functions);
+      const bindings = this.endpoints.bind(this.streams, this.functions, this.clients, this.makers);
+      this.dataConnectors = bindings.dataConnectors;
+      this.handlers = bindings.handlers;
+      await this.onStart(context);
+      await app.start(context);
+      const terminationError = await waitForTermination();
+      if (terminationError !== undefined) throw terminationError;
+    } catch (error) {
+      failure = errorFromUnknown(error);
+      try {
+        environment.log().error(context, "service execution failed", {
+          key: "error", type: "error", value: failure,
+        });
+      } catch (diagnosticError) {
+        console.error("service failure diagnostic failed", diagnosticError);
+      }
+      throw failure;
     } finally {
-      await stop();
+      try {
+        await stop();
+      } catch (shutdownError) {
+        if (failure === undefined) throw shutdownError;
+        console.error("service shutdown failed", shutdownError);
+      }
     }
-    if (terminationError !== undefined) throw terminationError;
   }
 }
 

@@ -8,7 +8,7 @@ import { environmentFlagEnabled } from "@gorundebug/tsservicelib/runtime";
 import { opentelemetry } from "@gorundebug/tsservicelib/runtime/telemetry";
 
 import { ServiceGenerated } from "./service.generated.js";
-import { InvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
+import { InvokeAnalyticsSubstreamDependencies, makeInvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
 
 /** User-owned lifecycle and dependency customization for Analytics Service. */
 export class Service extends ServiceGenerated {
@@ -18,8 +18,9 @@ export class Service extends ServiceGenerated {
    */
   protected override customMakersInit(context: MessageContext): void | Promise<void> {
     void context;
-    this.makers.invokeAnalyticsSubstream = async (_context, _config, _environment) =>
-      new InvokeAnalyticsSubstream(this.getAnalyzeAnalyticsSubstreamSubStream());
+    this.makers.invokeAnalyticsSubstream = (context, config, environment) =>
+      makeInvokeAnalyticsSubstream(context, config, environment,
+        new InvokeAnalyticsSubstreamDependencies(this.getAnalyzeAnalyticsSubstreamSubStream()));
   }
 
   /** Called after every function is constructed and before the graph is wired. */

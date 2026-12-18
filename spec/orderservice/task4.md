@@ -8,8 +8,8 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `map` |
-| File | `orderservice/src/internal/functions/map-order-item-result-to-order-state.ts` |
-| Test | `orderservice/test/functions/map-order-item-result-to-order-state.test.ts` |
+| File | `orderservice/src/internal/functions/order/map-order-item-result-to-order-state.ts` |
+| Test | `orderservice/test/functions/order/map-order-item-result-to-order-state.test.ts` |
 | Service | `Order Service` |
 
 
@@ -28,10 +28,13 @@ Record the time when this result is produced.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `orderservice/src/internal/functions/map-order-item-result-to-order-state.ts` and preserve its generated contract
-- [ ] Inspect input type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
-- [ ] Inspect output type `OrderState` in `orderservice/src/internal/types/order-state.ts`
-- [ ] Implement meaningful assertions in `orderservice/test/functions/map-order-item-result-to-order-state.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task4.md — MapOrderItemResultToOrderState — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `orderservice/src/internal/functions/order/map-order-item-result-to-order-state.ts` and preserve its generated contract
+- [x] Inspect input type `OrderItemResult` in `model_ts/src/types/order-item-result.ts`
+- [x] Inspect output type `OrderState` in `orderservice/src/internal/types/order-state.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `orderservice/test/functions/order/map-order-item-result-to-order-state.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task4.md — MapOrderItemResultToOrderState — TypeScript — done`

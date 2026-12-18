@@ -8,14 +8,14 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `TypeScript` |
 | Kind | `custom-sink` |
-| File | `analyticsservice/src/internal/functions/joined-analytics-sink.ts` |
-| Test | `analyticsservice/test/functions/joined-analytics-sink.test.ts` |
+| File | `analyticsservice/src/internal/functions/endpoint/joined-analytics-sink.ts` |
+| Test | `analyticsservice/test/functions/endpoint/joined-analytics-sink.test.ts` |
 | Service | `Analytics Service` |
 
 
 ## Behaviour
 
-Validate and record the result of the two-way analytics join.
+Validate the result of the two-way analytics join.
 
 
 
@@ -26,10 +26,13 @@ Validate and record the result of the two-way analytics join.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
-- [ ] Open `analyticsservice/src/internal/functions/joined-analytics-sink.ts` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsResult` in `analyticsservice/src/internal/types/analytics-result.ts`
-- [ ] Inspect output type `AnalyticsResult` in `analyticsservice/src/internal/types/analytics-result.ts`
-- [ ] Implement meaningful assertions in `analyticsservice/test/functions/joined-analytics-sink.test.ts`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task12.md — JoinedAnalyticsSink — TypeScript — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/endpoint/joined-analytics-sink.ts` and preserve its generated contract
+- [x] Inspect input type `AnalyticsResult` in `analyticsservice/src/internal/types/analytics-result.ts`
+- [x] Inspect output type `AnalyticsResult` in `analyticsservice/src/internal/types/analytics-result.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/endpoint/joined-analytics-sink.test.ts`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task12.md — JoinedAnalyticsSink — TypeScript — done`

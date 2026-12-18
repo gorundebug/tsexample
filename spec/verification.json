@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0",
+  "tasks": {
+    "analyticsservice/typescript/analytics/CountOrderProcessed/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "51485d33766c51cdfb29bc34b5a6bd48ed5c13c0397d095ace6681db030e4d1a"
+    },
+    "analyticsservice/typescript/cron/AnalyticsScheduleSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "332267d5e2c1a284f8b1acef0beb324e81ad7e803d41e026ccb641b9417d510d"
+    },
+    "analyticsservice/typescript/cycleanalytics/AdvanceCycleAnalytics/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "416a1e2f56b58f7481abb876235727f6c1494aad74cc36930637af7b6d54c72f"
+    },
+    "analyticsservice/typescript/cycleanalytics/CompleteCycleAnalytics/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "e420834e9af9ac9a2d68adee6057bfa0ee18c7b1e62eac53febbd97252a02882"
+    },
+    "analyticsservice/typescript/cycleanalytics/ContinueCycleAnalytics/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "267997b0a575090afcb84cad616e949a9995b792c31f9b632fb486ae413a1d46"
+    },
+    "analyticsservice/typescript/endpoint/AnalyticsOrdersSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "0fee5315a314cdd4a76119810f6b090d1bcd68c5b590160a15f9b128f6619c56"
+    },
+    "analyticsservice/typescript/endpoint/AnalyticsPaymentsSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "61ef92759b45163cc57ddc2d171afba5c782bf8d43a3c78943ab4e432fac7858"
+    },
+    "analyticsservice/typescript/endpoint/AnalyticsShipmentsSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "95047336892d19f9d2b8a512640c09aa298ef1b36c7211b5fe841f72dcea3b52"
+    },
+    "analyticsservice/typescript/endpoint/CycleAnalyticsInputSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "1581aa77766a8d77d0096e386efcc281c91f24618c0c63ac1c8417530a4050f2"
+    },
+    "analyticsservice/typescript/endpoint/CycleAnalyticsResultSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "1b5d6e0f47070a69f03932051b95280b869f4c43a2763e443a8d366a74b25738"
+    },
+    "analyticsservice/typescript/endpoint/HighValueAnalyticsSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "d689ea5adbc8fd4382f92b47956ffa1195993032781d2d08f2024e8c6115d20b"
+    },
+    "analyticsservice/typescript/endpoint/JoinedAnalyticsSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "8cfb633f35d47ad0dcf08a9149b2934802396b39813d39fb7dedf6b477ab21f2"
+    },
+    "analyticsservice/typescript/endpoint/OrderProcessedEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "7e9ee42ae52b266a801a6219a4c94bcc9c62447a21e7623e747e1616de32598e"
+    },
+    "analyticsservice/typescript/endpoint/StandardAnalyticsSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "95fbbdb8ed6cc013e9cf5c693b3face69e0167202cbc088f40bb4f7d36baf138"
+    },
+    "analyticsservice/typescript/endpoint/SubstreamAnalyticsInputSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "6eb641288ba8b3754ef553aff150d532cf89df7bb568c29c149f77c964ef1af1"
+    },
+    "analyticsservice/typescript/endpoint/SubstreamAnalyticsResultSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "4fe8afb8c0f99cdd3ea784cf2a6e8c632d0f626776ae5afd47aa93a9eefab22f"
+    },
+    "analyticsservice/typescript/joinanalytics/JoinOrderPaymentAnalytics/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "47e309da4efa840e01268496819027c01401bc6c16c690cc1f0f412705520e13"
+    },
+    "analyticsservice/typescript/joinanalytics/KeyOrdersForJoin/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "53b4b59532e60db3dd614f18cbdacfa79bc9675b969a8caeadfea5a30003c94c"
+    },
+    "analyticsservice/typescript/joinanalytics/KeyPaymentsForJoin/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "8e10bd0709232c528d8c2a389ddb756a480b47a76972680c758a216d075ba1ee"
+    },
+    "analyticsservice/typescript/multijoinanalytics/KeyOrdersForMultiJoin/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "4f5e3bb86061d52b66b0678edea91b5373227c491f879721157a2ecb862ebe81"
+    },
+    "analyticsservice/typescript/multijoinanalytics/KeyPaymentsForMultiJoin/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "e6f34718e4b459b1a968d4e33ee05b5e1c8f2e9190a0b6c77bf700ad06c84743"
+    },
+    "analyticsservice/typescript/multijoinanalytics/KeyShipmentsForMultiJoin/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "02bdd4dbe22b97fed01edc0427c4fd6526bc8108685b398ac0c952789303a773"
+    },
+    "analyticsservice/typescript/multijoinanalytics/MultiJoinAnalyticsEvents/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "36f13c9196ff2d0b0f4b19256881c7a9f6af319e8ab7dca6ea44ad3c93f6d9fb"
+    },
+    "analyticsservice/typescript/multijoinanalytics/RouteAnalyticsResult/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "69a4d3f7391a156f090647fb5f3fefa5e6b5ec193bc8599ee5f427790bb05e89"
+    },
+    "analyticsservice/typescript/substreamanalytics/BuildSubstreamAnalyticsResult/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "cfc4679e97fb20a260515d7fbc75b2a37e0e2043974321fc67093c5e22500a68"
+    },
+    "analyticsservice/typescript/substreamanalytics/InvokeAnalyticsSubstream/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "45664910a9adcec54b4a6188c5558957541c491aba3236043054845654d268df"
+    },
+    "automationservice/typescript/activity/ActivityJobEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "e7959207a8ebc086bc99583fc8c63b47dd39c112e10b57b9deb639e7c55064cc"
+    },
+    "automationservice/typescript/activity/ActivityJobEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "45949dbd36f42350f4d2f68d45edeb28d11083ef4bd9af96cdaa40d7ed7e1dcd"
+    },
+    "automationservice/typescript/activity/FanoutActivityAEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "c30689cd665422d0de93db415280b4978e5e030f3ad07c237949bfa8bd65efe3"
+    },
+    "automationservice/typescript/activity/FanoutActivityAEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "6019cb9fc33aac682b6e5d00aea02d7bf7734e6c5ceaf4ded611f97396bb8918"
+    },
+    "automationservice/typescript/activity/FanoutActivityBEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "7e280a38a8301c0411162087382ba0227545b565e43c18f9ea2689dbe598887b"
+    },
+    "automationservice/typescript/activity/FanoutActivityBEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "e9a66149c350d500b42cfb7ba7c6e4c6e14f8b414fed77a1409d8dcde4bd94d5"
+    },
+    "automationservice/typescript/activity/FanoutActivityCEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "982b6aea247f0ade81469b8059e932428b5cbdb4b601029300c92aaf9c8ab8f8"
+    },
+    "automationservice/typescript/activity/FanoutActivityCEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "aac5193530d1faa3eb799a8ac12c6f937d0a5aa4ab4b6712e46715234420ff76"
+    },
+    "automationservice/typescript/activity/SequentialActivityAEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "d6ce949d9c4de32cabe9dc371867bd8fdfd15fe001210504a712d75c2d31e8f4"
+    },
+    "automationservice/typescript/activity/SequentialActivityAEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "0c706f2e5af4eba70cb14e75aa9016860a6a8aa57a630e06d206be2c7c59fe7b"
+    },
+    "automationservice/typescript/activity/SequentialActivityBEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "ce5a4694b32ddadb4e170f3d3ea71cc84d69cbbfaa07f346ce5fb2400215ceb1"
+    },
+    "automationservice/typescript/activity/SequentialActivityBEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "f6eb114df2dd2f37bc8a34f97d743698293f90662ae3cc31f06c67c50b92670b"
+    },
+    "automationservice/typescript/activity/TemporalActivityScheduleSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "cdaa3b1f604b604354f8842d45a15978fbcbefb7524feb441b2a514548e9c428"
+    },
+    "automationservice/typescript/automation/ActivityPause/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "ad2163a252e127b649f406d5853494c69f4bb906a6269ea6b666f0dbb96f546b"
+    },
+    "automationservice/typescript/automation/ObserveActivityResult/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "01dd9bb77b0a43ddc3caf0ed139a3a0d96ec18e6770484b855030d8004460ab8"
+    },
+    "automationservice/typescript/automation/ObserveFanoutActivityB/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "9b1682e66bc98ab6a99219c7685809a6ac7b2c1d030963fd0a30f9ae64ed528c"
+    },
+    "automationservice/typescript/automation/ObserveFanoutActivityC/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "60051aa98d102bd77d67a667e6b42c2139e0671e252e5e56b1af265a7498d20e"
+    },
+    "automationservice/typescript/automation/ObserveWorkflowResult/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "f6c3f7bc10bd54f9393e6445149141941074f9762a6602f0cec2179d692cd5de"
+    },
+    "automationservice/typescript/automation/ProcessActivityJob/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "ea529476bcdb14867065dc13a866160e3fa18fe8936eb5b3024474cd2f60313f"
+    },
+    "automationservice/typescript/automation/ProcessFanoutActivityA/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "2fafa203e6019f13bb24b73f6b60aac131325235ead9f326b2a2c09386ae97b0"
+    },
+    "automationservice/typescript/automation/ProcessFanoutActivityB/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "69d5a1d7268c1a008facbfa363a27d985b80fdc432b09dd2f8a502304ab07727"
+    },
+    "automationservice/typescript/automation/ProcessFanoutActivityC/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "f4c0ae67ac97fa3fbdf4d761c40c447ac2b5bd19536360cdc14073414c8fba40"
+    },
+    "automationservice/typescript/automation/ProcessScheduledActivity/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "8c6142a4c318fc6d3deb00b35dd986d712ce6ea2905fa865abbd3f569452cfb8"
+    },
+    "automationservice/typescript/automation/ProcessScheduledWorkflow/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "03c100677a3f9b2ceefe3261f0871fd9f99610799687643bb13aac36d5a0fd79"
+    },
+    "automationservice/typescript/automation/ProcessSequentialActivityA/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "c6c4a22108bdab98e96303542d112897570c04e600cdbf3b0da1c3db5948a9d8"
+    },
+    "automationservice/typescript/automation/ProcessSequentialActivityB/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "785087e8113a89538a318e9c9c130c429cb3650422f4560f4abd011138e5bcd4"
+    },
+    "automationservice/typescript/automation/ProcessWorkflowJob/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "6903be08cc40ff0b035f063b35e36d415a379d16e9db63913495ecea2610cf98"
+    },
+    "automationservice/typescript/automation/ScheduledActivityPause/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "d4e1a407fe560eece133bb67268fa87cf50cdb049bdf227848fbcf7f35dda8c8"
+    },
+    "automationservice/typescript/automation/ScheduledWorkflowPause/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "a3934576940137a7bd4cb2303d97b118297a5f083e9767857fb171bef06393e0"
+    },
+    "automationservice/typescript/automation/WorkflowPause/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "8e9bbb5e9c898b82467a6c598a2f4bfbfb92ef4ba5fa6de3070fb7152b8e7e5d"
+    },
+    "automationservice/typescript/cron/LocalScheduleSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "4417d6626758cdb167bbce32004114d99a420b9f13f07e9c34cfaaeeafde3ac5"
+    },
+    "automationservice/typescript/workflow/FanoutWorkflowJobEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "3ac59d5dd2a662397e790aaacc19da41a7ca87388ad1837bac8cc58ede9c0845"
+    },
+    "automationservice/typescript/workflow/FanoutWorkflowJobEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "1792722c97e382a9db045d46d339d7c697eb6baaa6a977a70cca394db5308c7b"
+    },
+    "automationservice/typescript/workflow/TemporalWorkflowScheduleSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "e1e39cdcdae0fdb762d0ae623d0cfbf27808573bf09755aa60d09e53f68672a5"
+    },
+    "automationservice/typescript/workflow/WorkflowJobEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "9e524411af521da29bc92e6e692165a118f46c49340291d7e2f1580f0063df5a"
+    },
+    "automationservice/typescript/workflow/WorkflowJobEndpointSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "fc73a4a52bafbb8e1dd76062eff67a1241e89315ce37ce595f3d7d73c7a9bb5f"
+    },
+    "inventoryservice/typescript/endpoint/ProcessOrderItemSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "aabb17fe29d03731ec7ddc69b951280d726406ae663a0c9dc01cf864b13228aa"
+    },
+    "inventoryservice/typescript/inventoryItem/GetInventoryItemData/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "04c060ddb70a0840ac3ba346a7e61dc56390723eff95a4b5f2657cdd3dadbf03"
+    },
+    "inventoryservice/typescript/inventoryItem/GetInventoryItemError/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "49cca3f93b1ee8396561a123a1d15b9d2f9d2d6e9588f8f54fca1a98ead3eceb"
+    },
+    "orderservice/typescript/endpoint/OrderProcessedEndpointSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "7d0d91bc656791a0f0cba69b6c7324ed01657cdb59c0c7365fa2e4ab608df9dd"
+    },
+    "orderservice/typescript/endpoint/ProcessOrderItemSink/sink": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "8fefbeb2850e99e19d791bc488ea8b7b13a0fb19bcb2c2a862cd0dbb2b84f02a"
+    },
+    "orderservice/typescript/endpoint/ProcessOrderSource/source": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "3c6e3607a52c9281f5d3a3d0349fd7c0ae9e37fb8f423b2008328ee0d9e0805d"
+    },
+    "orderservice/typescript/order/MapOrderItemResultToOrderState/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "4dbb0e4c4219cdf8a87b22a7cfbeef7a0b3598ac04d1d5e4bedf0d00f39b00a2"
+    },
+    "orderservice/typescript/order/MapToOrderProcessed/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "038baa530b8a62f5da6df4b1c665dab49aff39722db9863c8b37b7158c524328"
+    },
+    "orderservice/typescript/order/MapToOrderState/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "2dadabb49eaf5f817fd251916443863f96b8ac93fa984ceff88152f32c6288c8"
+    },
+    "orderservice/typescript/order/ProcessOrderItems/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "2b91c6bbf7e20025eb6b88a240b959cb79ea12cd37e0dcd778cffc6031d5b05c"
+    },
+    "orderservice/typescript/order/SoftDeadline/operator": {
+      "commands": [
+        "make test"
+      ],
+      "results": [
+        {
+          "argv": [
+            "make",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "sourceFingerprint": "b15d6e0da95bb85c3c0dbed9c8e61ea9bb0844957ca50468a328732eb33b5239",
+      "taskFingerprint": "09e31006098790c37a5c8e8162b3050f530770016a87f8879ed704254fd27fe0"
+    }
+  }
+}

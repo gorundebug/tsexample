@@ -3,7 +3,12 @@ import test from "node:test";
 
 import { RouteAnalyticsResult } from "#internal/functions/multijoinanalytics/route-analytics-result.js";
 
-void test("RouteAnalyticsResult exposes its canonical function contract", () => {
-  const function_ = new RouteAnalyticsResult();
-  assert.equal(typeof function_.buildSwitch, "function");
+void test("Selects the high-value branch at the threshold", async () => {
+  const fn = new RouteAnalyticsResult();
+  assert.throws(() => fn.buildSwitch(undefined!, []), /exactly 2/);
+  const branches = [{ name: "high", valueType: () => "AnalyticsResult", whenConsumer: () => undefined! },
+    { name: "standard", valueType: () => "AnalyticsResult", whenConsumer: () => undefined! }];
+  const route = fn.buildSwitch(undefined!, branches);
+  assert.equal(route({ key: "high", total: 50, kind: "multi" }), 0);
+  assert.equal(route({ key: "low", total: 49, kind: "multi" }), 1);
 });

@@ -9,9 +9,9 @@ export class TemporalSubmissionOptions {
   public callFanOutActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityA"]["getMessageId"]>[3]>;
   public callFanOutActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityB"]["getMessageId"]>[3]>;
   public callFanOutActivityC?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callFanOutActivityC"]["getMessageId"]>[3]>;
-  public callSequentialActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityA"]["getMessageId"]>[3]>;
-  public callSequentialActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityB"]["getMessageId"]>[3]>;
   public submitActivityJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitActivityJob"]["getMessageId"]>[3]>;
   public submitWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitWorkflowJob"]["getMessageId"]>[3]>;
   public submitFanOutWorkflowJob?: SubmissionOptionsProvider<Parameters<ServiceFunctions["submitFanOutWorkflowJob"]["getMessageId"]>[3]>;
+  public callSequentialActivityA?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityA"]["getMessageId"]>[3]>;
+  public callSequentialActivityB?: SubmissionOptionsProvider<Parameters<ServiceFunctions["callSequentialActivityB"]["getMessageId"]>[3]>;
 }

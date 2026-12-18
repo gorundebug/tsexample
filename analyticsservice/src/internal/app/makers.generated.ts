@@ -99,14 +99,6 @@ function declaresDependencies(declaration: abstract new (...parameters: never[])
 }
 
 export class ServiceMakers {
-  public analyticsSchedule: (context: MessageContext, config: RuntimeConfig.CronEndpointConfig, environment: ServiceEnvironment) => Promise<AnalyticsScheduleSource> = (context, config, environment) =>
-    declaresDependencies(AnalyticsScheduleSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "analyticsSchedule uses the generated default, but AnalyticsScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeAnalyticsScheduleSource(context, config, environment, undefined);
   public consumeOrderProcessed: (context: MessageContext, config: RuntimeConfig.KafkaEndpointConfig, environment: ServiceEnvironment) => Promise<OrderProcessedEndpointSource> = (context, config, environment) =>
     declaresDependencies(OrderProcessedEndpointSourceDependencies)
       ? Promise.reject(
@@ -123,6 +115,14 @@ export class ServiceMakers {
           ),
         )
       : makeCountOrderProcessed(context, config, environment, undefined);
+  public analyticsSchedule: (context: MessageContext, config: RuntimeConfig.CronEndpointConfig, environment: ServiceEnvironment) => Promise<AnalyticsScheduleSource> = (context, config, environment) =>
+    declaresDependencies(AnalyticsScheduleSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "analyticsSchedule uses the generated default, but AnalyticsScheduleSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeAnalyticsScheduleSource(context, config, environment, undefined);
   public analyticsOrders: (context: MessageContext, config: RuntimeConfig.CustomEndpointConfig, environment: ServiceEnvironment) => Promise<AnalyticsOrdersSource> = (context, config, environment) =>
     declaresDependencies(AnalyticsOrdersSourceDependencies)
       ? Promise.reject(
@@ -187,6 +187,30 @@ export class ServiceMakers {
           ),
         )
       : makeCycleAnalyticsResultSink(context, config, environment, undefined);
+  public invokeAnalyticsSubstream: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<InvokeAnalyticsSubstream> = (context, config, environment) =>
+    declaresDependencies(InvokeAnalyticsSubstreamDependencies)
+      ? Promise.reject(
+          new Error(
+            "invokeAnalyticsSubstream uses the generated default, but InvokeAnalyticsSubstreamDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeInvokeAnalyticsSubstream(context, config, environment, undefined);
+  public substreamAnalyticsInput: (context: MessageContext, config: RuntimeConfig.CustomEndpointConfig, environment: ServiceEnvironment) => Promise<SubstreamAnalyticsInputSource> = (context, config, environment) =>
+    declaresDependencies(SubstreamAnalyticsInputSourceDependencies)
+      ? Promise.reject(
+          new Error(
+            "substreamAnalyticsInput uses the generated default, but SubstreamAnalyticsInputSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSubstreamAnalyticsInputSource(context, config, environment, undefined);
+  public writeSubstreamAnalytics: (context: MessageContext, config: RuntimeConfig.CustomEndpointConfig, environment: ServiceEnvironment) => Promise<SubstreamAnalyticsResultSink> = (context, config, environment) =>
+    declaresDependencies(SubstreamAnalyticsResultSinkDependencies)
+      ? Promise.reject(
+          new Error(
+            "writeSubstreamAnalytics uses the generated default, but SubstreamAnalyticsResultSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
+          ),
+        )
+      : makeSubstreamAnalyticsResultSink(context, config, environment, undefined);
   public joinOrderPaymentAnalytics: (context: MessageContext, config: RuntimeConfig.JoinStreamConfig, environment: ServiceEnvironment) => Promise<JoinOrderPaymentAnalytics> = (context, config, environment) =>
     declaresDependencies(JoinOrderPaymentAnalyticsDependencies)
       ? Promise.reject(
@@ -283,30 +307,6 @@ export class ServiceMakers {
           ),
         )
       : makeBuildSubstreamAnalyticsResult(context, config, environment, undefined);
-  public invokeAnalyticsSubstream: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<InvokeAnalyticsSubstream> = (context, config, environment) =>
-    declaresDependencies(InvokeAnalyticsSubstreamDependencies)
-      ? Promise.reject(
-          new Error(
-            "invokeAnalyticsSubstream uses the generated default, but InvokeAnalyticsSubstreamDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeInvokeAnalyticsSubstream(context, config, environment, undefined);
-  public substreamAnalyticsInput: (context: MessageContext, config: RuntimeConfig.CustomEndpointConfig, environment: ServiceEnvironment) => Promise<SubstreamAnalyticsInputSource> = (context, config, environment) =>
-    declaresDependencies(SubstreamAnalyticsInputSourceDependencies)
-      ? Promise.reject(
-          new Error(
-            "substreamAnalyticsInput uses the generated default, but SubstreamAnalyticsInputSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSubstreamAnalyticsInputSource(context, config, environment, undefined);
-  public writeSubstreamAnalytics: (context: MessageContext, config: RuntimeConfig.CustomEndpointConfig, environment: ServiceEnvironment) => Promise<SubstreamAnalyticsResultSink> = (context, config, environment) =>
-    declaresDependencies(SubstreamAnalyticsResultSinkDependencies)
-      ? Promise.reject(
-          new Error(
-            "writeSubstreamAnalytics uses the generated default, but SubstreamAnalyticsResultSinkDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
-        )
-      : makeSubstreamAnalyticsResultSink(context, config, environment, undefined);
 
   public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
     await customize(context);

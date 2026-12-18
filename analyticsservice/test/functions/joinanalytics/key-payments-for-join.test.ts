@@ -1,9 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-
+import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runtime";
+import type { KeyValue } from "@gorundebug/tsservicelib/runtime/graph";
+import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 import { KeyPaymentsForJoin } from "#internal/functions/joinanalytics/key-payments-for-join.js";
 
-void test("KeyPaymentsForJoin exposes its canonical function contract", () => {
-  const function_ = new KeyPaymentsForJoin();
-  assert.equal(typeof function_.keyBy, "function");
+void test("Preserves the input and projects its correlation key", async () => {
+  const context = new MessageContext();
+  const value: AnalyticsEvent = { key: "order-1", value: 12, kind: "event" };
+  const collected: KeyValue<string, AnalyticsEvent>[] = [];
+  await new KeyPaymentsForJoin().keyBy(context, undefined!, value, new FunctionCollector((actualContext, result) => {
+    assert.equal(actualContext, context);
+    collected.push(result);
+  }));
+  assert.deepEqual(collected, [{ key: "order-1", value }]);
+  assert.equal(collected[0]?.value, value);
 });
