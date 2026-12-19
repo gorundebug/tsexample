@@ -709,7 +709,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-jobs",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "fanOutActivityA": {
@@ -733,7 +732,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-jobs",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "fanOutActivityB": {
@@ -757,7 +755,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-jobs",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "fanOutActivityC": {
@@ -781,7 +778,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-heavy-activities",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "fanOutWorkflowJob": {
@@ -843,7 +839,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-jobs",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "sequentialActivityB": {
@@ -867,7 +862,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-jobs",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "temporalActivitySchedule": {
@@ -891,7 +885,6 @@ const DEFAULT_CONFIG = {
       "taskQueue": "automation-activity-schedules",
       "temporalExecutionType": "Activity",
       "timezone": "UTC",
-      "tracingEnabled": false,
       "workflowExecutionTimeout": 60000
     },
     "temporalWorkflowSchedule": {
@@ -1079,7 +1072,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "ACTIVITY_JOB_SCHEDULE", path: ["endpoints", "activityJob", "schedule", ], parse: parseStringEnvironment },
   { environment: "ACTIVITY_JOB_TASK_QUEUE", path: ["endpoints", "activityJob", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "ACTIVITY_JOB_TIMEZONE", path: ["endpoints", "activityJob", "timezone", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_TRACING_ENABLED", path: ["endpoints", "activityJob", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "ACTIVITY_JOB_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "activityJob", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "ACTIVITY_PAUSE_DURATION", path: ["streams", "activityPause", "duration", ], parse: parseIntegerEnvironment },
   { environment: "AUTOMATION_SERVICE_DEFAULT_GRPC_TIMEOUT", path: ["services", "automationService", "defaultGrpcTimeout", ], parse: parseIntegerEnvironment },
@@ -1099,7 +1091,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "FAN_OUT_ACTIVITY_A_SCHEDULE", path: ["endpoints", "fanOutActivityA", "schedule", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_A_TASK_QUEUE", path: ["endpoints", "fanOutActivityA", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_A_TIMEZONE", path: ["endpoints", "fanOutActivityA", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_TRACING_ENABLED", path: ["endpoints", "fanOutActivityA", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "FAN_OUT_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityA", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "fanOutActivityB", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
   { environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "fanOutActivityB", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
@@ -1111,7 +1102,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "FAN_OUT_ACTIVITY_B_SCHEDULE", path: ["endpoints", "fanOutActivityB", "schedule", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_B_TASK_QUEUE", path: ["endpoints", "fanOutActivityB", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_B_TIMEZONE", path: ["endpoints", "fanOutActivityB", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_TRACING_ENABLED", path: ["endpoints", "fanOutActivityB", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "FAN_OUT_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityB", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "fanOutActivityC", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
   { environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "fanOutActivityC", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
@@ -1123,7 +1113,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "FAN_OUT_ACTIVITY_C_SCHEDULE", path: ["endpoints", "fanOutActivityC", "schedule", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_C_TASK_QUEUE", path: ["endpoints", "fanOutActivityC", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "FAN_OUT_ACTIVITY_C_TIMEZONE", path: ["endpoints", "fanOutActivityC", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_TRACING_ENABLED", path: ["endpoints", "fanOutActivityC", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "FAN_OUT_ACTIVITY_C_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityC", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "FAN_OUT_WORKFLOW_JOB_ENABLED", path: ["endpoints", "fanOutWorkflowJob", "enabled", ], parse: parseBooleanEnvironment },
   { environment: "FAN_OUT_WORKFLOW_JOB_MAX_CONCURRENT_WORKFLOW_TASKS", path: ["endpoints", "fanOutWorkflowJob", "maxConcurrentWorkflowTasks", ], parse: parseIntegerEnvironment },
@@ -1153,7 +1142,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "SEQUENTIAL_ACTIVITY_A_SCHEDULE", path: ["endpoints", "sequentialActivityA", "schedule", ], parse: parseStringEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_A_TASK_QUEUE", path: ["endpoints", "sequentialActivityA", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_A_TIMEZONE", path: ["endpoints", "sequentialActivityA", "timezone", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_TRACING_ENABLED", path: ["endpoints", "sequentialActivityA", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "sequentialActivityA", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "sequentialActivityB", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "sequentialActivityB", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
@@ -1165,7 +1153,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "SEQUENTIAL_ACTIVITY_B_SCHEDULE", path: ["endpoints", "sequentialActivityB", "schedule", ], parse: parseStringEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_B_TASK_QUEUE", path: ["endpoints", "sequentialActivityB", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_B_TIMEZONE", path: ["endpoints", "sequentialActivityB", "timezone", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_TRACING_ENABLED", path: ["endpoints", "sequentialActivityB", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "SEQUENTIAL_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "sequentialActivityB", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "TEMPORAL_API_KEY", path: ["dataConnectors", "temporal", "apiKey", ], parse: parseStringEnvironment },
   { environment: "TEMPORAL_ACTIVITY_SCHEDULE_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "temporalActivitySchedule", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
@@ -1178,7 +1165,6 @@ const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
   { environment: "TEMPORAL_ACTIVITY_SCHEDULE_SCHEDULE", path: ["endpoints", "temporalActivitySchedule", "schedule", ], parse: parseStringEnvironment },
   { environment: "TEMPORAL_ACTIVITY_SCHEDULE_TASK_QUEUE", path: ["endpoints", "temporalActivitySchedule", "taskQueue", ], parse: parseStringEnvironment },
   { environment: "TEMPORAL_ACTIVITY_SCHEDULE_TIMEZONE", path: ["endpoints", "temporalActivitySchedule", "timezone", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_TRACING_ENABLED", path: ["endpoints", "temporalActivitySchedule", "tracingEnabled", ], parse: parseBooleanEnvironment },
   { environment: "TEMPORAL_ACTIVITY_SCHEDULE_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "temporalActivitySchedule", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
   { environment: "TEMPORAL_ADDRESS", path: ["dataConnectors", "temporal", "address", ], parse: parseStringEnvironment },
   { environment: "TEMPORAL_IDENTITY", path: ["dataConnectors", "temporal", "identity", ], parse: parseStringEnvironment },
