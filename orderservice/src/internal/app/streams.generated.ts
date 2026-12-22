@@ -4,7 +4,7 @@ import type { RuntimeEnvironment } from "@gorundebug/tsservicelib/runtime/graph"
 import {
   makeCaseStream, makeDelayStream, makeFilterStream, makeFlatMapIterableStream,
   makeFlatMapStream, makeInputStream, makeJoinStream, makeKeyByStream,
-  makeLinkStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
+  makeLinkStream, makeConvertStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
   makeMultiJoinStream, makeProcessStream, makeQueryStream, makeSinkStream,
   makeSinkStreamWithResult, makeSplitStream, makeSubStream, makeWhenStream,
 } from "@gorundebug/tsservicelib/operators";
@@ -16,6 +16,7 @@ import type { ServiceFunctions } from "./functions.generated.js";
 
 export class ServiceStreams {
   public processOrder!: ReturnType<typeof initProcessOrderStream>;
+  public convertOrder!: ReturnType<typeof initConvertOrderStream>;
   public splitPipeline!: ReturnType<typeof initSplitPipelineStream>;
   public processOrderItems!: ReturnType<typeof initProcessOrderItemsStream>;
   public processOrderItem!: ReturnType<typeof initProcessOrderItemStream>["stream"];
@@ -36,9 +37,16 @@ export class ServiceStreams {
       [],
     );
     this.processOrder = initializedProcessOrder;
-    const initializedSplitPipeline = initSplitPipelineStream(
+    const initializedConvertOrder = initConvertOrderStream(
       config, environment, functions,
       this.processOrder,
+      undefined,
+      [],
+    );
+    this.convertOrder = initializedConvertOrder;
+    const initializedSplitPipeline = initSplitPipelineStream(
+      config, environment, functions,
+      this.convertOrder,
       undefined,
       [],
     );
@@ -129,6 +137,17 @@ export function initProcessOrderStream(
   sources: readonly unknown[] = [],
 ) {
   const stream = makeInputStream<Order, OrderState, Error>(config.named.streams.processOrder, environment);
+  return stream;
+}
+export function initConvertOrderStream(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions,
+  source?: unknown,
+  right?: unknown,
+  sources: readonly unknown[] = [],
+) {
+  const stream = makeConvertStream<Order, Order>(config.named.streams.convertOrder, source as never, (value: Order): Order => value);
   return stream;
 }
 export function initSplitPipelineStream(

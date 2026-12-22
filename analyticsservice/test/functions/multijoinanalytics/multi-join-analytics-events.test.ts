@@ -15,9 +15,9 @@ void test("Waits for three matching event groups", async () => {
   const orders: AnalyticsEvent[] = [{ key: "order-1", value: 10, kind: "order" }];
   const payments: AnalyticsEvent[] = [{ key: "order-1", value: 20, kind: "payment" }];
   const shipments: AnalyticsEvent[] = [{ key: "order-1", value: 30, kind: "shipment" }];
-  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments], out), false);
-  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments, []], out), false);
+  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments], out, undefined), false);
+  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments, []], out, undefined), false);
   assert.deepEqual(collected, []);
-  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments, shipments], out), true);
+  assert.equal(await fn.multiJoin(context, undefined!, "order-1", [orders, payments, shipments], out, undefined), true);
   assert.deepEqual(collected, [{ key: "order-1", total: 60, kind: "multi" }]);
 });

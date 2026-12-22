@@ -352,7 +352,9 @@ const DEFAULT_CONFIG = {
       "idSources": [
         22
       ],
-      "joinStorage": 1,
+      "joinStorage": {
+        "hashMap": {}
+      },
       "joinType": 1,
       "name": "Join Order Payment Analytics",
       "pipeline": "joinAnalytics",
@@ -475,7 +477,9 @@ const DEFAULT_CONFIG = {
         26,
         27
       ],
-      "joinStorage": 1,
+      "joinStorage": {
+        "hashMap": {}
+      },
       "name": "Multi Join Analytics Events",
       "pipeline": "multiJoinAnalytics",
       "renewTTL": true,

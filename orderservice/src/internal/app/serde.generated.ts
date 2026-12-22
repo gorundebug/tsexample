@@ -34,6 +34,7 @@ export function registerGeneratedSerdes(registry: SerdeRegistry): void {
   registry.register(serdeTypes.orderState, makeStreamSerde(new JsonSerde(serdeTypes.orderState)));
   registry.registerStreamValueType(StreamIds.PROCESS_ORDER, serdeTypes.order);
   registry.registerStreamErrorType(StreamIds.PROCESS_ORDER, errorSerdeType);
+  registry.registerStreamValueType(StreamIds.CONVERT_ORDER, serdeTypes.order);
   registry.registerStreamValueType(StreamIds.SPLIT_PIPELINE, serdeTypes.order);
   registry.registerStreamValueType(StreamIds.PROCESS_ORDER_ITEMS, serdeTypes.orderItem);
   registry.registerStreamValueType(StreamIds.PROCESS_ORDER_ITEM, serdeTypes.orderItemResult);

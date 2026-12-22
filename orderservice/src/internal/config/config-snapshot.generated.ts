@@ -2,6 +2,8 @@
 
 import {
   type RuntimeConfig,
+  requireConvertStreamConfig,
+  type ConvertStreamConfig,
   requireDelayStreamConfig,
   type DelayStreamConfig,
   requireFlatMapStreamConfig,
@@ -39,17 +41,18 @@ export const ServiceIds = {
 } as const;
 
 export const StreamIds = {
-  MAP_ORDER_ITEM_RESULT_TO_ORDER_STATE: 1,
-  MAP_TO_ORDER_PROCESSED: 2,
-  MAP_TO_ORDER_STATE: 3,
-  MERGE_RESULTS: 4,
-  PROCESS_ORDER: 5,
-  PROCESS_ORDER_ITEM: 6,
-  PROCESS_ORDER_ITEMS: 7,
-  PUBLISH_ORDER_PROCESSED: 8,
-  SOFT_DEADLINE: 9,
-  SPLIT_ORDER_RESULT: 10,
-  SPLIT_PIPELINE: 11,
+  CONVERT_ORDER: 1,
+  MAP_ORDER_ITEM_RESULT_TO_ORDER_STATE: 2,
+  MAP_TO_ORDER_PROCESSED: 3,
+  MAP_TO_ORDER_STATE: 4,
+  MERGE_RESULTS: 5,
+  PROCESS_ORDER: 6,
+  PROCESS_ORDER_ITEM: 7,
+  PROCESS_ORDER_ITEMS: 8,
+  PUBLISH_ORDER_PROCESSED: 9,
+  SOFT_DEADLINE: 10,
+  SPLIT_ORDER_RESULT: 11,
+  SPLIT_PIPELINE: 12,
 } as const;
 
 export const DataConnectorIds = {
@@ -69,6 +72,7 @@ export interface NamedConfig {
     readonly orderService: ServiceConfig;
   };
   readonly streams: {
+    readonly convertOrder: ConvertStreamConfig;
     readonly mapOrderItemResultToOrderState: MapStreamConfig;
     readonly mapToOrderProcessed: MapStreamConfig;
     readonly mapToOrderState: MapStreamConfig;
@@ -119,6 +123,7 @@ function namedConfig(runtime: RuntimeConfig): NamedConfig {
       orderService: required(runtime.serviceById(ServiceIds.ORDER_SERVICE), "Order Service"),
     },
     streams: {
+      convertOrder: requireConvertStreamConfig(runtime.streamById(StreamIds.CONVERT_ORDER)),
       mapOrderItemResultToOrderState: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_ORDER_ITEM_RESULT_TO_ORDER_STATE)),
       mapToOrderProcessed: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_TO_ORDER_PROCESSED)),
       mapToOrderState: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_TO_ORDER_STATE)),

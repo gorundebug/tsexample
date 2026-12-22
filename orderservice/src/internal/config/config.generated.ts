@@ -6,6 +6,7 @@ import {
   parseConfigArguments,
   type EnvironmentPatch,
   type RuntimeConfig,
+  type ConvertStreamConfigDocument,
   type DelayStreamConfigDocument,
   type FlatMapStreamConfigDocument,
   type GrpcDataConnectorConfigDocument,
@@ -41,6 +42,7 @@ interface DefaultConfig {
     readonly "orderService": ServiceConfigDocument;
   };
   readonly streams: {
+    readonly "convertOrder": ConvertStreamConfigDocument;
     readonly "mapOrderItemResultToOrderState": MapStreamConfigDocument;
     readonly "mapToOrderProcessed": MapStreamConfigDocument;
     readonly "mapToOrderState": MapStreamConfigDocument;
@@ -67,8 +69,9 @@ interface DefaultConfig {
     readonly "defaultPool": PoolConfigDocument;
   };
   readonly links: {
+    readonly "convertOrderToSplitPipeline": LinkConfigDocument;
     readonly "mergeResultsToSplitOrderResult": LinkConfigDocument;
-    readonly "processOrderToSplitPipeline": LinkConfigDocument;
+    readonly "processOrderToConvertOrder": LinkConfigDocument;
     readonly "splitPipelineToProcessOrderItems": LinkConfigDocument;
     readonly "splitPipelineToSoftDeadline": LinkConfigDocument;
   };
@@ -111,15 +114,26 @@ const DEFAULT_CONFIG = {
     }
   },
   "streams": {
+    "convertOrder": {
+      "id": 1,
+      "idService": 1,
+      "idSource": 6,
+      "name": "Convert Order",
+      "pipeline": "order",
+      "type": 20,
+      "valueType": "Order",
+      "xPos": -760,
+      "yPos": -597
+    },
     "mapOrderItemResultToOrderState": {
       "functionDescription": "Produce an order result containing one inventory result and preserving its order ID.\nMark it CONFIRMED when the item was reserved; otherwise mark it PARTIALLY_CONFIRMED.\nRecord the time when this result is produced.\n",
       "functionInitializerGroup": "",
       "functionModule": "",
       "functionName": "MapOrderItemResultToOrderState",
       "functionPackage": "order",
-      "id": 1,
+      "id": 2,
       "idService": 1,
-      "idSource": 6,
+      "idSource": 7,
       "name": "Map Order Item Result To Order State",
       "pipeline": "order",
       "type": 2,
@@ -133,9 +147,9 @@ const DEFAULT_CONFIG = {
       "functionModule": "",
       "functionName": "MapToOrderProcessed",
       "functionPackage": "order",
-      "id": 2,
+      "id": 3,
       "idService": 1,
-      "idSource": 10,
+      "idSource": 11,
       "name": "MapToOrderProcessed",
       "pipeline": "order",
       "type": 2,
@@ -149,9 +163,9 @@ const DEFAULT_CONFIG = {
       "functionModule": "",
       "functionName": "MapToOrderState",
       "functionPackage": "order",
-      "id": 3,
+      "id": 4,
       "idService": 1,
-      "idSource": 9,
+      "idSource": 10,
       "name": "Map to Order State",
       "pipeline": "order",
       "type": 2,
@@ -160,13 +174,13 @@ const DEFAULT_CONFIG = {
       "yPos": -227
     },
     "mergeResults": {
-      "id": 4,
+      "id": 5,
       "idService": 1,
       "idSource": 0,
       "idSources": [
-        3,
-        1,
-        -6
+        4,
+        2,
+        -7
       ],
       "name": "Merge Results",
       "pipeline": "order",
@@ -175,10 +189,10 @@ const DEFAULT_CONFIG = {
       "yPos": 130
     },
     "processOrder": {
-      "id": 5,
+      "id": 6,
       "idEndpoint": 3,
       "idService": 1,
-      "idSource": 10,
+      "idSource": 11,
       "name": "Process Order",
       "pipeline": "order",
       "type": 1,
@@ -187,10 +201,10 @@ const DEFAULT_CONFIG = {
       "yPos": -367
     },
     "processOrderItem": {
-      "id": 6,
+      "id": 7,
       "idEndpoint": 1,
       "idService": 1,
-      "idSource": 7,
+      "idSource": 8,
       "name": "Process Order Item",
       "pipeline": "order",
       "type": 13,
@@ -204,9 +218,9 @@ const DEFAULT_CONFIG = {
       "functionModule": "",
       "functionName": "ProcessOrderItems",
       "functionPackage": "order",
-      "id": 7,
+      "id": 8,
       "idService": 1,
-      "idSource": 11,
+      "idSource": 12,
       "name": "Process Order Items",
       "pipeline": "order",
       "type": 7,
@@ -215,10 +229,10 @@ const DEFAULT_CONFIG = {
       "yPos": -662
     },
     "publishOrderProcessed": {
-      "id": 8,
+      "id": 9,
       "idEndpoint": 2,
       "idService": 1,
-      "idSource": 2,
+      "idSource": 3,
       "name": "Publish Order Processed",
       "pipeline": "order",
       "type": 13,
@@ -233,9 +247,9 @@ const DEFAULT_CONFIG = {
       "functionModule": "",
       "functionName": "SoftDeadline",
       "functionPackage": "order",
-      "id": 9,
+      "id": 10,
       "idService": 1,
-      "idSource": 11,
+      "idSource": 12,
       "name": "Soft Deadline",
       "pipeline": "order",
       "type": 16,
@@ -243,9 +257,9 @@ const DEFAULT_CONFIG = {
       "yPos": -444
     },
     "splitOrderResult": {
-      "id": 10,
+      "id": 11,
       "idService": 1,
-      "idSource": 4,
+      "idSource": 5,
       "name": "Split Order Result",
       "pipeline": "order",
       "type": 11,
@@ -253,9 +267,9 @@ const DEFAULT_CONFIG = {
       "yPos": -129
     },
     "splitPipeline": {
-      "id": 11,
+      "id": 12,
       "idService": 1,
-      "idSource": 5,
+      "idSource": 1,
       "name": "Split Pipeline",
       "pipeline": "order",
       "type": 11,
@@ -344,26 +358,32 @@ const DEFAULT_CONFIG = {
     }
   },
   "links": {
-    "mergeResultsToSplitOrderResult": {
+    "convertOrderToSplitPipeline": {
       "callSemantics": 2,
-      "from": 4,
-      "to": 10
+      "from": 1,
+      "to": 12
     },
-    "processOrderToSplitPipeline": {
+    "mergeResultsToSplitOrderResult": {
       "callSemantics": 2,
       "from": 5,
       "to": 11
     },
+    "processOrderToConvertOrder": {
+      "callSemantics": 2,
+      "from": 6,
+      "to": 1
+    },
     "splitPipelineToProcessOrderItems": {
       "callSemantics": 2,
-      "from": 11,
-      "to": 7
+      "from": 12,
+      "order": 2,
+      "to": 8
     },
     "splitPipelineToSoftDeadline": {
-      "async": true,
       "callSemantics": 2,
-      "from": 11,
-      "to": 9
+      "from": 12,
+      "order": 1,
+      "to": 10
     }
   },
   "modules": {

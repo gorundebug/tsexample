@@ -992,11 +992,13 @@ const DEFAULT_CONFIG = {
     "splitActivityAResultToCallFanOutActivityB": {
       "callSemantics": 2,
       "from": 16,
+      "order": 1,
       "to": 11
     },
     "splitActivityAResultToCallFanOutActivityC": {
       "callSemantics": 2,
       "from": 16,
+      "order": 2,
       "to": 12
     },
     "workflowPauseToCallSequentialActivityA": {

@@ -18,6 +18,9 @@ overrides:
 allowBuilds:
   '@confluentinc/kafka-javascript': true
   pulsar-client: true
+  aerospike: true
+  '@harperfast/rocksdb-js': true
+  msgpackr-extract: true
   '@swc/core': true
   esbuild: true
   protobufjs: false

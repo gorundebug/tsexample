@@ -140,6 +140,9 @@ fs.writeFileSync(
     'allowBuilds:\n' +
     "  '@confluentinc/kafka-javascript': true\n" +
     "  pulsar-client: true\n" +
+    '  aerospike: true\n' +
+    "  '@harperfast/rocksdb-js': true\n" +
+    '  msgpackr-extract: true\n' +
     "  '@swc/core': true\n" +
     '  esbuild: true\n' +
     '  protobufjs: false\n',

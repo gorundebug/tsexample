@@ -10,7 +10,8 @@ import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.gene
 
 /** Combine matching order, payment, and shipment analytics events. */
 export class MultiJoinAnalyticsEvents implements MultiJoinFunction<string, AnalyticsEvent, AnalyticsResult> {
-  public async multiJoin(context: MessageContext, _stream: Stream, key: string, values: readonly [readonly Readonly<AnalyticsEvent>[], ...(readonly (readonly unknown[])[])], out: Collector<AnalyticsResult>): Promise<boolean> {
+  public async multiJoin(context: MessageContext, _stream: Stream, key: string, values: readonly [readonly Readonly<AnalyticsEvent>[], ...(readonly (readonly unknown[])[])], out: Collector<AnalyticsResult>, error: Error | undefined): Promise<boolean> {
+    if (error !== undefined) return false;
     if (values.length !== 3 || values.some((group) => group.length === 0)) return false;
     const order = values[0]![0] as Readonly<AnalyticsEvent>;
     const payment = values[1]![0] as Readonly<AnalyticsEvent>;
