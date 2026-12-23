@@ -101,6 +101,7 @@ const DEFAULT_CONFIG = {
       "name": "Get Inventory Item Data",
       "pipeline": "inventoryItem",
       "type": 6,
+      "visualStyle": "admit",
       "xPos": 527,
       "yPos": -562
     },

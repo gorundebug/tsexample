@@ -288,6 +288,7 @@ const DEFAULT_CONFIG = {
       "name": "Count Order Processed",
       "pipeline": "analytics",
       "type": 6,
+      "visualStyle": "account",
       "xPos": -1695,
       "yPos": -518
     },
