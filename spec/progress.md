@@ -19,7 +19,7 @@ required implementation and checks are complete.
 
 ## Verification notes
 
-Verification environment: the generated `make test` target compiled and ran all 92 tests against the current sibling `tsservicelib` checkout. The installed v0.2.204 package and project pins were preserved. The temporary node_modules SDK links were restored after the run. Published-SDK verification remains a separate release check.
+Verification environment: the generated `make test` target compiled and ran all 92 tests against the current sibling `tsservicelib` checkout. The installed v0.2.205 package and project pins were preserved. The temporary node_modules SDK links were restored after the run. Published-SDK verification remains a separate release check.
 
 The sole generated language-source integrity warning was checked against the archive: OpenAPI regeneration only collapsed the import of `zProcessOrderRequest` onto one line.
 
