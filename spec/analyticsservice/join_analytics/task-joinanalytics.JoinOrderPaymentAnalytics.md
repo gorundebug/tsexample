@@ -1,0 +1,38 @@
+# Task: `JoinOrderPaymentAnalytics`
+
+> Rules: [`spec/rules.md`](../../rules.md)
+
+Paths and commands below are relative to the generated project root.
+
+| Field | Value |
+|-------|-------|
+| Language | `TypeScript` |
+| Kind | `join` |
+| File | `analyticsservice/src/internal/functions/joinanalytics/join-order-payment-analytics.ts` |
+| Test | `analyticsservice/test/functions/joinanalytics/join-order-payment-analytics.test.ts` |
+| Service | `Analytics Service` |
+
+
+## Behaviour
+
+Join matching order and payment analytics events and emit their combined total.
+
+
+
+
+## Stream types
+- Output: `AnalyticsResult` — `analyticsservice/src/internal/types/analytics-result.ts`
+
+## Checklist
+
+- [x] Read `servicegen://semantics/operator-selection` for the `join` task before implementation
+- [x] Read [`spec/rules.md`](../../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/joinanalytics/join-order-payment-analytics.ts` and preserve its generated contract
+- [x] Inspect output type `AnalyticsResult` in `analyticsservice/src/internal/types/analytics-result.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/joinanalytics/join-order-payment-analytics.test.ts`
+- [x] Re-read this checklist
+- [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/typescript/joinanalytics/JoinOrderPaymentAnalytics/operator"` and record answers through the checker (task ledger `review-joinanalytics.JoinOrderPaymentAnalytics.md`, model ledgers per subject)
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/join_analytics/task-joinanalytics.JoinOrderPaymentAnalytics.md — JoinOrderPaymentAnalytics — TypeScript — done`

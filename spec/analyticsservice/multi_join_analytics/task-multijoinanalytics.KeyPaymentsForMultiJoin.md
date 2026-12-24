@@ -1,0 +1,40 @@
+# Task: `KeyPaymentsForMultiJoin`
+
+> Rules: [`spec/rules.md`](../../rules.md)
+
+Paths and commands below are relative to the generated project root.
+
+| Field | Value |
+|-------|-------|
+| Language | `TypeScript` |
+| Kind | `keyBy` |
+| File | `analyticsservice/src/internal/functions/multijoinanalytics/key-payments-for-multi-join.ts` |
+| Test | `analyticsservice/test/functions/multijoinanalytics/key-payments-for-multi-join.test.ts` |
+| Service | `Analytics Service` |
+
+
+## Behaviour
+
+Key the payment analytics event for the multi-way join.
+
+
+
+
+## Stream types
+- Input: `AnalyticsEvent` — `analyticsservice/src/internal/types/analytics-event.ts`
+- Output: `AnalyticsEvent` — `analyticsservice/src/internal/types/analytics-event.ts`
+
+## Checklist
+
+- [x] Read `servicegen://semantics/operator-selection` for the `keyBy` task before implementation
+- [x] Read [`spec/rules.md`](../../rules.md), especially the `TypeScript` section
+- [x] Open `analyticsservice/src/internal/functions/multijoinanalytics/key-payments-for-multi-join.ts` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/src/internal/types/analytics-event.ts`
+- [x] Inspect output type `AnalyticsEvent` in `analyticsservice/src/internal/types/analytics-event.ts`
+- [x] Implement the TypeScript function preserving its generated interface and maker contract
+- [x] Preserve the supplied context and test the implementation
+- [x] Run `make test`
+- [x] Implement meaningful assertions in `analyticsservice/test/functions/multijoinanalytics/key-payments-for-multi-join.test.ts`
+- [x] Re-read this checklist
+- [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/typescript/multijoinanalytics/KeyPaymentsForMultiJoin/operator"` and record answers through the checker (task ledger `review-multijoinanalytics.KeyPaymentsForMultiJoin.md`, model ledgers per subject)
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/multi_join_analytics/task-multijoinanalytics.KeyPaymentsForMultiJoin.md — KeyPaymentsForMultiJoin — TypeScript — done`

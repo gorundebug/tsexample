@@ -1,0 +1,8 @@
+# Review: review
+
+- [x] SA-GRAPH-002 — `analyticsService/analyticsSources` — ok — `graph/example.generated.yaml:598` "analyticsSources:" / `graph/example.generated.yaml:602` "type: Input" / `graph/example.generated.yaml:600` "endpoint: analyticsOrders" — `subject:18bff0250d4f rule:2e78dd3a737a`
+- [x] SA-LIFECYCLE-003 — `analyticsService/analyticsSources/analyticsOrders` — ok — `graph/example.generated.yaml:602` "type: Input" / `analyticsservice/src/internal/functions/endpoint/analytics-orders-source.ts:24` "public stop(_context: Context): Promise<void> {" — `subject:60bb211fc92c rule:ee358bb03985`
+- [x] SA-MODEL-002 — `analyticsService/analyticsSources/splitAnalyticsOrders` — ok — `graph/example.generated.yaml:617` "type: Split" / `graph/example.generated.yaml:723` "source: splitAnalyticsOrders" — `subject:534d99a2b337 rule:2a94a5f3f6aa`
+- [x] SA-LIFECYCLE-003 — `analyticsService/analyticsSources/analyticsPayments` — ok — `graph/example.generated.yaml:607` "type: Input" / `analyticsservice/src/internal/functions/endpoint/analytics-payments-source.ts:24` "public stop(_context: Context): Promise<void> {" — `subject:3a4c2703e3d7 rule:ee358bb03985`
+- [x] SA-MODEL-002 — `analyticsService/analyticsSources/splitAnalyticsPayments` — ok — `graph/example.generated.yaml:621` "type: Split" / `graph/example.generated.yaml:734` "source: splitAnalyticsPayments" — `subject:5b8efb356100 rule:2a94a5f3f6aa`
+- [x] SA-LIFECYCLE-003 — `analyticsService/analyticsSources/analyticsShipments` — ok — `graph/example.generated.yaml:612` "type: Input" / `analyticsservice/src/internal/functions/endpoint/analytics-shipments-source.ts:24` "public stop(_context: Context): Promise<void> {" — `subject:3761661db3b1 rule:ee358bb03985`
