@@ -12,8 +12,6 @@ export type CycleAnalyticsResultSinkHandlerState = undefined;
 
 /** Validate the terminal event emitted after three passes through the feedback cycle. */
 export class CycleAnalyticsResultSink implements CustomSinkEndpointHandler<CycleAnalyticsResultSinkHandlerState, AnalyticsEvent, Error> {
-  public getStreamId(_context: MessageContext, _value: Readonly<AnalyticsEvent>): string { return ""; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: CycleAnalyticsResultSinkHandlerState } {
     return { context, state: undefined };
   }

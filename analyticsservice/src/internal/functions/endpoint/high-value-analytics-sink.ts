@@ -12,8 +12,6 @@ export type HighValueAnalyticsSinkHandlerState = undefined;
 
 /** Validate and record analytics results routed to the high-value Case branch. */
 export class HighValueAnalyticsSink implements CustomSinkEndpointHandler<HighValueAnalyticsSinkHandlerState, AnalyticsResult, Error> {
-  public getStreamId(_context: MessageContext, _value: Readonly<AnalyticsResult>): string { return ""; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: HighValueAnalyticsSinkHandlerState } {
     return { context, state: undefined };
   }

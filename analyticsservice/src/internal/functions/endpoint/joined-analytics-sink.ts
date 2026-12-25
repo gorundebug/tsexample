@@ -12,8 +12,6 @@ export type JoinedAnalyticsSinkHandlerState = undefined;
 
 /** Validate and record the result of the two-way analytics join. */
 export class JoinedAnalyticsSink implements CustomSinkEndpointHandler<JoinedAnalyticsSinkHandlerState, AnalyticsResult, Error> {
-  public getStreamId(_context: MessageContext, _value: Readonly<AnalyticsResult>): string { return ""; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: JoinedAnalyticsSinkHandlerState } {
     return { context, state: undefined };
   }

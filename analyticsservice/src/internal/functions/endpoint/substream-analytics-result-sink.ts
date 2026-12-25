@@ -12,8 +12,6 @@ export type SubstreamAnalyticsResultSinkHandlerState = undefined;
 
 /** Validate and record the result returned by the service-local SubStream example. */
 export class SubstreamAnalyticsResultSink implements CustomSinkEndpointHandler<SubstreamAnalyticsResultSinkHandlerState, AnalyticsResult, Error> {
-  public getStreamId(_context: MessageContext, _value: Readonly<AnalyticsResult>): string { return ""; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: SubstreamAnalyticsResultSinkHandlerState } {
     return { context, state: undefined };
   }

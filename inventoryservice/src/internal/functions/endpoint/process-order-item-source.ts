@@ -48,7 +48,9 @@ export class ProcessOrderItemSource implements GrpcSourceEndpointHandler<Process
   }
 
   public eof(_context: MessageContext, _stream: StreamContext<OrderItem, OrderItemResult, Error>, _state: ProcessOrderItemSourceHandlerState): void {}
-  public endRequest(_context: MessageContext, _stream: StreamContext<OrderItem, OrderItemResult, Error>, _error: Error | undefined, _state: ProcessOrderItemSourceHandlerState): void {}
+  public endRequest(_context: MessageContext, _stream: StreamContext<OrderItem, OrderItemResult, Error>, error: Error | undefined, _state: ProcessOrderItemSourceHandlerState): void {
+    if (error !== undefined) throw error;
+  }
 }
 
 /** Construct ProcessOrderItemSource once while the service graph is initialized. */

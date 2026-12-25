@@ -12,8 +12,6 @@ export type StandardAnalyticsSinkHandlerState = undefined;
 
 /** Validate and record analytics results routed to the standard Case branch. */
 export class StandardAnalyticsSink implements CustomSinkEndpointHandler<StandardAnalyticsSinkHandlerState, AnalyticsResult, Error> {
-  public getStreamId(_context: MessageContext, _value: Readonly<AnalyticsResult>): string { return ""; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: StandardAnalyticsSinkHandlerState } {
     return { context, state: undefined };
   }

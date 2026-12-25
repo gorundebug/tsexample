@@ -10,7 +10,6 @@ void test("Accepts correct business results and rejects a wrong result", async (
   const good: AnalyticsResult = { key: "high-value", total: 30, kind: "join" };
   const bad: AnalyticsResult = { key: "high-value", total: 31, kind: "join" };
   const result = new FunctionCollector<Error>((_context, error) => { throw error; });
-  assert.equal(fn.getStreamId(context, good), "");
   const begin = await fn.beginRequest(context, undefined!);
   assert.equal(begin.context, context);
   assert.doesNotThrow(() => fn.consumeMessage(begin.context, undefined!, begin.state, good, result));

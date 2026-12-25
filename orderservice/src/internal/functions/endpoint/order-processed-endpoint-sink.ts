@@ -15,8 +15,6 @@ export type OrderProcessedEndpointSinkHandlerState = undefined;
 Producers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.
 Consumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully. */
 export class OrderProcessedEndpointSink implements KafkaSinkEndpointHandler<OrderProcessedEndpointSinkHandlerState, OrderProcessed, Error> {
-  public getStreamId(_context: MessageContext, value: Readonly<OrderProcessed>): string { return value.orderId; }
-
   public beginRequest(context: MessageContext, _stream: Stream): { readonly context: MessageContext; readonly state: OrderProcessedEndpointSinkHandlerState } {
     return { context, state: undefined };
   }
