@@ -8,7 +8,9 @@ import type {
 
 import type { OrderProcessed } from "@gorundebug/model";
 
-/** Count successful and unsuccessful orders independently, then return the event unchanged. */
+/** Count distinct result events and forward every delivery.
+ * The instance-local FIFO retains 65536 IDs; eviction, restart or partition reassignment may recount older events.
+ */
 export class CountOrderProcessed implements ProcessFunction<OrderProcessed, OrderProcessed, Error> {
   readonly #ordersTotal: Int64CounterVec;
   readonly #seen = new Set<string>();
