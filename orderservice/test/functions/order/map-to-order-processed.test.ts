@@ -27,6 +27,7 @@ void test("MapToOrderProcessed preserves state and counts reserved items", async
 
   assert.deepEqual(events, [{
     orderId: "order-123",
+    eventId: "9:order-1235:items3:one3:two",
     status: "PARTIALLY_CONFIRMED",
     processedAt,
     totalItems: 2,

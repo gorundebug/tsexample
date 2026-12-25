@@ -47,6 +47,10 @@ export class ProcessOrderSource implements HttpSourceEndpointHandler<ProcessOrde
       if (request.items.some((item) => item.quantity <= 0)) {
         throw new HttpRequestError(400, "all quantities must be positive");
       }
+      const itemIds = new Set(request.items.map((item) => item.item_id));
+      if (itemIds.has("") || itemIds.size !== request.items.length) {
+        throw new HttpRequestError(400, "item IDs must be nonempty and unique");
+      }
       return { context: context.bounded(this.#timeoutMs), state: { request } };
     } catch (error: unknown) {
       writeRequestError(data.response, error);
@@ -132,7 +136,7 @@ function buildProcessOrderResponse(state: OrderState): ProcessOrderResponse {
             available_qty: item.availableQty,
             reserved: item.reserved,
             status: item.status,
-            ...(item.error.length === 0 ? {} : { error: item.error }),
+            ...(item.error.length === 0 ? {} : { error: item.status === "OUT_OF_STOCK" ? "Insufficient stock" : "Order item processing failed" }),
           })),
         }),
   };

@@ -25,6 +25,7 @@ export class OrderProcessedEndpointSink implements KafkaSinkEndpointHandler<Orde
     message.key = Buffer.from(value.orderId);
     message.value = Buffer.from(JSON.stringify({
       order_id: value.orderId,
+      event_id: value.eventId,
       status: value.status,
       processed_at: value.processedAt.toISOString(),
       total_items: value.totalItems,

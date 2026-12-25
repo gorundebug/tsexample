@@ -11,14 +11,22 @@ import type { OrderProcessed } from "@gorundebug/model";
 /** Count successful and unsuccessful orders independently, then return the event unchanged. */
 export class CountOrderProcessed implements ProcessFunction<OrderProcessed, OrderProcessed, Error> {
   readonly #ordersTotal: Int64CounterVec;
+  readonly #seen = new Set<string>();
 
   public constructor(ordersTotal: Int64CounterVec) {
     this.#ordersTotal = ordersTotal;
   }
 
   public process(context: MessageContext, _stream: Stream, value: Readonly<OrderProcessed>, out: Collector<OrderProcessed>, _errorOut: Collector<Error>): void | Promise<void> {
-    const result = value.status === "CONFIRMED" ? "successful" : "unsuccessful";
-    this.#ordersTotal.with({ result }).inc(context);
+    if (!this.#seen.has(value.eventId)) {
+      if (this.#seen.size === 65536) {
+        const oldest = this.#seen.values().next();
+        if (!oldest.done) this.#seen.delete(oldest.value);
+      }
+      this.#seen.add(value.eventId);
+      const result = value.status === "CONFIRMED" ? "successful" : "unsuccessful";
+      this.#ordersTotal.with({ result }).inc(context);
+    }
     return out.out(context, value);
   }
 }
@@ -35,6 +43,6 @@ export async function makeCountOrderProcessed(
   const counter = environment
     .metrics()
     .scope("analytics")
-    .counterVec("orders_total", "Number of processed orders by result");
+    .counterVec("orders_total", "Distinct order result events observed by result (recent ID window)");
   return new CountOrderProcessed(counter);
 }

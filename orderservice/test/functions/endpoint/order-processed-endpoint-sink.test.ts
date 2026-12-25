@@ -10,6 +10,7 @@ import { TestStream } from "../../support/stream.js";
 
 const event: OrderProcessed = {
   orderId: "order-1",
+  eventId: "event-1",
   status: "PARTIALLY_CONFIRMED",
   processedAt: new Date("2026-08-18T00:00:00.000Z"),
   totalItems: 2,
@@ -38,6 +39,7 @@ void test("OrderProcessedEndpointSink writes the canonical keyed Kafka payload",
   assert.equal(Buffer.from(sentKey ?? []).toString("utf8"), "order-1");
   assert.deepEqual(JSON.parse(Buffer.from(sentValue).toString("utf8")), {
     order_id: "order-1",
+    event_id: "event-1",
     status: "PARTIALLY_CONFIRMED",
     processed_at: "2026-08-18T00:00:00.000Z",
     total_items: 2,

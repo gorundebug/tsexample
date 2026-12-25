@@ -17,7 +17,11 @@ export class MapToOrderProcessed implements MapFunction<OrderState, OrderProcess
       (count, item) => count + (item.reserved ? 1 : 0),
       0,
     );
+    const kind = value.status === "TIMED_OUT" ? "timeout" : "items";
+    const itemIds = value.confirmedItems.map((item) => item.itemId).sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
+    const eventId = [value.orderId, kind, ...itemIds].map((part) => `${Buffer.byteLength(part)}:${part}`).join("");
     return out.out(context, {
+      eventId,
       orderId: value.orderId,
       status: value.status,
       processedAt: value.processedAt,

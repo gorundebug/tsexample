@@ -24,14 +24,15 @@ void test("CountOrderProcessed counts successful and unsuccessful orders indepen
     collected.push(value);
   });
   const errorOut = new FunctionCollector<Error>(() => undefined);
-  const confirmed = order("confirmed", "CONFIRMED");
-  const failed = order("failed", "PARTIALLY_CONFIRMED");
+  const confirmed = order("same-order", "CONFIRMED");
+  const failed = order("same-order", "PARTIALLY_CONFIRMED");
 
   const stream = new TestStream();
   await function_.process(new MessageContext(), stream, confirmed, out, errorOut);
   await function_.process(new MessageContext(), stream, failed, out, errorOut);
 
-  assert.deepEqual(collected, [confirmed, failed]);
+  await function_.process(new MessageContext(), stream, confirmed, out, errorOut);
+  assert.deepEqual(collected, [confirmed, failed, confirmed]);
   assert.equal(metrics.counterValue("analytics_orders_total", { result: "successful" }), 1);
   assert.equal(metrics.counterValue("analytics_orders_total", { result: "unsuccessful" }), 1);
 });
@@ -39,6 +40,7 @@ void test("CountOrderProcessed counts successful and unsuccessful orders indepen
 function order(orderId: string, status: string): OrderProcessed {
   return {
     orderId,
+    eventId: `${orderId}:${status}`,
     status,
     processedAt: new Date("2026-08-18T00:00:00.000Z"),
     totalItems: 1,

@@ -277,7 +277,7 @@ const DEFAULT_CONFIG = {
       "yPos": -2196
     },
     "countOrderProcessed": {
-      "functionDescription": "Count successful and unsuccessful orders independently, then return the event unchanged.\n",
+      "functionDescription": "Count successful and unsuccessful order result events once per event ID in a bounded window of the last 65536 distinct IDs per service instance, then return every event unchanged for acknowledgement.\nThis is local observability state; restart, rebalance to another instance or eviction may allow recounting.\n",
       "functionInitializerGroup": "",
       "functionModule": "",
       "functionName": "CountOrderProcessed",
@@ -744,7 +744,7 @@ const DEFAULT_CONFIG = {
       "consumerGroup": "analytics-service",
       "createTopic": true,
       "enabled": true,
-      "functionDescription": "Exchange OrderProcessed events keyed by order ID.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
+      "functionDescription": "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. The payload has a stable event ID for consumer deduplication. Repeated publication of the same result is allowed; analytics counts each identity once within its recent-ID window.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
       "functionInitializerGroup": "",
       "functionName": "OrderProcessedEndpoint",
       "functionPackage": "endpoint",

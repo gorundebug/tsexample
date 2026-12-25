@@ -33,7 +33,8 @@ export class OrderProcessedEndpointSource implements KafkaSourceEndpointHandler<
 
   public async consumeMessage(context: MessageContext, stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _state: OrderProcessedEndpointSourceHandlerState, message: ConsumerMessage, result: KafkaResultContext<OrderProcessedEndpointSourceHandlerState, OrderProcessed, OrderProcessed, Error>): Promise<void> {
     const value = decodeOrderProcessed(JSON.parse(Buffer.from(message.value).toString("utf8")) as unknown);
-    result.setResultCallback(value.orderId, (_resultContext, _resultStream, _handlerState, _value) => {
+    if (value.eventId.length === 0) throw new TypeError("order processed event ID is required");
+    result.setResultCallback(value.eventId, (_resultContext, _resultStream, _handlerState, _value) => {
       message.markMessage();
       result.done();
       return true;
@@ -42,7 +43,7 @@ export class OrderProcessedEndpointSource implements KafkaSourceEndpointHandler<
   }
 
   public getMessageId(_context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _state: OrderProcessedEndpointSourceHandlerState, value: Readonly<OrderProcessed>): string {
-    return value.orderId;
+    return value.eventId;
   }
 
   public endRequest(_context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _error: Error | undefined, _state: OrderProcessedEndpointSourceHandlerState): void {}
@@ -52,6 +53,7 @@ function decodeOrderProcessed(value: unknown): OrderProcessed {
   if (!isObject(value)) throw new TypeError("OrderProcessed must be an object");
   return {
     orderId: requiredString(value, "order_id"),
+    eventId: requiredString(value, "event_id"),
     status: requiredString(value, "status"),
     processedAt: requiredDate(value, "processed_at"),
     totalItems: requiredInteger(value, "total_items"),

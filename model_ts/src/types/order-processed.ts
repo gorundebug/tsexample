@@ -9,4 +9,5 @@ export interface OrderProcessed {
   readonly totalItems: number;
   readonly confirmedItems: number;
   readonly failureReason: string;
+  readonly eventId: string;
 }

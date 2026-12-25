@@ -33,6 +33,7 @@ void test("OrderProcessedEndpointSource decodes an event and acknowledges it aft
   const control = new RecordingControl();
   const message = new ConsumerMessage(record({
     order_id: "order-1",
+    event_id: "event-1",
     status: "CONFIRMED",
     processed_at: "2026-08-18T00:00:00.000Z",
     total_items: 2,
@@ -45,13 +46,14 @@ void test("OrderProcessedEndpointSource decodes an event and acknowledges it aft
 
   assert.deepEqual(values, [{
     orderId: "order-1",
+    eventId: "event-1",
     status: "CONFIRMED",
     processedAt: new Date("2026-08-18T00:00:00.000Z"),
     totalItems: 2,
     confirmedItems: 2,
     failureReason: "",
   }]);
-  assert.equal(result.messageId, "order-1");
+  assert.equal(result.messageId, "event-1");
   assert.deepEqual(control.marked, []);
   assert.ok(result.callback !== undefined);
   const processed = values[0];

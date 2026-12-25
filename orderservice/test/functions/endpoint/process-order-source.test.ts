@@ -56,6 +56,7 @@ void test("ProcessOrderSource validates, maps and correlates a complete HTTP ord
   assert.equal(body.status, "PARTIALLY_CONFIRMED");
   assert.equal(body.total_amount, 25);
   assert.equal(body.confirmed_items?.length, 2);
+  assert.equal(body.confirmed_items?.[1]?.error, "Order item processing failed");
 });
 
 void test("ProcessOrderSource rejects an empty order as a client error", async () => {
@@ -100,9 +101,9 @@ function itemState(itemId: string, reserved: boolean): OrderState {
       requestedQty: itemId === "item-1" ? 2 : 1,
       availableQty: reserved ? 2 : 0,
       reserved,
-      status: reserved ? "CONFIRMED" : "OUT_OF_STOCK",
+      status: reserved ? "CONFIRMED" : "PROCESSING_ERROR",
       unitPrice: itemId === "item-1" ? 10 : 5,
-      error: "",
+      error: reserved ? "" : "private upstream host and credentials",
     }],
     totalAmount: 0,
     processedAt: new Date(),
