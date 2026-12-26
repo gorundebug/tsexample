@@ -63,10 +63,15 @@ user-owned extension points.
   part of the generated contract.
 - Propagate `MessageContext`, await collectors and senders, and do not create
   detached promises for graph work whose completion belongs to the request.
+- Never lose the cause of a failure. When you return or raise an error from
+  another call, wrap the original one and say what was being done:
+  `` throw new Error(`load order ${id}`, { cause: error }) ``.
+  Do not replace it with a new general message, turn it into text, or ignore it.
+  A public response may hide the details, but log the complete error first.
 - Use the generated workspace commands:
-  - build and strict type checking: `corepack pnpm build`
-  - tests: `corepack pnpm test`
-  - lint and formatting checks: `corepack pnpm lint` and `corepack pnpm format:check`
+  - build and strict type checking: `make docker-build`
+  - tests: `make test`
+  - lint and formatting checks: `make lint`
 - Implement the generated `test/functions/*.test.ts` files.
 - Do not modify `*.generated.ts`, generated protobuf/OpenAPI sources, or
   generated package manifests.

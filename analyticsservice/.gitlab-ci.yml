@@ -8,8 +8,8 @@ typescript-quality:
   script:
     - corepack enable
     - if [ -f pnpm-lock.yaml ]; then corepack pnpm install --frozen-lockfile; else corepack pnpm install; fi
-    - make lint
-    - make test
+    - make lint-host
+    - make test-host
 
 typescript-image:
   image: docker:29.7.2-cli

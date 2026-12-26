@@ -5,10 +5,12 @@ Generated TypeScript service package.
 ```sh
 make init            # [host] install pinned dependencies
 make build           # [host] compile the service
-make test            # [host] run Node tests
+make test            # [Docker] run Node tests from copied sources
+make test-host       # [host] run Node tests with the local toolchain
 make coverage        # [host] run tests with Node coverage
 make typecheck       # [host] strict TypeScript project-reference check
-make lint            # [host] typecheck and ESLint
+make lint            # [Docker] typecheck and ESLint on copied sources
+make lint-host       # [host] typecheck and ESLint with the local toolchain
 make fmt             # [host] format sources with Prettier
 make docker-build    # [Docker] build the autonomous runtime image from copied sources
 make docker-up       # [Docker] build and start only this service

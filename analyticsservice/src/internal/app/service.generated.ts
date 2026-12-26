@@ -83,6 +83,7 @@ export abstract class ServiceGenerated extends ServiceSubStreams {
     let failure: Error | undefined;
     try {
       const messageContext = new MessageContext();
+      this.bindSubStreamConfigs(config);
       await ServiceMakers.initMakers(messageContext, (context) => this.customMakersInit(context));
       await initInfrastructure(
         messageContext, config, environment, this.infrastructureMakers,

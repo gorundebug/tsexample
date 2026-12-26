@@ -122,6 +122,14 @@ RUN --mount=type=cache,id=servicegen-typescript-pnpm-11.18.0-${TARGETARCH},targe
 
 ENTRYPOINT ["scripts/run-service.generated.sh", "src/main.generated.ts"]
 
+# Unit tests run while this stage is built, so a failing test fails the build.
+FROM development AS test
+RUN corepack pnpm test
+
+FROM development AS lint
+RUN corepack pnpm exec tsc --build --pretty false
+RUN if [ -f eslint.config.js ]; then corepack pnpm exec eslint . --max-warnings 0; fi
+
 FROM development AS builder
 RUN corepack pnpm build && corepack pnpm prune --prod
 

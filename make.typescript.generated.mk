@@ -12,9 +12,12 @@ PROFILING_ARGS ?=
 TYPESCRIPT_BUF_VERSION := v1.47.2
 TYPESCRIPT_BUF := $(TOOLS_DIR)/typescript-buf
 
+TYPESCRIPT_COMPOSE_CHECKS := docker compose -f docker-compose.yml -f docker-compose.typescript-checks.generated.yml
+
 LANG_BUILD_TARGETS += typescript-build
 LANG_TEST_TARGETS += typescript-test
 LANG_LINT_TARGETS += typescript-lint
+LANG_LINT_FIX_TARGETS += typescript-lint-fix
 LANG_FMT_TARGETS += typescript-format
 LANG_GEN_TARGETS += typescript-gen
 LANG_CLEAN_TARGETS += typescript-clean
@@ -25,7 +28,7 @@ DOCKER_COMPOSE_RUNTIME_FILES += docker-compose.typescript-runtime.generated.yml
 LANG_TOOL_TARGETS += typescript-tools
 
 .PHONY: typecheck coverage profile benchmark typescript-install typescript-modules-build typescript-build typescript-test \
-	typescript-typecheck typescript-coverage typescript-lint \
+	typescript-typecheck typescript-coverage typescript-lint typescript-lint-fix \
 	typescript-format typescript-gen typescript-clean typescript-docker-build typescript-docker-dev-build \
 	typescript-package typescript-package-analyticsservice typescript-package-automationservice typescript-package-inventoryservice typescript-package-orderservice typescript-tools
 
@@ -50,7 +53,7 @@ typescript-modules-build: typescript-gen
 typescript-build: typescript-modules-build ## [host] Build every TypeScript package
 	@for service in $(TYPESCRIPT_SERVICES); do $(MAKE) -C "$$service" build USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
-typescript-test: typescript-build ## [host] Test every TypeScript service
+typescript-test: ## [Docker] Test every TypeScript service
 	@for service in $(TYPESCRIPT_SERVICES); do $(MAKE) -C "$$service" test USE_LOCAL_MODULES="$(USE_LOCAL_MODULES)" || exit $$?; done
 
 typescript-typecheck: typescript-modules-build
@@ -63,8 +66,12 @@ typescript-coverage: typescript-build
 
 coverage: typescript-coverage ## Run TypeScript service tests with Node coverage
 
-typescript-lint: typescript-install
-	@$(TYPESCRIPT_PROGRESS) "TypeScript workspace lint" $(TYPESCRIPT_PNPM) exec eslint . --max-warnings 0
+typescript-lint: ## [Docker] Run ESLint on copied sources of the whole workspace
+	@CHECK_TARGET=lint BUILDKIT_PROGRESS=plain $(TYPESCRIPT_COMPOSE_CHECKS) build $(firstword $(TYPESCRIPT_SERVICES))
+
+typescript-lint-fix: ## [Docker] Apply supported ESLint fixes to the workspace
+	@CHECK_TARGET=lint-fix $(TYPESCRIPT_COMPOSE_CHECKS) build $(firstword $(TYPESCRIPT_SERVICES))
+	@docker run --rm -v "$(PROJECT_DIR):/source" example-typescript:lint-fix
 
 typescript-format: typescript-install
 	@$(TYPESCRIPT_PROGRESS) "TypeScript workspace format" $(TYPESCRIPT_PNPM) exec prettier --write \

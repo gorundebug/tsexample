@@ -28,9 +28,9 @@ jobs:
             corepack pnpm install
           fi
       - name: Typecheck and lint
-        run: make lint
+        run: make lint-host
       - name: Test
-        run: make test
+        run: make test-host
 
   image:
     strategy:

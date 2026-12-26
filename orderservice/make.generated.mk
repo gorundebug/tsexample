@@ -7,13 +7,13 @@ DOCKER_DEV_TARGET := development
 STANDALONE_DOCKERFILE := Dockerfile
 STANDALONE_COMPOSE := $(if $(wildcard docker-compose.yml),docker-compose.yml,docker-compose.standalone.generated.yml)
 MODULE_CONTEXT_ARGS =
-TSSERVICELIB_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsservicelib.git\#v0.2.211
+TSSERVICELIB_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsservicelib.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context tsservicelib-source="$(TSSERVICELIB_SOURCE_CONTEXT)"
-INVENTORY_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.211
+INVENTORY_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-inventory_service_api-source="$(INVENTORY_SERVICE_API_SOURCE_CONTEXT)"
-MODEL_TS_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.211
+MODEL_TS_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-model_ts-source="$(MODEL_TS_SOURCE_CONTEXT)"
-ORDER_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.211
+ORDER_SERVICE_API_SOURCE_CONTEXT ?= https://github.com/gorundebug/tsexample.git\#v0.2.212
 MODULE_CONTEXT_ARGS += --build-context module-order_service_api-source="$(ORDER_SERVICE_API_SOURCE_CONTEXT)"
 PROGRESS := ./scripts/run-with-progress.generated.sh
 DEPENDENCY_PNPM_REGISTRY_ARG = $(if $(strip $(NPM_CONFIG_REGISTRY)),--config.registry=$(NPM_CONFIG_REGISTRY),)
@@ -22,7 +22,7 @@ DEPENDENCY_DOWNLOAD_ENV := $(if $(wildcard dependency-download-env.generated.sh)
 SHELL := $(DEPENDENCY_DOWNLOAD_ENV)
 .SHELLFLAGS := -c
 export
-DEPENDENCY_DOCKER_TARGETS := docker-build docker-up docker-build-dev docker-up-dev debug
+DEPENDENCY_DOCKER_TARGETS := docker-build docker-up docker-build-dev docker-up-dev debug test lint
 include dependency-proxy.generated.mk
 USE_LOCAL_MODULES ?= 0
 DEBUG_PORT ?= 2345
@@ -36,18 +36,18 @@ ORDER_SERVICE_API_SOURCE_CONTEXT := ../order_service_api
 endif
 ifneq ($(strip $(DEPENDENCY_PROXY_DIR)),)
 ifeq ($(origin TSSERVICELIB_SOURCE_CONTEXT),file)
-TSSERVICELIB_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsservicelib.git\#v0.2.211
+TSSERVICELIB_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsservicelib.git\#v0.2.212
 endif
 ifneq ($(strip $(USE_LOCAL_MODULES)),1)
-INVENTORY_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.211
-MODEL_TS_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.211
-ORDER_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.211
+INVENTORY_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.212
+MODEL_TS_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.212
+ORDER_SERVICE_API_SOURCE_CONTEXT := $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/tsexample.git\#v0.2.212
 endif
 endif
 PNPM ?= env CI=true \
 	corepack pnpm $(PNPM_WORKSPACE_ARG) $(DEPENDENCY_PNPM_REGISTRY_ARG)
 
-.PHONY: init install build test coverage typecheck lint fmt clean hooks docker-build \
+.PHONY: init install build test test-host coverage typecheck lint lint-host fmt clean hooks docker-build \
 	docker-build-dev docker-up docker-up-dev docker-down docker-down-dev docker-clean debug help
 
 init: install ## [host] Install pinned dependencies
@@ -62,7 +62,10 @@ install: ## [host] Install pinned dependencies
 build: install ## [host] Compile this service
 	@$(PROGRESS) "TypeScript service build" $(PNPM) build
 
-test: install ## [host] Run this service's tests
+test: ## [Docker] Run this service's tests from copied sources
+	@BUILDKIT_PROGRESS=plain $(MAKE) docker-build DOCKER_TARGET=test DOCKER_IMAGE_TAG=test
+
+test-host: install ## [host] Run this service's tests with the local toolchain
 	@$(PROGRESS) "TypeScript service tests" $(PNPM) test
 
 coverage: install ## [host] Run tests with Node coverage
@@ -71,7 +74,10 @@ coverage: install ## [host] Run tests with Node coverage
 typecheck: install ## [host] Run the strict TypeScript build check
 	@$(PROGRESS) "TypeScript service typecheck" $(PNPM) exec tsc --build --pretty false
 
-lint: typecheck ## [host] Run typecheck and ESLint
+lint: ## [Docker] Run typecheck and ESLint on copied sources
+	@BUILDKIT_PROGRESS=plain $(MAKE) docker-build DOCKER_TARGET=lint DOCKER_IMAGE_TAG=lint
+
+lint-host: typecheck ## [host] Run typecheck and ESLint with the local toolchain
 	@if [ -f eslint.config.js ]; then \
 		$(PROGRESS) "TypeScript service lint" $(PNPM) exec eslint . --max-warnings 0; \
 	fi

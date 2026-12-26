@@ -60,16 +60,16 @@ export async function initFunctions(
         functions.mapToOrderState = await makers.mapToOrderState(makerContext, config.named.streams.mapToOrderState, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.mapToOrderState.id, name: config.named.streams.mapToOrderState.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.processOrder = await makers.processOrder(makerContext, config.named.endpoints.processOrder, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrder.id, name: config.named.endpoints.processOrder.name, initialGeneration: config.runtime.generation() }));
+        functions.processOrder = await makers.processOrder(makerContext, config.named.endpoints.processOrder, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrder.id, name: config.named.endpoints.processOrder.name, initialGeneration: config.runtime.generation() }, config.named.streams.processOrder));
       }),
       invokeMaker(async () => {
-        functions.processOrderItem = await makers.processOrderItem(makerContext, config.named.endpoints.processOrderItem, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrderItem.id, name: config.named.endpoints.processOrderItem.name, initialGeneration: config.runtime.generation() }));
+        functions.processOrderItem = await makers.processOrderItem(makerContext, config.named.endpoints.processOrderItem, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrderItem.id, name: config.named.endpoints.processOrderItem.name, initialGeneration: config.runtime.generation() }, config.named.streams.processOrderItem));
       }),
       invokeMaker(async () => {
         functions.processOrderItems = await makers.processOrderItems(makerContext, config.named.streams.processOrderItems, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processOrderItems.id, name: config.named.streams.processOrderItems.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.publishOrderProcessed = await makers.publishOrderProcessed(makerContext, config.named.endpoints.orderProcessed, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.orderProcessed.id, name: config.named.endpoints.orderProcessed.name, initialGeneration: config.runtime.generation() }));
+        functions.publishOrderProcessed = await makers.publishOrderProcessed(makerContext, config.named.endpoints.orderProcessed, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.orderProcessed.id, name: config.named.endpoints.orderProcessed.name, initialGeneration: config.runtime.generation() }, config.named.streams.publishOrderProcessed));
       }),
       invokeMaker(async () => {
         functions.softDeadline = await makers.softDeadline(makerContext, config.named.streams.softDeadline, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.softDeadline.id, name: config.named.streams.softDeadline.name, initialGeneration: config.runtime.generation() }));

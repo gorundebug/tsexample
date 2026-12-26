@@ -110,40 +110,40 @@ export async function initFunctions(
         functions.activityPause = await makers.activityPause(makerContext, config.named.streams.activityPause, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.activityPause.id, name: config.named.streams.activityPause.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.consumeActivityJob = await makers.consumeActivityJob(makerContext, config.named.endpoints.activityJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.activityJob.id, name: config.named.endpoints.activityJob.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeActivityJob = await makers.consumeActivityJob(makerContext, config.named.endpoints.activityJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.activityJob.id, name: config.named.endpoints.activityJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeActivityJob));
       }),
       invokeMaker(async () => {
         functions.processActivityJob = await makers.processActivityJob(makerContext, config.named.streams.processActivityJob, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processActivityJob.id, name: config.named.streams.processActivityJob.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.consumeFanOutActivityA = await makers.consumeFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityA.id, name: config.named.endpoints.fanOutActivityA.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeFanOutActivityA = await makers.consumeFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityA.id, name: config.named.endpoints.fanOutActivityA.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeFanOutActivityA));
       }),
       invokeMaker(async () => {
         functions.processFanOutActivityA = await makers.processFanOutActivityA(makerContext, config.named.streams.processFanOutActivityA, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processFanOutActivityA.id, name: config.named.streams.processFanOutActivityA.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.consumeFanOutActivityB = await makers.consumeFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityB.id, name: config.named.endpoints.fanOutActivityB.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeFanOutActivityB = await makers.consumeFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityB.id, name: config.named.endpoints.fanOutActivityB.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeFanOutActivityB));
       }),
       invokeMaker(async () => {
         functions.processFanOutActivityB = await makers.processFanOutActivityB(makerContext, config.named.streams.processFanOutActivityB, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processFanOutActivityB.id, name: config.named.streams.processFanOutActivityB.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.consumeFanOutActivityC = await makers.consumeFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityC.id, name: config.named.endpoints.fanOutActivityC.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeFanOutActivityC = await makers.consumeFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityC.id, name: config.named.endpoints.fanOutActivityC.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeFanOutActivityC));
       }),
       invokeMaker(async () => {
         functions.processFanOutActivityC = await makers.processFanOutActivityC(makerContext, config.named.streams.processFanOutActivityC, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processFanOutActivityC.id, name: config.named.streams.processFanOutActivityC.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.callFanOutActivityA = await makers.callFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityA.id, name: config.named.endpoints.fanOutActivityA.name, initialGeneration: config.runtime.generation() }));
+        functions.callFanOutActivityA = await makers.callFanOutActivityA(makerContext, config.named.endpoints.fanOutActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityA.id, name: config.named.endpoints.fanOutActivityA.name, initialGeneration: config.runtime.generation() }, config.named.streams.callFanOutActivityA));
       }),
       invokeMaker(async () => {
-        functions.callFanOutActivityB = await makers.callFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityB.id, name: config.named.endpoints.fanOutActivityB.name, initialGeneration: config.runtime.generation() }));
+        functions.callFanOutActivityB = await makers.callFanOutActivityB(makerContext, config.named.endpoints.fanOutActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityB.id, name: config.named.endpoints.fanOutActivityB.name, initialGeneration: config.runtime.generation() }, config.named.streams.callFanOutActivityB));
       }),
       invokeMaker(async () => {
-        functions.callFanOutActivityC = await makers.callFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityC.id, name: config.named.endpoints.fanOutActivityC.name, initialGeneration: config.runtime.generation() }));
+        functions.callFanOutActivityC = await makers.callFanOutActivityC(makerContext, config.named.endpoints.fanOutActivityC, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutActivityC.id, name: config.named.endpoints.fanOutActivityC.name, initialGeneration: config.runtime.generation() }, config.named.streams.callFanOutActivityC));
       }),
       invokeMaker(async () => {
-        functions.consumeFanOutWorkflowJob = await makers.consumeFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutWorkflowJob.id, name: config.named.endpoints.fanOutWorkflowJob.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeFanOutWorkflowJob = await makers.consumeFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutWorkflowJob.id, name: config.named.endpoints.fanOutWorkflowJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeFanOutWorkflowJob));
       }),
       invokeMaker(async () => {
         functions.observeFanOutActivityB = await makers.observeFanOutActivityB(makerContext, config.named.streams.observeFanOutActivityB, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.observeFanOutActivityB.id, name: config.named.streams.observeFanOutActivityB.name, initialGeneration: config.runtime.generation() }));
@@ -158,7 +158,7 @@ export async function initFunctions(
         functions.scheduledActivityPause = await makers.scheduledActivityPause(makerContext, config.named.streams.scheduledActivityPause, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.scheduledActivityPause.id, name: config.named.streams.scheduledActivityPause.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.temporalActivitySchedule = await makers.temporalActivitySchedule(makerContext, config.named.endpoints.temporalActivitySchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.temporalActivitySchedule.id, name: config.named.endpoints.temporalActivitySchedule.name, initialGeneration: config.runtime.generation() }));
+        functions.temporalActivitySchedule = await makers.temporalActivitySchedule(makerContext, config.named.endpoints.temporalActivitySchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.temporalActivitySchedule.id, name: config.named.endpoints.temporalActivitySchedule.name, initialGeneration: config.runtime.generation() }, config.named.streams.temporalActivitySchedule));
       }),
       invokeMaker(async () => {
         functions.processScheduledWorkflow = await makers.processScheduledWorkflow(makerContext, config.named.streams.processScheduledWorkflow, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processScheduledWorkflow.id, name: config.named.streams.processScheduledWorkflow.name, initialGeneration: config.runtime.generation() }));
@@ -167,22 +167,22 @@ export async function initFunctions(
         functions.scheduledWorkflowPause = await makers.scheduledWorkflowPause(makerContext, config.named.streams.scheduledWorkflowPause, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.scheduledWorkflowPause.id, name: config.named.streams.scheduledWorkflowPause.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.temporalWorkflowSchedule = await makers.temporalWorkflowSchedule(makerContext, config.named.endpoints.temporalWorkflowSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.temporalWorkflowSchedule.id, name: config.named.endpoints.temporalWorkflowSchedule.name, initialGeneration: config.runtime.generation() }));
+        functions.temporalWorkflowSchedule = await makers.temporalWorkflowSchedule(makerContext, config.named.endpoints.temporalWorkflowSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.temporalWorkflowSchedule.id, name: config.named.endpoints.temporalWorkflowSchedule.name, initialGeneration: config.runtime.generation() }, config.named.streams.temporalWorkflowSchedule));
       }),
       invokeMaker(async () => {
-        functions.consumeSequentialActivityA = await makers.consumeSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityA.id, name: config.named.endpoints.sequentialActivityA.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeSequentialActivityA = await makers.consumeSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityA.id, name: config.named.endpoints.sequentialActivityA.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeSequentialActivityA));
       }),
       invokeMaker(async () => {
         functions.processSequentialActivityA = await makers.processSequentialActivityA(makerContext, config.named.streams.processSequentialActivityA, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processSequentialActivityA.id, name: config.named.streams.processSequentialActivityA.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.consumeSequentialActivityB = await makers.consumeSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityB.id, name: config.named.endpoints.sequentialActivityB.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeSequentialActivityB = await makers.consumeSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityB.id, name: config.named.endpoints.sequentialActivityB.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeSequentialActivityB));
       }),
       invokeMaker(async () => {
         functions.processSequentialActivityB = await makers.processSequentialActivityB(makerContext, config.named.streams.processSequentialActivityB, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processSequentialActivityB.id, name: config.named.streams.processSequentialActivityB.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.localSchedule = await makers.localSchedule(makerContext, config.named.endpoints.localSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.localSchedule.id, name: config.named.endpoints.localSchedule.name, initialGeneration: config.runtime.generation() }));
+        functions.localSchedule = await makers.localSchedule(makerContext, config.named.endpoints.localSchedule, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.localSchedule.id, name: config.named.endpoints.localSchedule.name, initialGeneration: config.runtime.generation() }, config.named.streams.localSchedule));
       }),
       invokeMaker(async () => {
         functions.observeActivityResult = await makers.observeActivityResult(makerContext, config.named.streams.observeActivityResult, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.observeActivityResult.id, name: config.named.streams.observeActivityResult.name, initialGeneration: config.runtime.generation() }));
@@ -191,22 +191,22 @@ export async function initFunctions(
         functions.observeWorkflowResult = await makers.observeWorkflowResult(makerContext, config.named.streams.observeWorkflowResult, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.observeWorkflowResult.id, name: config.named.streams.observeWorkflowResult.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.submitActivityJob = await makers.submitActivityJob(makerContext, config.named.endpoints.activityJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.activityJob.id, name: config.named.endpoints.activityJob.name, initialGeneration: config.runtime.generation() }));
+        functions.submitActivityJob = await makers.submitActivityJob(makerContext, config.named.endpoints.activityJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.activityJob.id, name: config.named.endpoints.activityJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.submitActivityJob));
       }),
       invokeMaker(async () => {
-        functions.submitFanOutWorkflowJob = await makers.submitFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutWorkflowJob.id, name: config.named.endpoints.fanOutWorkflowJob.name, initialGeneration: config.runtime.generation() }));
+        functions.submitFanOutWorkflowJob = await makers.submitFanOutWorkflowJob(makerContext, config.named.endpoints.fanOutWorkflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.fanOutWorkflowJob.id, name: config.named.endpoints.fanOutWorkflowJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.submitFanOutWorkflowJob));
       }),
       invokeMaker(async () => {
-        functions.submitWorkflowJob = await makers.submitWorkflowJob(makerContext, config.named.endpoints.workflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.workflowJob.id, name: config.named.endpoints.workflowJob.name, initialGeneration: config.runtime.generation() }));
+        functions.submitWorkflowJob = await makers.submitWorkflowJob(makerContext, config.named.endpoints.workflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.workflowJob.id, name: config.named.endpoints.workflowJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.submitWorkflowJob));
       }),
       invokeMaker(async () => {
-        functions.callSequentialActivityA = await makers.callSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityA.id, name: config.named.endpoints.sequentialActivityA.name, initialGeneration: config.runtime.generation() }));
+        functions.callSequentialActivityA = await makers.callSequentialActivityA(makerContext, config.named.endpoints.sequentialActivityA, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityA.id, name: config.named.endpoints.sequentialActivityA.name, initialGeneration: config.runtime.generation() }, config.named.streams.callSequentialActivityA));
       }),
       invokeMaker(async () => {
-        functions.callSequentialActivityB = await makers.callSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityB.id, name: config.named.endpoints.sequentialActivityB.name, initialGeneration: config.runtime.generation() }));
+        functions.callSequentialActivityB = await makers.callSequentialActivityB(makerContext, config.named.endpoints.sequentialActivityB, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.sequentialActivityB.id, name: config.named.endpoints.sequentialActivityB.name, initialGeneration: config.runtime.generation() }, config.named.streams.callSequentialActivityB));
       }),
       invokeMaker(async () => {
-        functions.consumeWorkflowJob = await makers.consumeWorkflowJob(makerContext, config.named.endpoints.workflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.workflowJob.id, name: config.named.endpoints.workflowJob.name, initialGeneration: config.runtime.generation() }));
+        functions.consumeWorkflowJob = await makers.consumeWorkflowJob(makerContext, config.named.endpoints.workflowJob, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.workflowJob.id, name: config.named.endpoints.workflowJob.name, initialGeneration: config.runtime.generation() }, config.named.streams.consumeWorkflowJob));
       }),
       invokeMaker(async () => {
         functions.processWorkflowJob = await makers.processWorkflowJob(makerContext, config.named.streams.processWorkflowJob, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.processWorkflowJob.id, name: config.named.streams.processWorkflowJob.name, initialGeneration: config.runtime.generation() }));

@@ -46,7 +46,7 @@ project infrastructure and all services.
 
 ```sh
 make build             # [mixed] build every service without starting it
-make test              # [mixed] run every language test suite
+make test              # [Docker] run every language test suite
 make docker-start      # [Docker] start already-built runtime images
 make docker-down       # [Docker] stop the runtime stack, preserve volumes
 make docker-restart    # [Docker] rebuild and restart the runtime stack
@@ -195,6 +195,19 @@ If the model declares a SubStream, its owning service exposes a typed accessor:
 Inject the handle through a custom maker instead of editing generated graph
 assembly. Capture handles during construction and invoke them after graph binding.
 
+Declare who calls the entry: `calls` on the stream or endpoint that owns the
+calling function. The graph document then shows the call, validation finds a call
+cycle, and a newly generated function has a typed dependency field named after
+the entry. The declaration does not make the call and does not wire the field.
+
+Register the call in the maker that injects the handle, on the environment this
+maker received: `env.RegisterSubStreamCall(s.Lookup())` in Go,
+`registerSubStreamCall` in TypeScript and C++, `register_substream_call` in
+Python and Rust. The caller is the stream the maker serves. The status graph of
+the running service then shows the call. Startup fails when a call is registered
+twice, when its SubStream is not in the graph, or when registered calls form a
+cycle. The model's `calls` and the registrations are not compared.
+
 The entry's `valueType` is the argument type; its `source` is the result producer,
 not another invocation. The graph is shared and concurrent calls keep separate
 collector state. The collector returns true when it has enough results; false
@@ -214,10 +227,10 @@ TypeScript, using deterministic workflow code and workflow-aware scheduling.
 ```sh
 make gen             # [mixed] regenerate transport and schema-owned sources
 make build           # [mixed] build every service
-make test            # [mixed] run every service test suite
-make lint            # [mixed] run all configured linters/type checks
+make test            # [Docker] run every service test suite
+make lint            # [Docker] run all configured linters/type checks
 make architecture-check # [Docker] check graph, business code and spec tasks
-make lint-fix        # [mixed] apply supported automatic fixes
+make lint-fix        # [Docker] apply supported automatic fixes
 make fmt             # [mixed] format generated-language sources
 make ci              # [mixed] tools + build + test + lint
 make integration-test # [Docker] run the integration stack and assertions
@@ -297,10 +310,11 @@ packages such as NATS.js; imported API usage in application code remains checked
 
 ```sh
 make typescript-build   # [host]
-make typescript-test    # [host]
+make typescript-test    # [Docker]
 make typecheck          # [host]
 make coverage           # [host]
-make typescript-lint    # [host]
+make typescript-lint    # [Docker]
+make typescript-lint-fix # [Docker]
 make typescript-format  # [host]
 make typescript-package # [host] package standalone service directories
 make benchmark BENCHMARK_ARGS="..." # [Docker] run benchmark infrastructure

@@ -47,7 +47,7 @@ export async function initFunctions(
         functions.mapInventoryItemError = await makers.mapInventoryItemError(makerContext, config.named.streams.mapInventoryItemError, configListenerEnvironment(environment, { kind: "stream", id: config.named.streams.mapInventoryItemError.id, name: config.named.streams.mapInventoryItemError.name, initialGeneration: config.runtime.generation() }));
       }),
       invokeMaker(async () => {
-        functions.processInventoryItem = await makers.processInventoryItem(makerContext, config.named.endpoints.processOrderItem, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrderItem.id, name: config.named.endpoints.processOrderItem.name, initialGeneration: config.runtime.generation() }));
+        functions.processInventoryItem = await makers.processInventoryItem(makerContext, config.named.endpoints.processOrderItem, configListenerEnvironment(environment, { kind: "endpoint", id: config.named.endpoints.processOrderItem.id, name: config.named.endpoints.processOrderItem.name, initialGeneration: config.runtime.generation() }, config.named.streams.processInventoryItem));
       }),
     ]);
     // Successful makers retain their caller-owned lifetime.
