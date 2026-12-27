@@ -6,9 +6,14 @@ import { ProcessFanoutActivityA } from "#internal/functions/automation/process-f
 void test("Returns expected typed job result", async () => {
   const context = new MessageContext();
   const collected: string[] = [];
-  await new ProcessFanoutActivityA().map(context, undefined!, "job-1", new FunctionCollector((actualContext, value) => {
-    assert.equal(actualContext, context);
-    collected.push(value);
-  }));
+  await new ProcessFanoutActivityA().map(
+    context,
+    undefined!,
+    "job-1",
+    new FunctionCollector((actualContext, value) => {
+      assert.equal(actualContext, context);
+      collected.push(value);
+    })
+  );
   assert.deepEqual(collected, ["fanout:a:job-1"]);
 });

@@ -1,17 +1,25 @@
 import type { KeyByStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
-  KeyByFunction,
-} from "@gorundebug/tsservicelib/transformation";
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime/graph";
+import type { KeyByFunction } from "@gorundebug/tsservicelib/transformation";
 import type { KeyValue } from "@gorundebug/tsservicelib/runtime/graph";
 
 import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 /** Key the order analytics event by correlation key. */
 export class KeyOrdersForJoin implements KeyByFunction<AnalyticsEvent, string, AnalyticsEvent> {
-  public keyBy(context: MessageContext, _stream: Stream, value: Readonly<AnalyticsEvent>, out: Collector<KeyValue<string, AnalyticsEvent>>): void | Promise<void> {
+  public keyBy(
+    context: MessageContext,
+    _stream: Stream,
+    value: Readonly<AnalyticsEvent>,
+    out: Collector<KeyValue<string, AnalyticsEvent>>
+  ): void | Promise<void> {
     return out.out(context, { key: value.key, value });
   }
 }
@@ -21,10 +29,11 @@ export class KeyOrdersForJoinDependencies {}
 
 export async function makeKeyOrdersForJoin(
   context: MessageContext,
-    _config: KeyByStreamConfig,
+  _config: KeyByStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: KeyOrdersForJoinDependencies | undefined,
+  _dependencies: KeyOrdersForJoinDependencies | undefined
 ): Promise<KeyOrdersForJoin> {
-  void context; void environment;
+  void context;
+  void environment;
   return new KeyOrdersForJoin();
 }

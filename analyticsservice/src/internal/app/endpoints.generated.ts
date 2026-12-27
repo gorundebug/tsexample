@@ -13,20 +13,61 @@ function initDataConnectors(
   streams: ServiceStreams,
   functions: ServiceFunctions,
   clients: ServiceClients,
-  _makers: ServiceMakers,
+  _makers: ServiceMakers
 ) {
-  const consumeOrderProcessed = makeKafkaSourceEndpointConsumer(streams.consumeOrderProcessed, functions.consumeOrderProcessed);
-  const analyticsSchedule = makeCronEndpointConsumer(streams.analyticsSchedule, functions.analyticsSchedule);
-  const analyticsOrders = makeCustomSourceEndpointConsumer(streams.analyticsOrders, functions.analyticsOrders, functions.analyticsOrders);
-  const analyticsPayments = makeCustomSourceEndpointConsumer(streams.analyticsPayments, functions.analyticsPayments, functions.analyticsPayments);
-  const analyticsShipments = makeCustomSourceEndpointConsumer(streams.analyticsShipments, functions.analyticsShipments, functions.analyticsShipments);
-  const cycleAnalyticsInput = makeCustomSourceEndpointConsumer(streams.cycleAnalyticsInput, functions.cycleAnalyticsInput, functions.cycleAnalyticsInput);
-  const writeCycleAnalytics = makeCustomSinkEndpointConsumer(streams.writeCycleAnalytics, functions.writeCycleAnalytics);
-  const substreamAnalyticsInput = makeCustomSourceEndpointConsumer(streams.substreamAnalyticsInput, functions.substreamAnalyticsInput, functions.substreamAnalyticsInput);
-  const writeSubstreamAnalytics = makeCustomSinkEndpointConsumer(streams.writeSubstreamAnalytics, functions.writeSubstreamAnalytics);
-  const writeJoinedAnalytics = makeCustomSinkEndpointConsumer(streams.writeJoinedAnalytics, functions.writeJoinedAnalytics);
-  const writeHighValueAnalytics = makeCustomSinkEndpointConsumer(streams.writeHighValueAnalytics, functions.writeHighValueAnalytics);
-  const writeStandardAnalytics = makeCustomSinkEndpointConsumer(streams.writeStandardAnalytics, functions.writeStandardAnalytics);
+  const consumeOrderProcessed = makeKafkaSourceEndpointConsumer(
+    streams.consumeOrderProcessed,
+    functions.consumeOrderProcessed
+  );
+  const analyticsSchedule = makeCronEndpointConsumer(
+    streams.analyticsSchedule,
+    functions.analyticsSchedule
+  );
+  const analyticsOrders = makeCustomSourceEndpointConsumer(
+    streams.analyticsOrders,
+    functions.analyticsOrders,
+    functions.analyticsOrders
+  );
+  const analyticsPayments = makeCustomSourceEndpointConsumer(
+    streams.analyticsPayments,
+    functions.analyticsPayments,
+    functions.analyticsPayments
+  );
+  const analyticsShipments = makeCustomSourceEndpointConsumer(
+    streams.analyticsShipments,
+    functions.analyticsShipments,
+    functions.analyticsShipments
+  );
+  const cycleAnalyticsInput = makeCustomSourceEndpointConsumer(
+    streams.cycleAnalyticsInput,
+    functions.cycleAnalyticsInput,
+    functions.cycleAnalyticsInput
+  );
+  const writeCycleAnalytics = makeCustomSinkEndpointConsumer(
+    streams.writeCycleAnalytics,
+    functions.writeCycleAnalytics
+  );
+  const substreamAnalyticsInput = makeCustomSourceEndpointConsumer(
+    streams.substreamAnalyticsInput,
+    functions.substreamAnalyticsInput,
+    functions.substreamAnalyticsInput
+  );
+  const writeSubstreamAnalytics = makeCustomSinkEndpointConsumer(
+    streams.writeSubstreamAnalytics,
+    functions.writeSubstreamAnalytics
+  );
+  const writeJoinedAnalytics = makeCustomSinkEndpointConsumer(
+    streams.writeJoinedAnalytics,
+    functions.writeJoinedAnalytics
+  );
+  const writeHighValueAnalytics = makeCustomSinkEndpointConsumer(
+    streams.writeHighValueAnalytics,
+    functions.writeHighValueAnalytics
+  );
+  const writeStandardAnalytics = makeCustomSinkEndpointConsumer(
+    streams.writeStandardAnalytics,
+    functions.writeStandardAnalytics
+  );
   return {
     dataConnectors: {
       consumeOrderProcessed,
@@ -40,22 +81,25 @@ function initDataConnectors(
       writeSubstreamAnalytics,
       writeJoinedAnalytics,
       writeHighValueAnalytics,
-      writeStandardAnalytics,
+      writeStandardAnalytics
     },
-    handlers: {
-    },
+    handlers: {}
   };
 }
 
 export type ServiceDataConnectors = ReturnType<typeof initDataConnectors>["dataConnectors"];
 export type ServiceHandlers = ReturnType<typeof initDataConnectors>["handlers"];
 
-
 export class ServiceEndpoints {
   public dataConnectors!: ServiceDataConnectors;
   public handlers!: ServiceHandlers;
 
-  public bind(streams: ServiceStreams, functions: ServiceFunctions, clients: ServiceClients, makers: ServiceMakers) {
+  public bind(
+    streams: ServiceStreams,
+    functions: ServiceFunctions,
+    clients: ServiceClients,
+    makers: ServiceMakers
+  ) {
     const bindings = initDataConnectors(streams, functions, clients, makers);
     this.dataConnectors = bindings.dataConnectors;
     this.handlers = bindings.handlers;

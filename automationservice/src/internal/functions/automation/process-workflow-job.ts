@@ -1,7 +1,12 @@
 import type { MapStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type {
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime/graph";
 import { temporalContinueAsNew } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
@@ -26,9 +31,9 @@ export class ProcessWorkflowJobDependencies {}
 
 export async function makeProcessWorkflowJob(
   context: MessageContext,
-    _config: MapStreamConfig,
+  _config: MapStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: ProcessWorkflowJobDependencies | undefined,
+  _dependencies: ProcessWorkflowJobDependencies | undefined
 ): Promise<ProcessWorkflowJob> {
   void context;
   void environment;

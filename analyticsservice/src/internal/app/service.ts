@@ -2,13 +2,16 @@ import type {
   Context,
   MessageContext,
   ServiceAppOptions,
-  ServiceConfig,
+  ServiceConfig
 } from "@gorundebug/tsservicelib/runtime";
 import { environmentFlagEnabled } from "@gorundebug/tsservicelib/runtime";
 import { opentelemetry } from "@gorundebug/tsservicelib/runtime/telemetry";
 
 import { ServiceGenerated } from "./service.generated.js";
-import { InvokeAnalyticsSubstreamDependencies, makeInvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
+import {
+  InvokeAnalyticsSubstreamDependencies,
+  makeInvokeAnalyticsSubstream
+} from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
 
 /** User-owned lifecycle and dependency customization for Analytics Service. */
 export class Service extends ServiceGenerated {
@@ -19,8 +22,12 @@ export class Service extends ServiceGenerated {
   protected override customMakersInit(context: MessageContext): void | Promise<void> {
     void context;
     this.makers.invokeAnalyticsSubstream = (context, config, environment) =>
-      makeInvokeAnalyticsSubstream(context, config, environment,
-        new InvokeAnalyticsSubstreamDependencies(this.getAnalyzeAnalyticsSubstreamSubStream()));
+      makeInvokeAnalyticsSubstream(
+        context,
+        config,
+        environment,
+        new InvokeAnalyticsSubstreamDependencies(this.getAnalyzeAnalyticsSubstreamSubStream())
+      );
   }
 
   /** Called after every function is constructed and before the graph is wired. */
@@ -40,17 +47,17 @@ export class Service extends ServiceGenerated {
         : {
             logsEngine: new opentelemetry.OpenTelemetryLogsEngine({
               serviceName: config.name,
-              ...exporter,
-            }),
+              ...exporter
+            })
           }),
       ...(environmentFlagEnabled("SERVICELIB_NOOP_TRACING")
         ? {}
         : {
             tracingEngine: new opentelemetry.OpenTelemetryTracingEngine({
               serviceName: config.name,
-              ...exporter,
-            }),
-          }),
+              ...exporter
+            })
+          })
     };
   }
 

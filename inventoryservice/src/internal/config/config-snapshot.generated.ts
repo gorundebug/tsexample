@@ -17,26 +17,26 @@ import {
   requireProcessStreamConfig,
   type ProcessStreamConfig,
   type ServiceConfig,
-  type TypeConfig,
+  type TypeConfig
 } from "@gorundebug/tsservicelib/runtime/config/workflow";
 
 export const ServiceIds = {
-  INVENTORY_SERVICE: 1,
+  INVENTORY_SERVICE: 1
 } as const;
 
 export const StreamIds = {
   GET_INVENTORY_ITEM_DATA: 1,
   MAP_INVENTORY_ITEM_ERROR: 2,
   MERGE_INVENTORY_RESULT: 3,
-  PROCESS_INVENTORY_ITEM: 4,
+  PROCESS_INVENTORY_ITEM: 4
 } as const;
 
 export const DataConnectorIds = {
-  INVENTORY_SERVICE_API: 1,
+  INVENTORY_SERVICE_API: 1
 } as const;
 
 export const EndpointIds = {
-  PROCESS_ORDER_ITEM: 1,
+  PROCESS_ORDER_ITEM: 1
 } as const;
 
 export interface NamedConfig {
@@ -78,33 +78,54 @@ function required<T>(value: T | undefined, description: string): T {
 function namedConfig(runtime: RuntimeConfig): NamedConfig {
   return {
     services: {
-      inventoryService: required(runtime.serviceById(ServiceIds.INVENTORY_SERVICE), "Inventory Service"),
+      inventoryService: required(
+        runtime.serviceById(ServiceIds.INVENTORY_SERVICE),
+        "Inventory Service"
+      )
     },
     streams: {
-      getInventoryItemData: requireProcessStreamConfig(runtime.streamById(StreamIds.GET_INVENTORY_ITEM_DATA)),
-      mapInventoryItemError: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_INVENTORY_ITEM_ERROR)),
-      mergeInventoryResult: requireMergeStreamConfig(runtime.streamById(StreamIds.MERGE_INVENTORY_RESULT)),
-      processInventoryItem: requireInputStreamConfig(runtime.streamById(StreamIds.PROCESS_INVENTORY_ITEM)),
+      getInventoryItemData: requireProcessStreamConfig(
+        runtime.streamById(StreamIds.GET_INVENTORY_ITEM_DATA)
+      ),
+      mapInventoryItemError: requireMapStreamConfig(
+        runtime.streamById(StreamIds.MAP_INVENTORY_ITEM_ERROR)
+      ),
+      mergeInventoryResult: requireMergeStreamConfig(
+        runtime.streamById(StreamIds.MERGE_INVENTORY_RESULT)
+      ),
+      processInventoryItem: requireInputStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_INVENTORY_ITEM)
+      )
     },
     dataConnectors: {
-      inventoryServiceApi: requireGrpcDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.INVENTORY_SERVICE_API)),
+      inventoryServiceApi: requireGrpcDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.INVENTORY_SERVICE_API)
+      )
     },
     endpoints: {
-      processOrderItem: requireGrpcEndpointConfig(runtime.endpointById(EndpointIds.PROCESS_ORDER_ITEM)),
+      processOrderItem: requireGrpcEndpointConfig(
+        runtime.endpointById(EndpointIds.PROCESS_ORDER_ITEM)
+      )
     },
     pools: {
-      inventoryPriorityWorkers: required(runtime.poolByName("Inventory Priority Workers"), "Inventory Priority Workers"),
+      inventoryPriorityWorkers: required(
+        runtime.poolByName("Inventory Priority Workers"),
+        "Inventory Priority Workers"
+      )
     },
     modules: {
-      inventoryServiceApi: required(runtime.moduleByName("inventory_service_api"), "inventory_service_api"),
+      inventoryServiceApi: required(
+        runtime.moduleByName("inventory_service_api"),
+        "inventory_service_api"
+      ),
       model: required(runtime.moduleByName("model"), "model"),
-      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api"),
+      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api")
     },
     types: {
       inventoryFailure: required(runtime.typeByName("InventoryFailure"), "InventoryFailure"),
       orderItem: required(runtime.typeByName("OrderItem"), "OrderItem"),
-      orderItemResult: required(runtime.typeByName("OrderItemResult"), "OrderItemResult"),
-    },
+      orderItemResult: required(runtime.typeByName("OrderItemResult"), "OrderItemResult")
+    }
   };
 }
 

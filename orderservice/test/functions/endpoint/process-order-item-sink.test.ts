@@ -7,10 +7,7 @@ import { InventoryServiceApiProcessOrderItemMessages as inventoryMessages } from
 type ProcessOrderItemRequest = inventoryMessages.ProcessOrderItemRequest;
 const { ProcessOrderItemResponseSchema } = inventoryMessages;
 import { MessageContext } from "@gorundebug/tsservicelib/runtime";
-import type {
-  ResultContext,
-  Sender,
-} from "@gorundebug/tsservicelib/datasink/grpc";
+import type { ResultContext, Sender } from "@gorundebug/tsservicelib/datasink/grpc";
 
 import type { OrderItem, OrderItemResult } from "@gorundebug/model";
 import { ProcessOrderItemSink } from "#internal/functions/endpoint/process-order-item-sink.js";
@@ -26,25 +23,53 @@ void test("ProcessOrderItemSink sends canonical inventory input and restores cal
   const { state } = function_.beginRequest(context, stream);
   const sender = new RecordingSender();
 
-  await function_.consumeMessage(context, stream, state, {
-    orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 12.5,
-  }, sender, noopResult);
-  await function_.handleResponse(context, stream, state, create(ProcessOrderItemResponseSchema, {
-    availableQty: 3,
-    reserved: true,
-    status: "CONFIRMED",
-  }));
+  await function_.consumeMessage(
+    context,
+    stream,
+    state,
+    {
+      orderId: "order-1",
+      itemId: "item-1",
+      sku: "SKU-001",
+      quantity: 3,
+      unitPrice: 12.5
+    },
+    sender,
+    noopResult
+  );
+  await function_.handleResponse(
+    context,
+    stream,
+    state,
+    create(ProcessOrderItemResponseSchema, {
+      availableQty: 3,
+      reserved: true,
+      status: "CONFIRMED"
+    })
+  );
 
-  assert.deepEqual(sender.requests.map((request) => ({
-    orderId: request.orderId,
-    itemId: request.itemId,
-    sku: request.sku,
-    quantity: request.quantity,
-  })), [{ orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3 }]);
-  assert.deepEqual(values, [{
-    orderId: "order-1", itemId: "item-1", sku: "SKU-001", requestedQty: 3,
-    availableQty: 3, reserved: true, status: "CONFIRMED", unitPrice: 12.5, error: "",
-  }]);
+  assert.deepEqual(
+    sender.requests.map((request) => ({
+      orderId: request.orderId,
+      itemId: request.itemId,
+      sku: request.sku,
+      quantity: request.quantity
+    })),
+    [{ orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3 }]
+  );
+  assert.deepEqual(values, [
+    {
+      orderId: "order-1",
+      itemId: "item-1",
+      sku: "SKU-001",
+      requestedQty: 3,
+      availableQty: 3,
+      reserved: true,
+      status: "CONFIRMED",
+      unitPrice: 12.5,
+      error: ""
+    }
+  ]);
   assert.deepEqual(errors, []);
 });
 
@@ -55,9 +80,20 @@ void test("ProcessOrderItemSink turns transport failure into PROCESSING_ERROR", 
   const stream = makeTestSinkStreamContext<OrderItem, OrderItemResult, OrderState>(values, errors);
   const context = new MessageContext();
   const { state } = function_.beginRequest(context, stream);
-  await function_.consumeMessage(context, stream, state, {
-    orderId: "order-2", itemId: "item-2", sku: "SKU-002", quantity: 4, unitPrice: 7,
-  }, new RecordingSender(), noopResult);
+  await function_.consumeMessage(
+    context,
+    stream,
+    state,
+    {
+      orderId: "order-2",
+      itemId: "item-2",
+      sku: "SKU-002",
+      quantity: 4,
+      unitPrice: 7
+    },
+    new RecordingSender(),
+    noopResult
+  );
   await function_.endRequest(context, stream, new Error("inventory unavailable"), state);
 
   assert.equal(values.length, 1);

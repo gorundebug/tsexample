@@ -10,7 +10,7 @@ import { MessageContext } from "@gorundebug/tsservicelib/runtime";
 import type {
   ResultCallback,
   ResultContext,
-  Sender,
+  Sender
 } from "@gorundebug/tsservicelib/datasource/grpc";
 
 import type { OrderItem, OrderItemResult } from "@gorundebug/model";
@@ -27,7 +27,7 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
     orderId: "order-1",
     itemId: "item-1",
     sku: "SKU-001",
-    quantity: 3,
+    quantity: 3
   });
   const result = new RecordingResult();
   const sender = new RecordingSender();
@@ -37,7 +37,7 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
   await function_.consumeMessage(begin.context, stream, begin.state, request, result, sender);
 
   assert.deepEqual(values, [
-    { orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 0 },
+    { orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 0 }
   ]);
   assert.deepEqual(errors, []);
   assert.equal(result.messageId, "item-1");
@@ -55,16 +55,19 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
       reserved: true,
       status: "CONFIRMED",
       unitPrice: 0,
-      error: "",
+      error: ""
     },
-    sender,
+    sender
   );
   assert.equal(completed, true);
-  assert.deepEqual(sender.values.map((value) => ({
-    availableQty: value.availableQty,
-    reserved: value.reserved,
-    status: value.status,
-  })), [{ availableQty: 3, reserved: true, status: "CONFIRMED" }]);
+  assert.deepEqual(
+    sender.values.map((value) => ({
+      availableQty: value.availableQty,
+      reserved: value.reserved,
+      status: value.status
+    })),
+    [{ availableQty: 3, reserved: true, status: "CONFIRMED" }]
+  );
   function_.eof(context, stream, begin.state);
   function_.endRequest(context, stream, undefined, begin.state);
   assert.throws(
@@ -83,15 +86,21 @@ class RecordingSender implements Sender<ProcessOrderItemResponse> {
   }
 }
 
-class RecordingResult
-  implements ResultContext<undefined, OrderItem, ProcessOrderItemResponse, OrderItemResult, Error>
-{
+class RecordingResult implements ResultContext<
+  undefined,
+  OrderItem,
+  ProcessOrderItemResponse,
+  OrderItemResult,
+  Error
+> {
   public messageId: string | undefined;
-  public callback: ResultCallback<undefined, OrderItem, ProcessOrderItemResponse, OrderItemResult, Error> | undefined;
+  public callback:
+    | ResultCallback<undefined, OrderItem, ProcessOrderItemResponse, OrderItemResult, Error>
+    | undefined;
 
   public setResultCallback(
     messageId: string,
-    callback: ResultCallback<undefined, OrderItem, ProcessOrderItemResponse, OrderItemResult, Error>,
+    callback: ResultCallback<undefined, OrderItem, ProcessOrderItemResponse, OrderItemResult, Error>
   ): void {
     this.messageId = messageId;
     this.callback = callback;

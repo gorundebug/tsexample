@@ -43,7 +43,7 @@ export class LocalScheduleSourceDependencies {}
 
 export async function makeLocalScheduleSource(
   _context: MessageContext,
-    _config: CronEndpointConfig,
+  _config: CronEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: LocalScheduleSourceDependencies | undefined
 ): Promise<LocalScheduleSource> {

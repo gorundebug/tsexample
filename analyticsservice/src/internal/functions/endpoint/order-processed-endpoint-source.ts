@@ -1,11 +1,15 @@
 import type { KafkaEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { MessageContext, ServiceEnvironment, StreamContext } from "@gorundebug/tsservicelib/runtime";
+import type {
+  MessageContext,
+  ServiceEnvironment,
+  StreamContext
+} from "@gorundebug/tsservicelib/runtime";
 import type {
   ConsumerMessage,
   EndpointHandler as KafkaSourceEndpointHandler,
-  ResultContext as KafkaResultContext,
+  ResultContext as KafkaResultContext
 } from "@gorundebug/tsservicelib/datasource/kafka";
 
 import type { OrderProcessed } from "@gorundebug/model";
@@ -15,38 +19,84 @@ export type OrderProcessedEndpointSourceHandlerState = undefined;
 /** Exchange OrderProcessed events keyed by order ID.
 Producers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.
 Consumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully. */
-export class OrderProcessedEndpointSource implements KafkaSourceEndpointHandler<OrderProcessedEndpointSourceHandlerState, OrderProcessed, OrderProcessed, Error> {
+export class OrderProcessedEndpointSource implements KafkaSourceEndpointHandler<
+  OrderProcessedEndpointSourceHandlerState,
+  OrderProcessed,
+  OrderProcessed,
+  Error
+> {
   // No externally restored durable state: retain broker-managed positions.
-  public restoreCheckpoint(_context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>): ReadonlyMap<number, bigint> | null {
+  public restoreCheckpoint(
+    _context: MessageContext,
+    _stream: StreamContext<OrderProcessed, OrderProcessed, Error>
+  ): ReadonlyMap<number, bigint> | null {
     return null;
   }
 
-  public onError(context: MessageContext, stream: StreamContext<OrderProcessed, OrderProcessed, Error>, error: Error): void | Promise<void> {
+  public onError(
+    context: MessageContext,
+    stream: StreamContext<OrderProcessed, OrderProcessed, Error>,
+    error: Error
+  ): void | Promise<void> {
     return stream.errorCollect(context, error);
   }
 
-  public concurrency(_stream: StreamContext<OrderProcessed, OrderProcessed, Error>): number { return 0; }
+  public concurrency(_stream: StreamContext<OrderProcessed, OrderProcessed, Error>): number {
+    return 0;
+  }
 
-  public beginRequest(context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>): { readonly context: MessageContext; readonly state: OrderProcessedEndpointSourceHandlerState } {
+  public beginRequest(
+    context: MessageContext,
+    _stream: StreamContext<OrderProcessed, OrderProcessed, Error>
+  ): {
+    readonly context: MessageContext;
+    readonly state: OrderProcessedEndpointSourceHandlerState;
+  } {
     return { context, state: undefined };
   }
 
-  public async consumeMessage(context: MessageContext, stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _state: OrderProcessedEndpointSourceHandlerState, message: ConsumerMessage, result: KafkaResultContext<OrderProcessedEndpointSourceHandlerState, OrderProcessed, OrderProcessed, Error>): Promise<void> {
-    const value = decodeOrderProcessed(JSON.parse(Buffer.from(message.value).toString("utf8")) as unknown);
+  public async consumeMessage(
+    context: MessageContext,
+    stream: StreamContext<OrderProcessed, OrderProcessed, Error>,
+    _state: OrderProcessedEndpointSourceHandlerState,
+    message: ConsumerMessage,
+    result: KafkaResultContext<
+      OrderProcessedEndpointSourceHandlerState,
+      OrderProcessed,
+      OrderProcessed,
+      Error
+    >
+  ): Promise<void> {
+    const value = decodeOrderProcessed(
+      JSON.parse(Buffer.from(message.value).toString("utf8")) as unknown
+    );
     if (value.eventId.length === 0) throw new TypeError("order processed event ID is required");
-    result.setResultCallback(value.eventId, (_resultContext, _resultStream, _handlerState, _value) => {
-      message.markMessage();
-      result.done();
-      return true;
-    });
+    result.setResultCallback(
+      value.eventId,
+      (_resultContext, _resultStream, _handlerState, _value) => {
+        message.markMessage();
+        result.done();
+        return true;
+      }
+    );
     await stream.collect(context, value);
   }
 
-  public getMessageId(_context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _state: OrderProcessedEndpointSourceHandlerState, value: Readonly<OrderProcessed>): string {
+  public getMessageId(
+    _context: MessageContext,
+    _stream: StreamContext<OrderProcessed, OrderProcessed, Error>,
+    _state: OrderProcessedEndpointSourceHandlerState,
+    value: Readonly<OrderProcessed>
+  ): string {
     return value.eventId;
   }
 
-  public endRequest(_context: MessageContext, _stream: StreamContext<OrderProcessed, OrderProcessed, Error>, _error: Error | undefined, _state: OrderProcessedEndpointSourceHandlerState): void {}
+  public endRequest(
+    _context: MessageContext,
+    _stream: StreamContext<OrderProcessed, OrderProcessed, Error>,
+    _error: Error | undefined,
+    _state: OrderProcessedEndpointSourceHandlerState
+  ): void {}
 }
 
 function decodeOrderProcessed(value: unknown): OrderProcessed {
@@ -58,7 +108,7 @@ function decodeOrderProcessed(value: unknown): OrderProcessed {
     processedAt: requiredDate(value, "processed_at"),
     totalItems: requiredInteger(value, "total_items"),
     confirmedItems: requiredInteger(value, "confirmed_items"),
-    failureReason: optionalString(value, "failure_reason") ?? "",
+    failureReason: optionalString(value, "failure_reason") ?? ""
   };
 }
 
@@ -99,9 +149,9 @@ export class OrderProcessedEndpointSourceDependencies {}
 
 export async function makeOrderProcessedEndpointSource(
   _context: MessageContext,
-    _config: KafkaEndpointConfig,
+  _config: KafkaEndpointConfig,
   _environment: ServiceEnvironment,
-  _dependencies: OrderProcessedEndpointSourceDependencies | undefined,
+  _dependencies: OrderProcessedEndpointSourceDependencies | undefined
 ): Promise<OrderProcessedEndpointSource> {
   return new OrderProcessedEndpointSource();
 }

@@ -44,11 +44,11 @@ import {
   type SubStreamConfig,
   type TypeConfig,
   requireWhenStreamConfig,
-  type WhenStreamConfig,
+  type WhenStreamConfig
 } from "@gorundebug/tsservicelib/runtime/config/workflow";
 
 export const ServiceIds = {
-  ANALYTICS_SERVICE: 1,
+  ANALYTICS_SERVICE: 1
 } as const;
 
 export const StreamIds = {
@@ -85,13 +85,13 @@ export const StreamIds = {
   WRITE_HIGH_VALUE_ANALYTICS: 31,
   WRITE_JOINED_ANALYTICS: 23,
   WRITE_STANDARD_ANALYTICS: 32,
-  WRITE_SUBSTREAM_ANALYTICS: 19,
+  WRITE_SUBSTREAM_ANALYTICS: 19
 } as const;
 
 export const DataConnectorIds = {
   ANALYTICS_FUNCTIONS: 1,
   LOCAL_CRON: 2,
-  ORDER_EVENTS: 3,
+  ORDER_EVENTS: 3
 } as const;
 
 export const EndpointIds = {
@@ -106,7 +106,7 @@ export const EndpointIds = {
   ORDER_PROCESSED: 12,
   STANDARD_ANALYTICS: 8,
   SUBSTREAM_ANALYTICS_INPUT: 9,
-  SUBSTREAM_ANALYTICS_RESULT: 10,
+  SUBSTREAM_ANALYTICS_RESULT: 10
 } as const;
 
 export interface NamedConfig {
@@ -168,8 +168,7 @@ export interface NamedConfig {
     readonly substreamAnalyticsInput: CustomEndpointConfig;
     readonly substreamAnalyticsResult: CustomEndpointConfig;
   };
-  readonly pools: {
-  };
+  readonly pools: {};
   readonly modules: {
     readonly inventoryServiceApi: ModuleConfig;
     readonly model: ModuleConfig;
@@ -192,77 +191,168 @@ function required<T>(value: T | undefined, description: string): T {
 function namedConfig(runtime: RuntimeConfig): NamedConfig {
   return {
     services: {
-      analyticsService: required(runtime.serviceById(ServiceIds.ANALYTICS_SERVICE), "Analytics Service"),
+      analyticsService: required(
+        runtime.serviceById(ServiceIds.ANALYTICS_SERVICE),
+        "Analytics Service"
+      )
     },
     streams: {
-      advanceCycleAnalytics: requireMapStreamConfig(runtime.streamById(StreamIds.ADVANCE_CYCLE_ANALYTICS)),
+      advanceCycleAnalytics: requireMapStreamConfig(
+        runtime.streamById(StreamIds.ADVANCE_CYCLE_ANALYTICS)
+      ),
       analyticsOrders: requireInputStreamConfig(runtime.streamById(StreamIds.ANALYTICS_ORDERS)),
       analyticsPayments: requireInputStreamConfig(runtime.streamById(StreamIds.ANALYTICS_PAYMENTS)),
       analyticsSchedule: requireInputStreamConfig(runtime.streamById(StreamIds.ANALYTICS_SCHEDULE)),
-      analyticsShipments: requireInputStreamConfig(runtime.streamById(StreamIds.ANALYTICS_SHIPMENTS)),
-      analyzeAnalyticsSubstream: requireSubStreamConfig(runtime.streamById(StreamIds.ANALYZE_ANALYTICS_SUBSTREAM)),
-      buildSubstreamAnalyticsResult: requireMapStreamConfig(runtime.streamById(StreamIds.BUILD_SUBSTREAM_ANALYTICS_RESULT)),
-      completeCycleAnalytics: requireFilterStreamConfig(runtime.streamById(StreamIds.COMPLETE_CYCLE_ANALYTICS)),
-      consumeOrderProcessed: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_ORDER_PROCESSED)),
-      continueCycleAnalytics: requireFilterStreamConfig(runtime.streamById(StreamIds.CONTINUE_CYCLE_ANALYTICS)),
-      countOrderProcessed: requireProcessStreamConfig(runtime.streamById(StreamIds.COUNT_ORDER_PROCESSED)),
-      cycleAnalyticsInput: requireInputStreamConfig(runtime.streamById(StreamIds.CYCLE_ANALYTICS_INPUT)),
-      cycleAnalyticsLink: requireCycleLinkStreamConfig(runtime.streamById(StreamIds.CYCLE_ANALYTICS_LINK)),
-      highValueAnalytics: requireWhenStreamConfig(runtime.streamById(StreamIds.HIGH_VALUE_ANALYTICS)),
-      invokeAnalyticsSubstream: requireMapStreamConfig(runtime.streamById(StreamIds.INVOKE_ANALYTICS_SUBSTREAM)),
-      joinOrderPaymentAnalytics: requireJoinStreamConfig(runtime.streamById(StreamIds.JOIN_ORDER_PAYMENT_ANALYTICS)),
+      analyticsShipments: requireInputStreamConfig(
+        runtime.streamById(StreamIds.ANALYTICS_SHIPMENTS)
+      ),
+      analyzeAnalyticsSubstream: requireSubStreamConfig(
+        runtime.streamById(StreamIds.ANALYZE_ANALYTICS_SUBSTREAM)
+      ),
+      buildSubstreamAnalyticsResult: requireMapStreamConfig(
+        runtime.streamById(StreamIds.BUILD_SUBSTREAM_ANALYTICS_RESULT)
+      ),
+      completeCycleAnalytics: requireFilterStreamConfig(
+        runtime.streamById(StreamIds.COMPLETE_CYCLE_ANALYTICS)
+      ),
+      consumeOrderProcessed: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_ORDER_PROCESSED)
+      ),
+      continueCycleAnalytics: requireFilterStreamConfig(
+        runtime.streamById(StreamIds.CONTINUE_CYCLE_ANALYTICS)
+      ),
+      countOrderProcessed: requireProcessStreamConfig(
+        runtime.streamById(StreamIds.COUNT_ORDER_PROCESSED)
+      ),
+      cycleAnalyticsInput: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CYCLE_ANALYTICS_INPUT)
+      ),
+      cycleAnalyticsLink: requireCycleLinkStreamConfig(
+        runtime.streamById(StreamIds.CYCLE_ANALYTICS_LINK)
+      ),
+      highValueAnalytics: requireWhenStreamConfig(
+        runtime.streamById(StreamIds.HIGH_VALUE_ANALYTICS)
+      ),
+      invokeAnalyticsSubstream: requireMapStreamConfig(
+        runtime.streamById(StreamIds.INVOKE_ANALYTICS_SUBSTREAM)
+      ),
+      joinOrderPaymentAnalytics: requireJoinStreamConfig(
+        runtime.streamById(StreamIds.JOIN_ORDER_PAYMENT_ANALYTICS)
+      ),
       keyOrdersForJoin: requireKeyByStreamConfig(runtime.streamById(StreamIds.KEY_ORDERS_FOR_JOIN)),
-      keyOrdersForMultiJoin: requireKeyByStreamConfig(runtime.streamById(StreamIds.KEY_ORDERS_FOR_MULTI_JOIN)),
-      keyPaymentsForJoin: requireKeyByStreamConfig(runtime.streamById(StreamIds.KEY_PAYMENTS_FOR_JOIN)),
-      keyPaymentsForMultiJoin: requireKeyByStreamConfig(runtime.streamById(StreamIds.KEY_PAYMENTS_FOR_MULTI_JOIN)),
-      keyShipmentsForMultiJoin: requireKeyByStreamConfig(runtime.streamById(StreamIds.KEY_SHIPMENTS_FOR_MULTI_JOIN)),
-      mergeCycleAnalytics: requireMergeStreamConfig(runtime.streamById(StreamIds.MERGE_CYCLE_ANALYTICS)),
-      multiJoinAnalyticsEvents: requireMultiJoinStreamConfig(runtime.streamById(StreamIds.MULTI_JOIN_ANALYTICS_EVENTS)),
-      routeAnalyticsResult: requireCaseStreamConfig(runtime.streamById(StreamIds.ROUTE_ANALYTICS_RESULT)),
-      splitAnalyticsOrders: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_ANALYTICS_ORDERS)),
-      splitAnalyticsPayments: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_ANALYTICS_PAYMENTS)),
-      splitCycleAnalytics: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_CYCLE_ANALYTICS)),
+      keyOrdersForMultiJoin: requireKeyByStreamConfig(
+        runtime.streamById(StreamIds.KEY_ORDERS_FOR_MULTI_JOIN)
+      ),
+      keyPaymentsForJoin: requireKeyByStreamConfig(
+        runtime.streamById(StreamIds.KEY_PAYMENTS_FOR_JOIN)
+      ),
+      keyPaymentsForMultiJoin: requireKeyByStreamConfig(
+        runtime.streamById(StreamIds.KEY_PAYMENTS_FOR_MULTI_JOIN)
+      ),
+      keyShipmentsForMultiJoin: requireKeyByStreamConfig(
+        runtime.streamById(StreamIds.KEY_SHIPMENTS_FOR_MULTI_JOIN)
+      ),
+      mergeCycleAnalytics: requireMergeStreamConfig(
+        runtime.streamById(StreamIds.MERGE_CYCLE_ANALYTICS)
+      ),
+      multiJoinAnalyticsEvents: requireMultiJoinStreamConfig(
+        runtime.streamById(StreamIds.MULTI_JOIN_ANALYTICS_EVENTS)
+      ),
+      routeAnalyticsResult: requireCaseStreamConfig(
+        runtime.streamById(StreamIds.ROUTE_ANALYTICS_RESULT)
+      ),
+      splitAnalyticsOrders: requireSplitStreamConfig(
+        runtime.streamById(StreamIds.SPLIT_ANALYTICS_ORDERS)
+      ),
+      splitAnalyticsPayments: requireSplitStreamConfig(
+        runtime.streamById(StreamIds.SPLIT_ANALYTICS_PAYMENTS)
+      ),
+      splitCycleAnalytics: requireSplitStreamConfig(
+        runtime.streamById(StreamIds.SPLIT_CYCLE_ANALYTICS)
+      ),
       standardAnalytics: requireWhenStreamConfig(runtime.streamById(StreamIds.STANDARD_ANALYTICS)),
-      substreamAnalyticsInput: requireInputStreamConfig(runtime.streamById(StreamIds.SUBSTREAM_ANALYTICS_INPUT)),
-      writeCycleAnalytics: requireSinkStreamConfig(runtime.streamById(StreamIds.WRITE_CYCLE_ANALYTICS)),
-      writeHighValueAnalytics: requireSinkStreamConfig(runtime.streamById(StreamIds.WRITE_HIGH_VALUE_ANALYTICS)),
-      writeJoinedAnalytics: requireSinkStreamConfig(runtime.streamById(StreamIds.WRITE_JOINED_ANALYTICS)),
-      writeStandardAnalytics: requireSinkStreamConfig(runtime.streamById(StreamIds.WRITE_STANDARD_ANALYTICS)),
-      writeSubstreamAnalytics: requireSinkStreamConfig(runtime.streamById(StreamIds.WRITE_SUBSTREAM_ANALYTICS)),
+      substreamAnalyticsInput: requireInputStreamConfig(
+        runtime.streamById(StreamIds.SUBSTREAM_ANALYTICS_INPUT)
+      ),
+      writeCycleAnalytics: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.WRITE_CYCLE_ANALYTICS)
+      ),
+      writeHighValueAnalytics: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.WRITE_HIGH_VALUE_ANALYTICS)
+      ),
+      writeJoinedAnalytics: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.WRITE_JOINED_ANALYTICS)
+      ),
+      writeStandardAnalytics: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.WRITE_STANDARD_ANALYTICS)
+      ),
+      writeSubstreamAnalytics: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.WRITE_SUBSTREAM_ANALYTICS)
+      )
     },
     dataConnectors: {
-      analyticsFunctions: requireCustomDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.ANALYTICS_FUNCTIONS)),
-      localCron: requireCronDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.LOCAL_CRON)),
-      orderEvents: requireKafkaDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.ORDER_EVENTS)),
+      analyticsFunctions: requireCustomDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.ANALYTICS_FUNCTIONS)
+      ),
+      localCron: requireCronDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.LOCAL_CRON)
+      ),
+      orderEvents: requireKafkaDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.ORDER_EVENTS)
+      )
     },
     endpoints: {
-      analyticsOrders: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.ANALYTICS_ORDERS)),
-      analyticsPayments: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.ANALYTICS_PAYMENTS)),
-      analyticsSchedule: requireCronEndpointConfig(runtime.endpointById(EndpointIds.ANALYTICS_SCHEDULE)),
-      analyticsShipments: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.ANALYTICS_SHIPMENTS)),
-      cycleAnalyticsInput: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.CYCLE_ANALYTICS_INPUT)),
-      cycleAnalyticsResult: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.CYCLE_ANALYTICS_RESULT)),
-      highValueAnalytics: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.HIGH_VALUE_ANALYTICS)),
-      joinedAnalytics: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.JOINED_ANALYTICS)),
+      analyticsOrders: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.ANALYTICS_ORDERS)
+      ),
+      analyticsPayments: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.ANALYTICS_PAYMENTS)
+      ),
+      analyticsSchedule: requireCronEndpointConfig(
+        runtime.endpointById(EndpointIds.ANALYTICS_SCHEDULE)
+      ),
+      analyticsShipments: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.ANALYTICS_SHIPMENTS)
+      ),
+      cycleAnalyticsInput: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.CYCLE_ANALYTICS_INPUT)
+      ),
+      cycleAnalyticsResult: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.CYCLE_ANALYTICS_RESULT)
+      ),
+      highValueAnalytics: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.HIGH_VALUE_ANALYTICS)
+      ),
+      joinedAnalytics: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.JOINED_ANALYTICS)
+      ),
       orderProcessed: requireKafkaEndpointConfig(runtime.endpointById(EndpointIds.ORDER_PROCESSED)),
-      standardAnalytics: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.STANDARD_ANALYTICS)),
-      substreamAnalyticsInput: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.SUBSTREAM_ANALYTICS_INPUT)),
-      substreamAnalyticsResult: requireCustomEndpointConfig(runtime.endpointById(EndpointIds.SUBSTREAM_ANALYTICS_RESULT)),
+      standardAnalytics: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.STANDARD_ANALYTICS)
+      ),
+      substreamAnalyticsInput: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.SUBSTREAM_ANALYTICS_INPUT)
+      ),
+      substreamAnalyticsResult: requireCustomEndpointConfig(
+        runtime.endpointById(EndpointIds.SUBSTREAM_ANALYTICS_RESULT)
+      )
     },
-    pools: {
-    },
+    pools: {},
     modules: {
-      inventoryServiceApi: required(runtime.moduleByName("inventory_service_api"), "inventory_service_api"),
+      inventoryServiceApi: required(
+        runtime.moduleByName("inventory_service_api"),
+        "inventory_service_api"
+      ),
       model: required(runtime.moduleByName("model"), "model"),
-      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api"),
+      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api")
     },
     types: {
       analyticsEvent: required(runtime.typeByName("AnalyticsEvent"), "AnalyticsEvent"),
       analyticsKey: required(runtime.typeByName("AnalyticsKey"), "AnalyticsKey"),
       analyticsResult: required(runtime.typeByName("AnalyticsResult"), "AnalyticsResult"),
       automationJob: required(runtime.typeByName("AutomationJob"), "AutomationJob"),
-      orderProcessed: required(runtime.typeByName("OrderProcessed"), "OrderProcessed"),
-    },
+      orderProcessed: required(runtime.typeByName("OrderProcessed"), "OrderProcessed")
+    }
   };
 }
 

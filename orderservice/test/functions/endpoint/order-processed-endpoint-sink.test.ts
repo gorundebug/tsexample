@@ -15,7 +15,7 @@ const event: OrderProcessed = {
   processedAt: new Date("2026-08-18T00:00:00.000Z"),
   totalItems: 2,
   confirmedItems: 1,
-  failureReason: "PARTIALLY_CONFIRMED",
+  failureReason: "PARTIALLY_CONFIRMED"
 };
 
 void test("OrderProcessedEndpointSink writes the canonical keyed Kafka payload", async () => {
@@ -23,16 +23,24 @@ void test("OrderProcessedEndpointSink writes the canonical keyed Kafka payload",
   let sentValue: Uint8Array = new Uint8Array();
   let delivery: Promise<void> = Promise.resolve();
   const results: Error[] = [];
-  const message = new SinkMessage<Error>("order-processed", (key, value, onDelivery) => {
-    sentKey = key;
-    sentValue = value;
-    delivery = Promise.resolve(onDelivery({ partition: 2, offset: 9n }, undefined));
-  }, (_context, error) => {
-    results.push(error);
-  });
+  const message = new SinkMessage<Error>(
+    "order-processed",
+    (key, value, onDelivery) => {
+      sentKey = key;
+      sentValue = value;
+      delivery = Promise.resolve(onDelivery({ partition: 2, offset: 9n }, undefined));
+    },
+    (_context, error) => {
+      results.push(error);
+    }
+  );
 
   new OrderProcessedEndpointSink().consumeMessage(
-    new MessageContext(), new TestStream(), undefined, event, message,
+    new MessageContext(),
+    new TestStream(),
+    undefined,
+    event,
+    message
   );
   await delivery;
 
@@ -44,7 +52,7 @@ void test("OrderProcessedEndpointSink writes the canonical keyed Kafka payload",
     processed_at: "2026-08-18T00:00:00.000Z",
     total_items: 2,
     confirmed_items: 1,
-    failure_reason: "PARTIALLY_CONFIRMED",
+    failure_reason: "PARTIALLY_CONFIRMED"
   });
   assert.deepEqual(results, []);
 });
@@ -52,15 +60,22 @@ void test("OrderProcessedEndpointSink writes the canonical keyed Kafka payload",
 void test("OrderProcessedEndpointSink emits only Kafka delivery failures", async () => {
   const results: Error[] = [];
   let delivery: Promise<void> = Promise.resolve();
-  const message = new SinkMessage<Error>("order-processed", (_key, _value, onDelivery) => {
-    delivery = Promise.resolve(onDelivery(undefined, new Error("broker unavailable")));
-  },
-  (_context, error) => {
-    results.push(error);
-  });
+  const message = new SinkMessage<Error>(
+    "order-processed",
+    (_key, _value, onDelivery) => {
+      delivery = Promise.resolve(onDelivery(undefined, new Error("broker unavailable")));
+    },
+    (_context, error) => {
+      results.push(error);
+    }
+  );
 
   new OrderProcessedEndpointSink().consumeMessage(
-    new MessageContext(), new TestStream(), undefined, event, message,
+    new MessageContext(),
+    new TestStream(),
+    undefined,
+    event,
+    message
   );
   await delivery;
 

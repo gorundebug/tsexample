@@ -1,11 +1,16 @@
 import type { GrpcEndpointConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned endpoint implementation. The generator preserves this file. */
 
-import type { Completion, MessageContext, ServiceEnvironment, SinkStreamContext } from "@gorundebug/tsservicelib/runtime";
+import type {
+  Completion,
+  MessageContext,
+  ServiceEnvironment,
+  SinkStreamContext
+} from "@gorundebug/tsservicelib/runtime";
 import type {
   EndpointHandler as GrpcSinkEndpointHandler,
   ResultContext as GrpcSinkResultContext,
-  Sender as GrpcRequestSender,
+  Sender as GrpcRequestSender
 } from "@gorundebug/tsservicelib/datasink/grpc";
 
 import type { OrderState } from "#internal/types/index.generated.js";
@@ -27,29 +32,54 @@ export interface ProcessOrderItemSinkHandlerState {
 /** Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
 Return the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.
 If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message. */
-export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<ProcessOrderItemSinkHandlerState, ProcessOrderItemRequest, ProcessOrderItemResponse, OrderItem, OrderItemResult, OrderState> {
-  public beginRequest(context: MessageContext, _stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>): { readonly context: MessageContext; readonly state: ProcessOrderItemSinkHandlerState } {
+export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<
+  ProcessOrderItemSinkHandlerState,
+  ProcessOrderItemRequest,
+  ProcessOrderItemResponse,
+  OrderItem,
+  OrderItemResult,
+  OrderState
+> {
+  public beginRequest(
+    context: MessageContext,
+    _stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>
+  ): { readonly context: MessageContext; readonly state: ProcessOrderItemSinkHandlerState } {
     return {
       context,
-      state: { orderId: "", itemId: "", sku: "", requestedQty: 0, unitPrice: 0 },
+      state: { orderId: "", itemId: "", sku: "", requestedQty: 0, unitPrice: 0 }
     };
   }
 
-  public consumeMessage(context: MessageContext, _stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>, state: ProcessOrderItemSinkHandlerState, value: Readonly<OrderItem>, sender: GrpcRequestSender<ProcessOrderItemRequest>, _result: GrpcSinkResultContext): Completion {
+  public consumeMessage(
+    context: MessageContext,
+    _stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>,
+    state: ProcessOrderItemSinkHandlerState,
+    value: Readonly<OrderItem>,
+    sender: GrpcRequestSender<ProcessOrderItemRequest>,
+    _result: GrpcSinkResultContext
+  ): Completion {
     state.orderId = value.orderId;
     state.itemId = value.itemId;
     state.sku = value.sku;
     state.requestedQty = value.quantity;
     state.unitPrice = value.unitPrice;
-    return sender.send(context, create(ProcessOrderItemRequestSchema, {
-      orderId: value.orderId,
-      itemId: value.itemId,
-      sku: value.sku,
-      quantity: value.quantity,
-    }));
+    return sender.send(
+      context,
+      create(ProcessOrderItemRequestSchema, {
+        orderId: value.orderId,
+        itemId: value.itemId,
+        sku: value.sku,
+        quantity: value.quantity
+      })
+    );
   }
 
-  public handleResponse(context: MessageContext, stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>, state: ProcessOrderItemSinkHandlerState, response: Readonly<ProcessOrderItemResponse>): void | Promise<void> {
+  public handleResponse(
+    context: MessageContext,
+    stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>,
+    state: ProcessOrderItemSinkHandlerState,
+    response: Readonly<ProcessOrderItemResponse>
+  ): void | Promise<void> {
     return stream.collect(context, {
       orderId: state.orderId,
       itemId: state.itemId,
@@ -59,11 +89,16 @@ export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<ProcessOrde
       reserved: response.reserved,
       status: response.status,
       unitPrice: state.unitPrice,
-      error: "",
+      error: ""
     });
   }
 
-  public endRequest(context: MessageContext, stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>, error: Error | undefined, state: ProcessOrderItemSinkHandlerState): void | Promise<void> {
+  public endRequest(
+    context: MessageContext,
+    stream: SinkStreamContext<OrderItem, OrderItemResult, OrderState>,
+    error: Error | undefined,
+    state: ProcessOrderItemSinkHandlerState
+  ): void | Promise<void> {
     if (error === undefined) return;
     return stream.collect(context, {
       orderId: state.orderId,
@@ -74,7 +109,7 @@ export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<ProcessOrde
       reserved: false,
       status: "PROCESSING_ERROR",
       unitPrice: state.unitPrice,
-      error: error.message,
+      error: error.message
     });
   }
 }
@@ -84,9 +119,9 @@ export class ProcessOrderItemSinkDependencies {}
 
 export async function makeProcessOrderItemSink(
   _context: MessageContext,
-    _config: GrpcEndpointConfig,
+  _config: GrpcEndpointConfig,
   _environment: ServiceEnvironment,
-  _dependencies: ProcessOrderItemSinkDependencies | undefined,
+  _dependencies: ProcessOrderItemSinkDependencies | undefined
 ): Promise<ProcessOrderItemSink> {
   return new ProcessOrderItemSink();
 }

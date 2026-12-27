@@ -9,7 +9,7 @@ import {
   type StreamConfig,
   type StreamSerde,
   type TypedStream,
-  type TypedStreamConsumer,
+  type TypedStreamConsumer
 } from "@gorundebug/tsservicelib/runtime";
 
 class TestTypedStream<T> implements TypedStream<T> {
@@ -48,10 +48,7 @@ class TestTypedStream<T> implements TypedStream<T> {
   }
 }
 
-export function makeTestStreamContext<T, R, E>(
-  values: T[],
-  errors: E[],
-): StreamContext<T, R, E> {
+export function makeTestStreamContext<T, R, E>(values: T[], errors: E[]): StreamContext<T, R, E> {
   return new StreamContext(
     new TestTypedStream<T>(),
     undefined,
@@ -61,6 +58,6 @@ export function makeTestStreamContext<T, R, E>(
     }),
     new FunctionCollector((_: MessageContext, value: E) => {
       errors.push(value);
-    }),
+    })
   );
 }

@@ -1,7 +1,12 @@
 import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type {
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime/graph";
 import { requireDelayStreamConfig } from "@gorundebug/tsservicelib/runtime/graph";
 import type { DelayFunction } from "@gorundebug/tsservicelib/transformation";
 
@@ -27,9 +32,9 @@ export class ActivityPauseDependencies {}
 
 export async function makeActivityPause(
   context: MessageContext,
-    _config: DelayStreamConfig,
+  _config: DelayStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: ActivityPauseDependencies | undefined,
+  _dependencies: ActivityPauseDependencies | undefined
 ): Promise<ActivityPause> {
   void context;
   void environment;
@@ -42,10 +47,16 @@ export async function makeActivityPause(
   };
   environment.registerConfigListener({
     verifyConfig(snapshot) {
-      try { parse(snapshot); return undefined; }
-      catch (error) { return error instanceof Error ? error : new Error(String(error)); }
+      try {
+        parse(snapshot);
+        return undefined;
+      } catch (error) {
+        return error instanceof Error ? error : new Error(String(error));
+      }
     },
-    applyConfig(snapshot) { result.delayMs = parse(snapshot); }
+    applyConfig(snapshot) {
+      result.delayMs = parse(snapshot);
+    }
   });
   return result;
 }

@@ -1,10 +1,14 @@
 import type { ProcessStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream, Int64CounterVec } from "@gorundebug/tsservicelib/runtime";
 import type {
-  ProcessFunction,
-} from "@gorundebug/tsservicelib/transformation";
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream,
+  Int64CounterVec
+} from "@gorundebug/tsservicelib/runtime";
+import type { ProcessFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { OrderProcessed } from "@gorundebug/model";
 
@@ -19,7 +23,13 @@ export class CountOrderProcessed implements ProcessFunction<OrderProcessed, Orde
     this.#ordersTotal = ordersTotal;
   }
 
-  public process(context: MessageContext, _stream: Stream, value: Readonly<OrderProcessed>, out: Collector<OrderProcessed>, _errorOut: Collector<Error>): void | Promise<void> {
+  public process(
+    context: MessageContext,
+    _stream: Stream,
+    value: Readonly<OrderProcessed>,
+    out: Collector<OrderProcessed>,
+    _errorOut: Collector<Error>
+  ): void | Promise<void> {
     if (!this.#seen.has(value.eventId)) {
       if (this.#seen.size === 65536) {
         const oldest = this.#seen.values().next();
@@ -38,13 +48,16 @@ export class CountOrderProcessedDependencies {}
 
 export async function makeCountOrderProcessed(
   _context: MessageContext,
-    _config: ProcessStreamConfig,
+  _config: ProcessStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: CountOrderProcessedDependencies | undefined,
+  _dependencies: CountOrderProcessedDependencies | undefined
 ): Promise<CountOrderProcessed> {
   const counter = environment
     .metrics()
     .scope("analytics")
-    .counterVec("orders_total", "Distinct order result events observed by result (recent ID window)");
+    .counterVec(
+      "orders_total",
+      "Distinct order result events observed by result (recent ID window)"
+    );
   return new CountOrderProcessed(counter);
 }

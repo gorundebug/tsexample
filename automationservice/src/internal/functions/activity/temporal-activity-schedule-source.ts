@@ -45,7 +45,7 @@ export class TemporalActivityScheduleSourceDependencies {}
 
 export async function makeTemporalActivityScheduleSource(
   _context: MessageContext,
-    _config: TemporalEndpointConfig,
+  _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: TemporalActivityScheduleSourceDependencies | undefined
 ): Promise<TemporalActivityScheduleSource> {

@@ -17,9 +17,9 @@ await replayTemporalWorkflowHistory(
       import.meta.url.endsWith(".ts")
         ? "./internal/app/temporal-workflows.generated.ts"
         : "./internal/app/temporal-workflows.generated.js",
-      import.meta.url,
-    ),
+      import.meta.url
+    )
   ),
   history,
-  process.argv[3] ?? "servicegen-replay",
+  process.argv[3] ?? "servicegen-replay"
 );

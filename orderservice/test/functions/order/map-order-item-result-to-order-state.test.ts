@@ -14,14 +14,38 @@ void test("MapOrderItemResultToOrderState maps reserved and rejected items", asy
     states.push(value);
   });
 
-  await function_.map(new MessageContext(), new TestStream(), {
-    orderId: "order-1", itemId: "item-1", sku: "SKU-001", requestedQty: 2,
-    availableQty: 2, reserved: true, status: "CONFIRMED", unitPrice: 5, error: "",
-  }, out);
-  await function_.map(new MessageContext(), new TestStream(), {
-    orderId: "order-2", itemId: "item-2", sku: "SKU-002", requestedQty: 4,
-    availableQty: 1, reserved: false, status: "OUT_OF_STOCK", unitPrice: 7, error: "",
-  }, out);
+  await function_.map(
+    new MessageContext(),
+    new TestStream(),
+    {
+      orderId: "order-1",
+      itemId: "item-1",
+      sku: "SKU-001",
+      requestedQty: 2,
+      availableQty: 2,
+      reserved: true,
+      status: "CONFIRMED",
+      unitPrice: 5,
+      error: ""
+    },
+    out
+  );
+  await function_.map(
+    new MessageContext(),
+    new TestStream(),
+    {
+      orderId: "order-2",
+      itemId: "item-2",
+      sku: "SKU-002",
+      requestedQty: 4,
+      availableQty: 1,
+      reserved: false,
+      status: "OUT_OF_STOCK",
+      unitPrice: 7,
+      error: ""
+    },
+    out
+  );
 
   assert.equal(states.length, 2);
   const confirmed = states.at(0);

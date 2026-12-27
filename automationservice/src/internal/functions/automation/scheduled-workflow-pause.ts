@@ -1,7 +1,12 @@
 import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
+import type {
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime/graph";
 import type { DelayFunction } from "@gorundebug/tsservicelib/transformation";
 
 /** Use the official Temporal Workflow timer for a scheduled Workflow. */
@@ -26,9 +31,9 @@ export class ScheduledWorkflowPauseDependencies {}
 
 export async function makeScheduledWorkflowPause(
   context: MessageContext,
-    _config: DelayStreamConfig,
+  _config: DelayStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: ScheduledWorkflowPauseDependencies | undefined,
+  _dependencies: ScheduledWorkflowPauseDependencies | undefined
 ): Promise<ScheduledWorkflowPause> {
   void context;
   void environment;

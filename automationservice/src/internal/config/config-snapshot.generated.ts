@@ -23,11 +23,11 @@ import {
   type TemporalDataConnectorConfig,
   requireTemporalEndpointConfig,
   type TemporalEndpointConfig,
-  type TypeConfig,
+  type TypeConfig
 } from "@gorundebug/tsservicelib/runtime/config/workflow";
 
 export const ServiceIds = {
-  AUTOMATION_SERVICE: 1,
+  AUTOMATION_SERVICE: 1
 } as const;
 
 export const StreamIds = {
@@ -68,12 +68,12 @@ export const StreamIds = {
   SUBMIT_WORKFLOW_JOB: 33,
   TEMPORAL_ACTIVITY_SCHEDULE: 19,
   TEMPORAL_WORKFLOW_SCHEDULE: 22,
-  WORKFLOW_PAUSE: 38,
+  WORKFLOW_PAUSE: 38
 } as const;
 
 export const DataConnectorIds = {
   LOCAL_CRON: 1,
-  TEMPORAL: 2,
+  TEMPORAL: 2
 } as const;
 
 export const EndpointIds = {
@@ -87,7 +87,7 @@ export const EndpointIds = {
   SEQUENTIAL_ACTIVITY_B: 8,
   TEMPORAL_ACTIVITY_SCHEDULE: 9,
   TEMPORAL_WORKFLOW_SCHEDULE: 10,
-  WORKFLOW_JOB: 11,
+  WORKFLOW_JOB: 11
 } as const;
 
 export interface NamedConfig {
@@ -172,76 +172,168 @@ function required<T>(value: T | undefined, description: string): T {
 function namedConfig(runtime: RuntimeConfig): NamedConfig {
   return {
     services: {
-      automationService: required(runtime.serviceById(ServiceIds.AUTOMATION_SERVICE), "Automation Service"),
+      automationService: required(
+        runtime.serviceById(ServiceIds.AUTOMATION_SERVICE),
+        "Automation Service"
+      )
     },
     streams: {
       activityPause: requireDelayStreamConfig(runtime.streamById(StreamIds.ACTIVITY_PAUSE)),
-      callFanOutActivityA: requireSinkStreamConfig(runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_A)),
-      callFanOutActivityB: requireSinkStreamConfig(runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_B)),
-      callFanOutActivityC: requireSinkStreamConfig(runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_C)),
-      callSequentialActivityA: requireSinkStreamConfig(runtime.streamById(StreamIds.CALL_SEQUENTIAL_ACTIVITY_A)),
-      callSequentialActivityB: requireSinkStreamConfig(runtime.streamById(StreamIds.CALL_SEQUENTIAL_ACTIVITY_B)),
-      consumeActivityJob: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_ACTIVITY_JOB)),
-      consumeFanOutActivityA: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_A)),
-      consumeFanOutActivityB: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_B)),
-      consumeFanOutActivityC: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_C)),
-      consumeFanOutWorkflowJob: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_FAN_OUT_WORKFLOW_JOB)),
-      consumeSequentialActivityA: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_SEQUENTIAL_ACTIVITY_A)),
-      consumeSequentialActivityB: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_SEQUENTIAL_ACTIVITY_B)),
-      consumeWorkflowJob: requireInputStreamConfig(runtime.streamById(StreamIds.CONSUME_WORKFLOW_JOB)),
+      callFanOutActivityA: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_A)
+      ),
+      callFanOutActivityB: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_B)
+      ),
+      callFanOutActivityC: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.CALL_FAN_OUT_ACTIVITY_C)
+      ),
+      callSequentialActivityA: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.CALL_SEQUENTIAL_ACTIVITY_A)
+      ),
+      callSequentialActivityB: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.CALL_SEQUENTIAL_ACTIVITY_B)
+      ),
+      consumeActivityJob: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_ACTIVITY_JOB)
+      ),
+      consumeFanOutActivityA: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_A)
+      ),
+      consumeFanOutActivityB: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_B)
+      ),
+      consumeFanOutActivityC: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_FAN_OUT_ACTIVITY_C)
+      ),
+      consumeFanOutWorkflowJob: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_FAN_OUT_WORKFLOW_JOB)
+      ),
+      consumeSequentialActivityA: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_SEQUENTIAL_ACTIVITY_A)
+      ),
+      consumeSequentialActivityB: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_SEQUENTIAL_ACTIVITY_B)
+      ),
+      consumeWorkflowJob: requireInputStreamConfig(
+        runtime.streamById(StreamIds.CONSUME_WORKFLOW_JOB)
+      ),
       localSchedule: requireInputStreamConfig(runtime.streamById(StreamIds.LOCAL_SCHEDULE)),
-      observeActivityResult: requireMapStreamConfig(runtime.streamById(StreamIds.OBSERVE_ACTIVITY_RESULT)),
-      observeFanOutActivityB: requireMapStreamConfig(runtime.streamById(StreamIds.OBSERVE_FAN_OUT_ACTIVITY_B)),
-      observeFanOutActivityC: requireMapStreamConfig(runtime.streamById(StreamIds.OBSERVE_FAN_OUT_ACTIVITY_C)),
-      observeWorkflowResult: requireMapStreamConfig(runtime.streamById(StreamIds.OBSERVE_WORKFLOW_RESULT)),
-      processActivityJob: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_ACTIVITY_JOB)),
-      processFanOutActivityA: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_A)),
-      processFanOutActivityB: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_B)),
-      processFanOutActivityC: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_C)),
-      processScheduledActivity: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_SCHEDULED_ACTIVITY)),
-      processScheduledWorkflow: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_SCHEDULED_WORKFLOW)),
-      processSequentialActivityA: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_SEQUENTIAL_ACTIVITY_A)),
-      processSequentialActivityB: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_SEQUENTIAL_ACTIVITY_B)),
-      processWorkflowJob: requireMapStreamConfig(runtime.streamById(StreamIds.PROCESS_WORKFLOW_JOB)),
-      scheduledActivityPause: requireDelayStreamConfig(runtime.streamById(StreamIds.SCHEDULED_ACTIVITY_PAUSE)),
-      scheduledWorkflowPause: requireDelayStreamConfig(runtime.streamById(StreamIds.SCHEDULED_WORKFLOW_PAUSE)),
-      splitActivityAResult: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_ACTIVITY_A_RESULT)),
-      splitOnDemandJobs: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_ON_DEMAND_JOBS)),
+      observeActivityResult: requireMapStreamConfig(
+        runtime.streamById(StreamIds.OBSERVE_ACTIVITY_RESULT)
+      ),
+      observeFanOutActivityB: requireMapStreamConfig(
+        runtime.streamById(StreamIds.OBSERVE_FAN_OUT_ACTIVITY_B)
+      ),
+      observeFanOutActivityC: requireMapStreamConfig(
+        runtime.streamById(StreamIds.OBSERVE_FAN_OUT_ACTIVITY_C)
+      ),
+      observeWorkflowResult: requireMapStreamConfig(
+        runtime.streamById(StreamIds.OBSERVE_WORKFLOW_RESULT)
+      ),
+      processActivityJob: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_ACTIVITY_JOB)
+      ),
+      processFanOutActivityA: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_A)
+      ),
+      processFanOutActivityB: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_B)
+      ),
+      processFanOutActivityC: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_FAN_OUT_ACTIVITY_C)
+      ),
+      processScheduledActivity: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_SCHEDULED_ACTIVITY)
+      ),
+      processScheduledWorkflow: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_SCHEDULED_WORKFLOW)
+      ),
+      processSequentialActivityA: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_SEQUENTIAL_ACTIVITY_A)
+      ),
+      processSequentialActivityB: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_SEQUENTIAL_ACTIVITY_B)
+      ),
+      processWorkflowJob: requireMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_WORKFLOW_JOB)
+      ),
+      scheduledActivityPause: requireDelayStreamConfig(
+        runtime.streamById(StreamIds.SCHEDULED_ACTIVITY_PAUSE)
+      ),
+      scheduledWorkflowPause: requireDelayStreamConfig(
+        runtime.streamById(StreamIds.SCHEDULED_WORKFLOW_PAUSE)
+      ),
+      splitActivityAResult: requireSplitStreamConfig(
+        runtime.streamById(StreamIds.SPLIT_ACTIVITY_A_RESULT)
+      ),
+      splitOnDemandJobs: requireSplitStreamConfig(
+        runtime.streamById(StreamIds.SPLIT_ON_DEMAND_JOBS)
+      ),
       submitActivityJob: requireSinkStreamConfig(runtime.streamById(StreamIds.SUBMIT_ACTIVITY_JOB)),
-      submitFanOutWorkflowJob: requireSinkStreamConfig(runtime.streamById(StreamIds.SUBMIT_FAN_OUT_WORKFLOW_JOB)),
+      submitFanOutWorkflowJob: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.SUBMIT_FAN_OUT_WORKFLOW_JOB)
+      ),
       submitWorkflowJob: requireSinkStreamConfig(runtime.streamById(StreamIds.SUBMIT_WORKFLOW_JOB)),
-      temporalActivitySchedule: requireInputStreamConfig(runtime.streamById(StreamIds.TEMPORAL_ACTIVITY_SCHEDULE)),
-      temporalWorkflowSchedule: requireInputStreamConfig(runtime.streamById(StreamIds.TEMPORAL_WORKFLOW_SCHEDULE)),
-      workflowPause: requireDelayStreamConfig(runtime.streamById(StreamIds.WORKFLOW_PAUSE)),
+      temporalActivitySchedule: requireInputStreamConfig(
+        runtime.streamById(StreamIds.TEMPORAL_ACTIVITY_SCHEDULE)
+      ),
+      temporalWorkflowSchedule: requireInputStreamConfig(
+        runtime.streamById(StreamIds.TEMPORAL_WORKFLOW_SCHEDULE)
+      ),
+      workflowPause: requireDelayStreamConfig(runtime.streamById(StreamIds.WORKFLOW_PAUSE))
     },
     dataConnectors: {
-      localCron: requireCronDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.LOCAL_CRON)),
-      temporal: requireTemporalDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.TEMPORAL)),
+      localCron: requireCronDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.LOCAL_CRON)
+      ),
+      temporal: requireTemporalDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.TEMPORAL)
+      )
     },
     endpoints: {
       activityJob: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.ACTIVITY_JOB)),
-      fanOutActivityA: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_A)),
-      fanOutActivityB: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_B)),
-      fanOutActivityC: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_C)),
-      fanOutWorkflowJob: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.FAN_OUT_WORKFLOW_JOB)),
+      fanOutActivityA: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_A)
+      ),
+      fanOutActivityB: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_B)
+      ),
+      fanOutActivityC: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.FAN_OUT_ACTIVITY_C)
+      ),
+      fanOutWorkflowJob: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.FAN_OUT_WORKFLOW_JOB)
+      ),
       localSchedule: requireCronEndpointConfig(runtime.endpointById(EndpointIds.LOCAL_SCHEDULE)),
-      sequentialActivityA: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.SEQUENTIAL_ACTIVITY_A)),
-      sequentialActivityB: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.SEQUENTIAL_ACTIVITY_B)),
-      temporalActivitySchedule: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.TEMPORAL_ACTIVITY_SCHEDULE)),
-      temporalWorkflowSchedule: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE)),
-      workflowJob: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.WORKFLOW_JOB)),
+      sequentialActivityA: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.SEQUENTIAL_ACTIVITY_A)
+      ),
+      sequentialActivityB: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.SEQUENTIAL_ACTIVITY_B)
+      ),
+      temporalActivitySchedule: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.TEMPORAL_ACTIVITY_SCHEDULE)
+      ),
+      temporalWorkflowSchedule: requireTemporalEndpointConfig(
+        runtime.endpointById(EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE)
+      ),
+      workflowJob: requireTemporalEndpointConfig(runtime.endpointById(EndpointIds.WORKFLOW_JOB))
     },
     pools: {
-      defaultPool: required(runtime.poolByName("Default Pool"), "Default Pool"),
+      defaultPool: required(runtime.poolByName("Default Pool"), "Default Pool")
     },
     modules: {
-      inventoryServiceApi: required(runtime.moduleByName("inventory_service_api"), "inventory_service_api"),
+      inventoryServiceApi: required(
+        runtime.moduleByName("inventory_service_api"),
+        "inventory_service_api"
+      ),
       model: required(runtime.moduleByName("model"), "model"),
-      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api"),
+      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api")
     },
     types: {
-      automationJob: required(runtime.typeByName("AutomationJob"), "AutomationJob"),
-    },
+      automationJob: required(runtime.typeByName("AutomationJob"), "AutomationJob")
+    }
   };
 }
 

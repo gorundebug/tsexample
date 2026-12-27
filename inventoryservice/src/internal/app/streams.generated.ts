@@ -2,11 +2,26 @@
 
 import type { RuntimeEnvironment } from "@gorundebug/tsservicelib/runtime/graph";
 import {
-  makeCaseStream, makeDelayStream, makeFilterStream, makeFlatMapIterableStream,
-  makeFlatMapStream, makeInputStream, makeJoinStream, makeKeyByStream,
-  makeLinkStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
-  makeMultiJoinStream, makeProcessStream, makeQueryStream, makeSinkStream,
-  makeSinkStreamWithResult, makeSplitStream, makeSubStream, makeWhenStream,
+  makeCaseStream,
+  makeDelayStream,
+  makeFilterStream,
+  makeFlatMapIterableStream,
+  makeFlatMapStream,
+  makeInputStream,
+  makeJoinStream,
+  makeKeyByStream,
+  makeLinkStream,
+  makeMapStream,
+  makeMergeStream,
+  makeMultiJoinLink,
+  makeMultiJoinStream,
+  makeProcessStream,
+  makeQueryStream,
+  makeSinkStream,
+  makeSinkStreamWithResult,
+  makeSplitStream,
+  makeSubStream,
+  makeWhenStream
 } from "@gorundebug/tsservicelib/operators";
 
 import type { InventoryFailure } from "../types/index.generated.js";
@@ -21,34 +36,46 @@ export class ServiceStreams {
   public mapInventoryItemError!: ReturnType<typeof initMapInventoryItemErrorStream>;
   public mergeInventoryResult!: ReturnType<typeof initMergeInventoryResultStream>;
 
-  public initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): void {
+  public initStreams(
+    config: ConfigSnapshot,
+    environment: RuntimeEnvironment,
+    functions: ServiceFunctions
+  ): void {
     const initializedProcessInventoryItem = initProcessInventoryItemStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.processInventoryItem = initializedProcessInventoryItem;
     const initializedGetInventoryItemData = initGetInventoryItemDataStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.processInventoryItem,
       undefined,
-      [],
+      []
     );
     this.getInventoryItemData = initializedGetInventoryItemData.stream;
     this.getInventoryItemError = initializedGetInventoryItemData.errorStream;
     const initializedMapInventoryItemError = initMapInventoryItemErrorStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.getInventoryItemError,
       undefined,
-      [],
+      []
     );
     this.mapInventoryItemError = initializedMapInventoryItemError;
     const initializedMergeInventoryResult = initMergeInventoryResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [this.getInventoryItemData, this.mapInventoryItemError],
+      [this.getInventoryItemData, this.mapInventoryItemError]
     );
     this.mergeInventoryResult = initializedMergeInventoryResult;
   }
@@ -58,7 +85,11 @@ export class ServiceStreams {
   }
 }
 
-export function initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): ServiceStreams {
+export function initStreams(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions
+): ServiceStreams {
   const streams = new ServiceStreams();
   streams.initStreams(config, environment, functions);
   streams.build();
@@ -70,9 +101,12 @@ export function initProcessInventoryItemStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<OrderItem, OrderItemResult, Error>(config.named.streams.processInventoryItem, environment);
+  const stream = makeInputStream<OrderItem, OrderItemResult, Error>(
+    config.named.streams.processInventoryItem,
+    environment
+  );
   return stream;
 }
 export function initGetInventoryItemDataStream(
@@ -81,9 +115,13 @@ export function initGetInventoryItemDataStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeProcessStream<OrderItem, OrderItemResult, InventoryFailure>(config.named.streams.getInventoryItemData, source as never, functions.getInventoryItemData);
+  const stream = makeProcessStream<OrderItem, OrderItemResult, InventoryFailure>(
+    config.named.streams.getInventoryItemData,
+    source as never,
+    functions.getInventoryItemData
+  );
   return { stream, errorStream: stream.errorStream() };
 }
 export function initMapInventoryItemErrorStream(
@@ -92,9 +130,13 @@ export function initMapInventoryItemErrorStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<InventoryFailure, OrderItemResult>(config.named.streams.mapInventoryItemError, source as never, functions.mapInventoryItemError);
+  const stream = makeMapStream<InventoryFailure, OrderItemResult>(
+    config.named.streams.mapInventoryItemError,
+    source as never,
+    functions.mapInventoryItemError
+  );
   return stream;
 }
 export function initMergeInventoryResultStream(
@@ -103,8 +145,12 @@ export function initMergeInventoryResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMergeStream<OrderItemResult>(config.named.streams.mergeInventoryResult, sources[0] as never, sources[1] as never);
+  const stream = makeMergeStream<OrderItemResult>(
+    config.named.streams.mergeInventoryResult,
+    sources[0] as never,
+    sources[1] as never
+  );
   return stream;
 }

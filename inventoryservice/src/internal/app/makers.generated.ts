@@ -8,12 +8,12 @@ import {
   makeGetInventoryItemData,
   GetInventoryItemDataDependencies,
   makeGetInventoryItemError,
-  GetInventoryItemErrorDependencies,
+  GetInventoryItemErrorDependencies
 } from "../functions/index.generated.js";
 import type {
   ProcessOrderItemSource,
   GetInventoryItemData,
-  GetInventoryItemError,
+  GetInventoryItemError
 } from "../functions/index.generated.js";
 
 import type * as RuntimeConfig from "@gorundebug/tsservicelib/runtime/config/workflow";
@@ -21,7 +21,9 @@ import type * as RuntimeConfig from "@gorundebug/tsservicelib/runtime/config/wor
 // A generated default injects no dependencies. When a maker declares any, only
 // application wiring can supply them, so the default refuses instead of building
 // a silently incomplete function. An unconstructible declaration counts as one.
-function declaresDependencies(declaration: abstract new (...parameters: never[]) => object): boolean {
+function declaresDependencies(
+  declaration: abstract new (...parameters: never[]) => object
+): boolean {
   try {
     return Object.keys(new (declaration as new () => object)()).length !== 0;
   } catch {
@@ -30,36 +32,55 @@ function declaresDependencies(declaration: abstract new (...parameters: never[])
 }
 
 export class ServiceMakers {
-  public getInventoryItemData: (context: MessageContext, config: RuntimeConfig.ProcessStreamConfig, environment: ServiceEnvironment) => Promise<GetInventoryItemData> = (context, config, environment) =>
+  public getInventoryItemData: (
+    context: MessageContext,
+    config: RuntimeConfig.ProcessStreamConfig,
+    environment: ServiceEnvironment
+  ) => Promise<GetInventoryItemData> = (context, config, environment) =>
     declaresDependencies(GetInventoryItemDataDependencies)
       ? Promise.reject(
           new Error(
-            "getInventoryItemData uses the generated default, but GetInventoryItemDataDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
+            "getInventoryItemData uses the generated default, but GetInventoryItemDataDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields"
+          )
         )
       : makeGetInventoryItemData(context, config, environment, undefined);
-  public mapInventoryItemError: (context: MessageContext, config: RuntimeConfig.MapStreamConfig, environment: ServiceEnvironment) => Promise<GetInventoryItemError> = (context, config, environment) =>
+  public mapInventoryItemError: (
+    context: MessageContext,
+    config: RuntimeConfig.MapStreamConfig,
+    environment: ServiceEnvironment
+  ) => Promise<GetInventoryItemError> = (context, config, environment) =>
     declaresDependencies(GetInventoryItemErrorDependencies)
       ? Promise.reject(
           new Error(
-            "mapInventoryItemError uses the generated default, but GetInventoryItemErrorDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
+            "mapInventoryItemError uses the generated default, but GetInventoryItemErrorDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields"
+          )
         )
       : makeGetInventoryItemError(context, config, environment, undefined);
-  public processInventoryItem: (context: MessageContext, config: RuntimeConfig.GrpcEndpointConfig, environment: ServiceEnvironment) => Promise<ProcessOrderItemSource> = (context, config, environment) =>
+  public processInventoryItem: (
+    context: MessageContext,
+    config: RuntimeConfig.GrpcEndpointConfig,
+    environment: ServiceEnvironment
+  ) => Promise<ProcessOrderItemSource> = (context, config, environment) =>
     declaresDependencies(ProcessOrderItemSourceDependencies)
       ? Promise.reject(
           new Error(
-            "processInventoryItem uses the generated default, but ProcessOrderItemSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields",
-          ),
+            "processInventoryItem uses the generated default, but ProcessOrderItemSourceDependencies declares fields that only application wiring can supply: install this maker, or remove the declared fields"
+          )
         )
       : makeProcessOrderItemSource(context, config, environment, undefined);
 
-  public static async initMakers(context: MessageContext, customize: (context: MessageContext) => void | Promise<void>): Promise<void> {
+  public static async initMakers(
+    context: MessageContext,
+    customize: (context: MessageContext) => void | Promise<void>
+  ): Promise<void> {
     await customize(context);
   }
 }
 
 export type WorkflowServiceMakers = ServiceMakers;
-export function defaultMakers(): ServiceMakers { return new ServiceMakers(); }
-export function defaultWorkflowMakers(): WorkflowServiceMakers { return new ServiceMakers(); }
+export function defaultMakers(): ServiceMakers {
+  return new ServiceMakers();
+}
+export function defaultWorkflowMakers(): WorkflowServiceMakers {
+  return new ServiceMakers();
+}

@@ -28,7 +28,7 @@ import {
   type SplitStreamConfigDocument,
   type SubStreamConfigDocument,
   type TypeConfigDocument,
-  type WhenStreamConfigDocument,
+  type WhenStreamConfigDocument
 } from "@gorundebug/tsservicelib/runtime/config";
 
 import { ConfigSnapshot } from "./config-snapshot.generated.js";
@@ -38,815 +38,821 @@ export {
   EndpointIds,
   ServiceIds,
   StreamIds,
-  type NamedConfig,
+  type NamedConfig
 } from "./config-snapshot.generated.js";
 
 interface DefaultConfig {
   readonly services: {
-    readonly "analyticsService": ServiceConfigDocument;
+    readonly analyticsService: ServiceConfigDocument;
   };
   readonly streams: {
-    readonly "advanceCycleAnalytics": MapStreamConfigDocument;
-    readonly "analyticsOrders": InputStreamConfigDocument;
-    readonly "analyticsPayments": InputStreamConfigDocument;
-    readonly "analyticsSchedule": InputStreamConfigDocument;
-    readonly "analyticsShipments": InputStreamConfigDocument;
-    readonly "analyzeAnalyticsSubstream": SubStreamConfigDocument;
-    readonly "buildSubstreamAnalyticsResult": MapStreamConfigDocument;
-    readonly "completeCycleAnalytics": FilterStreamConfigDocument;
-    readonly "consumeOrderProcessed": InputStreamConfigDocument;
-    readonly "continueCycleAnalytics": FilterStreamConfigDocument;
-    readonly "countOrderProcessed": ProcessStreamConfigDocument;
-    readonly "cycleAnalyticsInput": InputStreamConfigDocument;
-    readonly "cycleAnalyticsLink": CycleLinkStreamConfigDocument;
-    readonly "highValueAnalytics": WhenStreamConfigDocument;
-    readonly "invokeAnalyticsSubstream": MapStreamConfigDocument;
-    readonly "joinOrderPaymentAnalytics": JoinStreamConfigDocument;
-    readonly "keyOrdersForJoin": KeyByStreamConfigDocument;
-    readonly "keyOrdersForMultiJoin": KeyByStreamConfigDocument;
-    readonly "keyPaymentsForJoin": KeyByStreamConfigDocument;
-    readonly "keyPaymentsForMultiJoin": KeyByStreamConfigDocument;
-    readonly "keyShipmentsForMultiJoin": KeyByStreamConfigDocument;
-    readonly "mergeCycleAnalytics": MergeStreamConfigDocument;
-    readonly "multiJoinAnalyticsEvents": MultiJoinStreamConfigDocument;
-    readonly "routeAnalyticsResult": CaseStreamConfigDocument;
-    readonly "splitAnalyticsOrders": SplitStreamConfigDocument;
-    readonly "splitAnalyticsPayments": SplitStreamConfigDocument;
-    readonly "splitCycleAnalytics": SplitStreamConfigDocument;
-    readonly "standardAnalytics": WhenStreamConfigDocument;
-    readonly "substreamAnalyticsInput": InputStreamConfigDocument;
-    readonly "writeCycleAnalytics": SinkStreamConfigDocument;
-    readonly "writeHighValueAnalytics": SinkStreamConfigDocument;
-    readonly "writeJoinedAnalytics": SinkStreamConfigDocument;
-    readonly "writeStandardAnalytics": SinkStreamConfigDocument;
-    readonly "writeSubstreamAnalytics": SinkStreamConfigDocument;
+    readonly advanceCycleAnalytics: MapStreamConfigDocument;
+    readonly analyticsOrders: InputStreamConfigDocument;
+    readonly analyticsPayments: InputStreamConfigDocument;
+    readonly analyticsSchedule: InputStreamConfigDocument;
+    readonly analyticsShipments: InputStreamConfigDocument;
+    readonly analyzeAnalyticsSubstream: SubStreamConfigDocument;
+    readonly buildSubstreamAnalyticsResult: MapStreamConfigDocument;
+    readonly completeCycleAnalytics: FilterStreamConfigDocument;
+    readonly consumeOrderProcessed: InputStreamConfigDocument;
+    readonly continueCycleAnalytics: FilterStreamConfigDocument;
+    readonly countOrderProcessed: ProcessStreamConfigDocument;
+    readonly cycleAnalyticsInput: InputStreamConfigDocument;
+    readonly cycleAnalyticsLink: CycleLinkStreamConfigDocument;
+    readonly highValueAnalytics: WhenStreamConfigDocument;
+    readonly invokeAnalyticsSubstream: MapStreamConfigDocument;
+    readonly joinOrderPaymentAnalytics: JoinStreamConfigDocument;
+    readonly keyOrdersForJoin: KeyByStreamConfigDocument;
+    readonly keyOrdersForMultiJoin: KeyByStreamConfigDocument;
+    readonly keyPaymentsForJoin: KeyByStreamConfigDocument;
+    readonly keyPaymentsForMultiJoin: KeyByStreamConfigDocument;
+    readonly keyShipmentsForMultiJoin: KeyByStreamConfigDocument;
+    readonly mergeCycleAnalytics: MergeStreamConfigDocument;
+    readonly multiJoinAnalyticsEvents: MultiJoinStreamConfigDocument;
+    readonly routeAnalyticsResult: CaseStreamConfigDocument;
+    readonly splitAnalyticsOrders: SplitStreamConfigDocument;
+    readonly splitAnalyticsPayments: SplitStreamConfigDocument;
+    readonly splitCycleAnalytics: SplitStreamConfigDocument;
+    readonly standardAnalytics: WhenStreamConfigDocument;
+    readonly substreamAnalyticsInput: InputStreamConfigDocument;
+    readonly writeCycleAnalytics: SinkStreamConfigDocument;
+    readonly writeHighValueAnalytics: SinkStreamConfigDocument;
+    readonly writeJoinedAnalytics: SinkStreamConfigDocument;
+    readonly writeStandardAnalytics: SinkStreamConfigDocument;
+    readonly writeSubstreamAnalytics: SinkStreamConfigDocument;
   };
   readonly dataConnectors: {
-    readonly "analyticsFunctions": CustomDataConnectorConfigDocument;
-    readonly "localCron": CronDataConnectorConfigDocument;
-    readonly "orderEvents": KafkaDataConnectorConfigDocument;
+    readonly analyticsFunctions: CustomDataConnectorConfigDocument;
+    readonly localCron: CronDataConnectorConfigDocument;
+    readonly orderEvents: KafkaDataConnectorConfigDocument;
   };
   readonly endpoints: {
-    readonly "analyticsOrders": CustomEndpointConfigDocument;
-    readonly "analyticsPayments": CustomEndpointConfigDocument;
-    readonly "analyticsSchedule": CronEndpointConfigDocument;
-    readonly "analyticsShipments": CustomEndpointConfigDocument;
-    readonly "cycleAnalyticsInput": CustomEndpointConfigDocument;
-    readonly "cycleAnalyticsResult": CustomEndpointConfigDocument;
-    readonly "highValueAnalytics": CustomEndpointConfigDocument;
-    readonly "joinedAnalytics": CustomEndpointConfigDocument;
-    readonly "orderProcessed": KafkaEndpointConfigDocument;
-    readonly "standardAnalytics": CustomEndpointConfigDocument;
-    readonly "substreamAnalyticsInput": CustomEndpointConfigDocument;
-    readonly "substreamAnalyticsResult": CustomEndpointConfigDocument;
+    readonly analyticsOrders: CustomEndpointConfigDocument;
+    readonly analyticsPayments: CustomEndpointConfigDocument;
+    readonly analyticsSchedule: CronEndpointConfigDocument;
+    readonly analyticsShipments: CustomEndpointConfigDocument;
+    readonly cycleAnalyticsInput: CustomEndpointConfigDocument;
+    readonly cycleAnalyticsResult: CustomEndpointConfigDocument;
+    readonly highValueAnalytics: CustomEndpointConfigDocument;
+    readonly joinedAnalytics: CustomEndpointConfigDocument;
+    readonly orderProcessed: KafkaEndpointConfigDocument;
+    readonly standardAnalytics: CustomEndpointConfigDocument;
+    readonly substreamAnalyticsInput: CustomEndpointConfigDocument;
+    readonly substreamAnalyticsResult: CustomEndpointConfigDocument;
   };
-  readonly pools: {
-  };
-  readonly links: {
-  };
+  readonly pools: {};
+  readonly links: {};
   readonly modules: {
-    readonly "inventoryServiceApi": ModuleConfigDocument;
-    readonly "model": ModuleConfigDocument;
-    readonly "orderServiceApi": ModuleConfigDocument;
+    readonly inventoryServiceApi: ModuleConfigDocument;
+    readonly model: ModuleConfigDocument;
+    readonly orderServiceApi: ModuleConfigDocument;
   };
   readonly types: {
-    readonly "analyticsEvent": TypeConfigDocument;
-    readonly "analyticsKey": TypeConfigDocument;
-    readonly "analyticsResult": TypeConfigDocument;
-    readonly "automationJob": TypeConfigDocument;
-    readonly "orderProcessed": TypeConfigDocument;
+    readonly analyticsEvent: TypeConfigDocument;
+    readonly analyticsKey: TypeConfigDocument;
+    readonly analyticsResult: TypeConfigDocument;
+    readonly automationJob: TypeConfigDocument;
+    readonly orderProcessed: TypeConfigDocument;
   };
 }
 
 const DEFAULT_CONFIG = {
-  "services": {
-    "analyticsService": {
-      "color": "#05ABF7",
-      "defaultCallSemantics": 2,
-      "defaultGrpcTimeout": 0,
-      "environment": "",
-      "golangVersion": "1.26.4",
-      "grpcHost": "0.0.0.0",
-      "grpcPort": 9203,
-      "httpHost": "0.0.0.0",
-      "httpPort": 9093,
-      "id": 1,
-      "metricsHandler": "metrics",
-      "startupHandler": "health/startup",
-      "readinessHandler": "health/ready",
-      "livenessHandler": "health/live",
-      "kubernetesWorkloadType": "Deployment",
-      "modulePath": "github.com/gorundebug/tsexample-analyticsservice",
-      "name": "Analytics Service",
-      "shutdownTimeout": 30000,
-      "statusHandler": "status"
+  services: {
+    analyticsService: {
+      color: "#05ABF7",
+      defaultCallSemantics: 2,
+      defaultGrpcTimeout: 0,
+      environment: "",
+      golangVersion: "1.26.4",
+      grpcHost: "0.0.0.0",
+      grpcPort: 9203,
+      httpHost: "0.0.0.0",
+      httpPort: 9093,
+      id: 1,
+      metricsHandler: "metrics",
+      startupHandler: "health/startup",
+      readinessHandler: "health/ready",
+      livenessHandler: "health/live",
+      kubernetesWorkloadType: "Deployment",
+      modulePath: "github.com/gorundebug/tsexample-analyticsservice",
+      name: "Analytics Service",
+      shutdownTimeout: 30000,
+      statusHandler: "status"
     }
   },
-  "streams": {
-    "advanceCycleAnalytics": {
-      "functionDescription": "Increment the cycle counter while preserving the analytics event identity.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "AdvanceCycleAnalytics",
-      "functionPackage": "cycleanalytics",
-      "id": 9,
-      "idService": 1,
-      "idSource": 14,
-      "name": "Advance Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 2,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1502,
-      "yPos": -1648
+  streams: {
+    advanceCycleAnalytics: {
+      functionDescription:
+        "Increment the cycle counter while preserving the analytics event identity.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "AdvanceCycleAnalytics",
+      functionPackage: "cycleanalytics",
+      id: 9,
+      idService: 1,
+      idSource: 14,
+      name: "Advance Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 2,
+      valueType: "AnalyticsEvent",
+      xPos: -1502,
+      yPos: -1648
     },
-    "analyticsOrders": {
-      "id": 4,
-      "idEndpoint": 1,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Analytics Orders",
-      "pipeline": "analyticsSources",
-      "type": 1,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1739,
-      "yPos": -1133
+    analyticsOrders: {
+      id: 4,
+      idEndpoint: 1,
+      idService: 1,
+      idSource: 0,
+      name: "Analytics Orders",
+      pipeline: "analyticsSources",
+      type: 1,
+      valueType: "AnalyticsEvent",
+      xPos: -1739,
+      yPos: -1133
     },
-    "analyticsPayments": {
-      "id": 5,
-      "idEndpoint": 2,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Analytics Payments",
-      "pipeline": "analyticsSources",
-      "type": 1,
-      "valueType": "AnalyticsEvent",
-      "xPos": -2307,
-      "yPos": -767
+    analyticsPayments: {
+      id: 5,
+      idEndpoint: 2,
+      idService: 1,
+      idSource: 0,
+      name: "Analytics Payments",
+      pipeline: "analyticsSources",
+      type: 1,
+      valueType: "AnalyticsEvent",
+      xPos: -2307,
+      yPos: -767
     },
-    "analyticsSchedule": {
-      "id": 3,
-      "idEndpoint": 11,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Analytics Schedule",
-      "pipeline": "analyticsSchedule",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -1905,
-      "yPos": -497
+    analyticsSchedule: {
+      id: 3,
+      idEndpoint: 11,
+      idService: 1,
+      idSource: 0,
+      name: "Analytics Schedule",
+      pipeline: "analyticsSchedule",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -1905,
+      yPos: -497
     },
-    "analyticsShipments": {
-      "id": 6,
-      "idEndpoint": 3,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Analytics Shipments",
-      "pipeline": "analyticsSources",
-      "type": 1,
-      "valueType": "AnalyticsEvent",
-      "xPos": 12,
-      "yPos": -1308
+    analyticsShipments: {
+      id: 6,
+      idEndpoint: 3,
+      idService: 1,
+      idSource: 0,
+      name: "Analytics Shipments",
+      pipeline: "analyticsSources",
+      type: 1,
+      valueType: "AnalyticsEvent",
+      xPos: 12,
+      yPos: -1308
     },
-    "analyzeAnalyticsSubstream": {
-      "id": 33,
-      "idService": 1,
-      "idSource": 34,
-      "name": "Analyze Analytics Substream",
-      "pipeline": "substreamAnalytics",
-      "type": 18,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1740,
-      "yPos": -2860
+    analyzeAnalyticsSubstream: {
+      id: 33,
+      idService: 1,
+      idSource: 34,
+      name: "Analyze Analytics Substream",
+      pipeline: "substreamAnalytics",
+      type: 18,
+      valueType: "AnalyticsEvent",
+      xPos: -1740,
+      yPos: -2860
     },
-    "buildSubstreamAnalyticsResult": {
-      "functionDescription": "Transform one callable SubStream input into its analytics result.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "BuildSubstreamAnalyticsResult",
-      "functionPackage": "substreamanalytics",
-      "id": 34,
-      "idService": 1,
-      "idSource": 33,
-      "name": "Build Substream Analytics Result",
-      "pipeline": "substreamAnalytics",
-      "type": 2,
-      "valueType": "AnalyticsResult",
-      "xPos": -1110,
-      "yPos": -2860
+    buildSubstreamAnalyticsResult: {
+      functionDescription: "Transform one callable SubStream input into its analytics result.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "BuildSubstreamAnalyticsResult",
+      functionPackage: "substreamanalytics",
+      id: 34,
+      idService: 1,
+      idSource: 33,
+      name: "Build Substream Analytics Result",
+      pipeline: "substreamAnalytics",
+      type: 2,
+      valueType: "AnalyticsResult",
+      xPos: -1110,
+      yPos: -2860
     },
-    "completeCycleAnalytics": {
-      "functionDescription": "Keep the terminal analytics event once its cycle counter reaches three.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "CompleteCycleAnalytics",
-      "functionPackage": "cycleanalytics",
-      "id": 10,
-      "idService": 1,
-      "idSource": 15,
-      "name": "Complete Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 3,
-      "xPos": -529,
-      "yPos": -1718
+    completeCycleAnalytics: {
+      functionDescription:
+        "Keep the terminal analytics event once its cycle counter reaches three.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "CompleteCycleAnalytics",
+      functionPackage: "cycleanalytics",
+      id: 10,
+      idService: 1,
+      idSource: 15,
+      name: "Complete Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 3,
+      xPos: -529,
+      yPos: -1718
     },
-    "consumeOrderProcessed": {
-      "id": 1,
-      "idEndpoint": 12,
-      "idService": 1,
-      "idSource": 2,
-      "name": "Consume Order Processed",
-      "pipeline": "analytics",
-      "type": 1,
-      "valueType": "OrderProcessed",
-      "xPos": -1453,
-      "yPos": -510
+    consumeOrderProcessed: {
+      id: 1,
+      idEndpoint: 12,
+      idService: 1,
+      idSource: 2,
+      name: "Consume Order Processed",
+      pipeline: "analytics",
+      type: 1,
+      valueType: "OrderProcessed",
+      xPos: -1453,
+      yPos: -510
     },
-    "continueCycleAnalytics": {
-      "functionDescription": "Keep intermediate analytics events whose cycle counter is below three.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ContinueCycleAnalytics",
-      "functionPackage": "cycleanalytics",
-      "id": 11,
-      "idService": 1,
-      "idSource": 15,
-      "name": "Continue Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 3,
-      "xPos": -879,
-      "yPos": -2196
+    continueCycleAnalytics: {
+      functionDescription: "Keep intermediate analytics events whose cycle counter is below three.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ContinueCycleAnalytics",
+      functionPackage: "cycleanalytics",
+      id: 11,
+      idService: 1,
+      idSource: 15,
+      name: "Continue Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 3,
+      xPos: -879,
+      yPos: -2196
     },
-    "countOrderProcessed": {
-      "functionDescription": "Count successful and unsuccessful order result events using the event ID to recognize redelivery, then return every event unchanged for acknowledgement.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "CountOrderProcessed",
-      "functionPackage": "analytics",
-      "id": 2,
-      "idService": 1,
-      "idSource": 1,
-      "name": "Count Order Processed",
-      "pipeline": "analytics",
-      "type": 6,
-      "visualStyle": "account",
-      "xPos": -1695,
-      "yPos": -518
+    countOrderProcessed: {
+      functionDescription:
+        "Count successful and unsuccessful order result events using the event ID to recognize redelivery, then return every event unchanged for acknowledgement.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "CountOrderProcessed",
+      functionPackage: "analytics",
+      id: 2,
+      idService: 1,
+      idSource: 1,
+      name: "Count Order Processed",
+      pipeline: "analytics",
+      type: 6,
+      visualStyle: "account",
+      xPos: -1695,
+      yPos: -518
     },
-    "cycleAnalyticsInput": {
-      "id": 12,
-      "idEndpoint": 4,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Cycle Analytics Input",
-      "pipeline": "cycleAnalytics",
-      "type": 1,
-      "valueType": "AnalyticsEvent",
-      "xPos": -2362,
-      "yPos": -1830
+    cycleAnalyticsInput: {
+      id: 12,
+      idEndpoint: 4,
+      idService: 1,
+      idSource: 0,
+      name: "Cycle Analytics Input",
+      pipeline: "cycleAnalytics",
+      type: 1,
+      valueType: "AnalyticsEvent",
+      xPos: -2362,
+      yPos: -1830
     },
-    "cycleAnalyticsLink": {
-      "id": 13,
-      "idService": 1,
-      "idSource": 11,
-      "name": "Cycle Analytics Link",
-      "pipeline": "cycleAnalytics",
-      "type": 14,
-      "xPos": -1311,
-      "yPos": -2114
+    cycleAnalyticsLink: {
+      id: 13,
+      idService: 1,
+      idSource: 11,
+      name: "Cycle Analytics Link",
+      pipeline: "cycleAnalytics",
+      type: 14,
+      xPos: -1311,
+      yPos: -2114
     },
-    "highValueAnalytics": {
-      "id": 24,
-      "idService": 1,
-      "idSource": 29,
-      "name": "High Value Analytics",
-      "pipeline": "multiJoinAnalytics",
-      "type": 17,
-      "valueType": "AnalyticsResult",
-      "xPos": 398,
-      "yPos": -1650
+    highValueAnalytics: {
+      id: 24,
+      idService: 1,
+      idSource: 29,
+      name: "High Value Analytics",
+      pipeline: "multiJoinAnalytics",
+      type: 17,
+      valueType: "AnalyticsResult",
+      xPos: 398,
+      yPos: -1650
     },
-    "invokeAnalyticsSubstream": {
-      "functionDescription": "Invoke the service-local analytics SubStream and emit its returned result.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "InvokeAnalyticsSubstream",
-      "functionPackage": "substreamanalytics",
-      "id": 17,
-      "idService": 1,
-      "idSource": 18,
-      "name": "Invoke Analytics Substream",
-      "pipeline": "invokeSubstreamAnalytics",
-      "type": 2,
-      "valueType": "AnalyticsResult",
-      "xPos": -1740,
-      "yPos": -2530
+    invokeAnalyticsSubstream: {
+      functionDescription:
+        "Invoke the service-local analytics SubStream and emit its returned result.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "InvokeAnalyticsSubstream",
+      functionPackage: "substreamanalytics",
+      id: 17,
+      idService: 1,
+      idSource: 18,
+      name: "Invoke Analytics Substream",
+      pipeline: "invokeSubstreamAnalytics",
+      type: 2,
+      valueType: "AnalyticsResult",
+      xPos: -1740,
+      yPos: -2530
     },
-    "joinOrderPaymentAnalytics": {
-      "functionDescription": "Join matching order and payment analytics events and emit their combined total.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "JoinOrderPaymentAnalytics",
-      "functionPackage": "joinanalytics",
-      "id": 20,
-      "idService": 1,
-      "idSource": 21,
-      "idSources": [
-        22
-      ],
-      "joinStorage": {
-        "hashMap": {}
+    joinOrderPaymentAnalytics: {
+      functionDescription:
+        "Join matching order and payment analytics events and emit their combined total.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "JoinOrderPaymentAnalytics",
+      functionPackage: "joinanalytics",
+      id: 20,
+      idService: 1,
+      idSource: 21,
+      idSources: [22],
+      joinStorage: {
+        hashMap: {}
       },
-      "joinType": 1,
-      "name": "Join Order Payment Analytics",
-      "pipeline": "joinAnalytics",
-      "renewTTL": true,
-      "ttl": 60000,
-      "type": 4,
-      "valueType": "AnalyticsResult",
-      "xPos": -637,
-      "yPos": -1050
+      joinType: 1,
+      name: "Join Order Payment Analytics",
+      pipeline: "joinAnalytics",
+      renewTTL: true,
+      ttl: 60000,
+      type: 4,
+      valueType: "AnalyticsResult",
+      xPos: -637,
+      yPos: -1050
     },
-    "keyOrdersForJoin": {
-      "functionDescription": "Key the order analytics event by correlation key.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "KeyOrdersForJoin",
-      "functionPackage": "joinanalytics",
-      "id": 21,
-      "idService": 1,
-      "idSource": 7,
-      "keyType": "AnalyticsKey",
-      "name": "Key Orders For Join",
-      "pipeline": "joinAnalytics",
-      "type": 9,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1258,
-      "yPos": -1007
+    keyOrdersForJoin: {
+      functionDescription: "Key the order analytics event by correlation key.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "KeyOrdersForJoin",
+      functionPackage: "joinanalytics",
+      id: 21,
+      idService: 1,
+      idSource: 7,
+      keyType: "AnalyticsKey",
+      name: "Key Orders For Join",
+      pipeline: "joinAnalytics",
+      type: 9,
+      valueType: "AnalyticsEvent",
+      xPos: -1258,
+      yPos: -1007
     },
-    "keyOrdersForMultiJoin": {
-      "functionDescription": "Key the order analytics event for the multi-way join.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "KeyOrdersForMultiJoin",
-      "functionPackage": "multijoinanalytics",
-      "id": 25,
-      "idService": 1,
-      "idSource": 7,
-      "keyType": "AnalyticsKey",
-      "name": "Key Orders For Multi Join",
-      "pipeline": "multiJoinAnalytics",
-      "type": 9,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1325,
-      "yPos": -1256
+    keyOrdersForMultiJoin: {
+      functionDescription: "Key the order analytics event for the multi-way join.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "KeyOrdersForMultiJoin",
+      functionPackage: "multijoinanalytics",
+      id: 25,
+      idService: 1,
+      idSource: 7,
+      keyType: "AnalyticsKey",
+      name: "Key Orders For Multi Join",
+      pipeline: "multiJoinAnalytics",
+      type: 9,
+      valueType: "AnalyticsEvent",
+      xPos: -1325,
+      yPos: -1256
     },
-    "keyPaymentsForJoin": {
-      "functionDescription": "Key the payment analytics event by correlation key.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "KeyPaymentsForJoin",
-      "functionPackage": "joinanalytics",
-      "id": 22,
-      "idService": 1,
-      "idSource": 8,
-      "keyType": "AnalyticsKey",
-      "name": "Key Payments For Join",
-      "pipeline": "joinAnalytics",
-      "type": 9,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1377,
-      "yPos": -723
+    keyPaymentsForJoin: {
+      functionDescription: "Key the payment analytics event by correlation key.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "KeyPaymentsForJoin",
+      functionPackage: "joinanalytics",
+      id: 22,
+      idService: 1,
+      idSource: 8,
+      keyType: "AnalyticsKey",
+      name: "Key Payments For Join",
+      pipeline: "joinAnalytics",
+      type: 9,
+      valueType: "AnalyticsEvent",
+      xPos: -1377,
+      yPos: -723
     },
-    "keyPaymentsForMultiJoin": {
-      "functionDescription": "Key the payment analytics event for the multi-way join.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "KeyPaymentsForMultiJoin",
-      "functionPackage": "multijoinanalytics",
-      "id": 26,
-      "idService": 1,
-      "idSource": 8,
-      "keyType": "AnalyticsKey",
-      "name": "Key Payments For Multi Join",
-      "pipeline": "multiJoinAnalytics",
-      "type": 9,
-      "valueType": "AnalyticsEvent",
-      "xPos": -1984,
-      "yPos": -1293
+    keyPaymentsForMultiJoin: {
+      functionDescription: "Key the payment analytics event for the multi-way join.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "KeyPaymentsForMultiJoin",
+      functionPackage: "multijoinanalytics",
+      id: 26,
+      idService: 1,
+      idSource: 8,
+      keyType: "AnalyticsKey",
+      name: "Key Payments For Multi Join",
+      pipeline: "multiJoinAnalytics",
+      type: 9,
+      valueType: "AnalyticsEvent",
+      xPos: -1984,
+      yPos: -1293
     },
-    "keyShipmentsForMultiJoin": {
-      "functionDescription": "Key the shipment analytics event for the multi-way join.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "KeyShipmentsForMultiJoin",
-      "functionPackage": "multijoinanalytics",
-      "id": 27,
-      "idService": 1,
-      "idSource": 6,
-      "keyType": "AnalyticsKey",
-      "name": "Key Shipments For Multi Join",
-      "pipeline": "multiJoinAnalytics",
-      "type": 9,
-      "valueType": "AnalyticsEvent",
-      "xPos": -365,
-      "yPos": -1315
+    keyShipmentsForMultiJoin: {
+      functionDescription: "Key the shipment analytics event for the multi-way join.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "KeyShipmentsForMultiJoin",
+      functionPackage: "multijoinanalytics",
+      id: 27,
+      idService: 1,
+      idSource: 6,
+      keyType: "AnalyticsKey",
+      name: "Key Shipments For Multi Join",
+      pipeline: "multiJoinAnalytics",
+      type: 9,
+      valueType: "AnalyticsEvent",
+      xPos: -365,
+      yPos: -1315
     },
-    "mergeCycleAnalytics": {
-      "id": 14,
-      "idService": 1,
-      "idSource": 0,
-      "idSources": [
-        12,
-        13
-      ],
-      "name": "Merge Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 10,
-      "xPos": -1830,
-      "yPos": -1827
+    mergeCycleAnalytics: {
+      id: 14,
+      idService: 1,
+      idSource: 0,
+      idSources: [12, 13],
+      name: "Merge Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 10,
+      xPos: -1830,
+      yPos: -1827
     },
-    "multiJoinAnalyticsEvents": {
-      "functionDescription": "Combine matching order, payment, and shipment analytics events.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "MultiJoinAnalyticsEvents",
-      "functionPackage": "multijoinanalytics",
-      "id": 28,
-      "idService": 1,
-      "idSource": 25,
-      "idSources": [
-        26,
-        27
-      ],
-      "joinStorage": {
-        "hashMap": {}
+    multiJoinAnalyticsEvents: {
+      functionDescription: "Combine matching order, payment, and shipment analytics events.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "MultiJoinAnalyticsEvents",
+      functionPackage: "multijoinanalytics",
+      id: 28,
+      idService: 1,
+      idSource: 25,
+      idSources: [26, 27],
+      joinStorage: {
+        hashMap: {}
       },
-      "name": "Multi Join Analytics Events",
-      "pipeline": "multiJoinAnalytics",
-      "renewTTL": true,
-      "ttl": 60000,
-      "type": 5,
-      "valueType": "AnalyticsResult",
-      "xPos": -812,
-      "yPos": -1446
+      name: "Multi Join Analytics Events",
+      pipeline: "multiJoinAnalytics",
+      renewTTL: true,
+      ttl: 60000,
+      type: 5,
+      valueType: "AnalyticsResult",
+      xPos: -812,
+      yPos: -1446
     },
-    "routeAnalyticsResult": {
-      "functionDescription": "Route high-value analytics results to the first branch and all others to the second branch.",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "RouteAnalyticsResult",
-      "functionPackage": "multijoinanalytics",
-      "id": 29,
-      "idService": 1,
-      "idSource": 28,
-      "name": "Route Analytics Result",
-      "pipeline": "multiJoinAnalytics",
-      "type": 12,
-      "xPos": -89,
-      "yPos": -1589
+    routeAnalyticsResult: {
+      functionDescription:
+        "Route high-value analytics results to the first branch and all others to the second branch.",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "RouteAnalyticsResult",
+      functionPackage: "multijoinanalytics",
+      id: 29,
+      idService: 1,
+      idSource: 28,
+      name: "Route Analytics Result",
+      pipeline: "multiJoinAnalytics",
+      type: 12,
+      xPos: -89,
+      yPos: -1589
     },
-    "splitAnalyticsOrders": {
-      "id": 7,
-      "idService": 1,
-      "idSource": 4,
-      "name": "Split Analytics Orders",
-      "pipeline": "analyticsSources",
-      "type": 11,
-      "xPos": -1529,
-      "yPos": -1100
+    splitAnalyticsOrders: {
+      id: 7,
+      idService: 1,
+      idSource: 4,
+      name: "Split Analytics Orders",
+      pipeline: "analyticsSources",
+      type: 11,
+      xPos: -1529,
+      yPos: -1100
     },
-    "splitAnalyticsPayments": {
-      "id": 8,
-      "idService": 1,
-      "idSource": 5,
-      "name": "Split Analytics Payments",
-      "pipeline": "analyticsSources",
-      "type": 11,
-      "xPos": -1945,
-      "yPos": -776
+    splitAnalyticsPayments: {
+      id: 8,
+      idService: 1,
+      idSource: 5,
+      name: "Split Analytics Payments",
+      pipeline: "analyticsSources",
+      type: 11,
+      xPos: -1945,
+      yPos: -776
     },
-    "splitCycleAnalytics": {
-      "id": 15,
-      "idService": 1,
-      "idSource": 9,
-      "name": "Split Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 11,
-      "xPos": -830,
-      "yPos": -1687
+    splitCycleAnalytics: {
+      id: 15,
+      idService: 1,
+      idSource: 9,
+      name: "Split Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 11,
+      xPos: -830,
+      yPos: -1687
     },
-    "standardAnalytics": {
-      "id": 30,
-      "idService": 1,
-      "idSource": 29,
-      "name": "Standard Analytics",
-      "pipeline": "multiJoinAnalytics",
-      "type": 17,
-      "valueType": "AnalyticsResult",
-      "xPos": 463,
-      "yPos": -1449
+    standardAnalytics: {
+      id: 30,
+      idService: 1,
+      idSource: 29,
+      name: "Standard Analytics",
+      pipeline: "multiJoinAnalytics",
+      type: 17,
+      valueType: "AnalyticsResult",
+      xPos: 463,
+      yPos: -1449
     },
-    "substreamAnalyticsInput": {
-      "id": 18,
-      "idEndpoint": 9,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Substream Analytics Input",
-      "pipeline": "invokeSubstreamAnalytics",
-      "type": 1,
-      "valueType": "AnalyticsEvent",
-      "xPos": -2362,
-      "yPos": -2530
+    substreamAnalyticsInput: {
+      id: 18,
+      idEndpoint: 9,
+      idService: 1,
+      idSource: 0,
+      name: "Substream Analytics Input",
+      pipeline: "invokeSubstreamAnalytics",
+      type: 1,
+      valueType: "AnalyticsEvent",
+      xPos: -2362,
+      yPos: -2530
     },
-    "writeCycleAnalytics": {
-      "id": 16,
-      "idEndpoint": 5,
-      "idService": 1,
-      "idSource": 10,
-      "name": "Write Cycle Analytics",
-      "pipeline": "cycleAnalytics",
-      "type": 13,
-      "valueType": "AnalyticsEvent",
-      "xPos": -545,
-      "yPos": -2204
+    writeCycleAnalytics: {
+      id: 16,
+      idEndpoint: 5,
+      idService: 1,
+      idSource: 10,
+      name: "Write Cycle Analytics",
+      pipeline: "cycleAnalytics",
+      type: 13,
+      valueType: "AnalyticsEvent",
+      xPos: -545,
+      yPos: -2204
     },
-    "writeHighValueAnalytics": {
-      "id": 31,
-      "idEndpoint": 6,
-      "idService": 1,
-      "idSource": 24,
-      "name": "Write High Value Analytics",
-      "pipeline": "multiJoinAnalytics",
-      "type": 13,
-      "valueType": "AnalyticsResult",
-      "xPos": 820,
-      "yPos": -1669
+    writeHighValueAnalytics: {
+      id: 31,
+      idEndpoint: 6,
+      idService: 1,
+      idSource: 24,
+      name: "Write High Value Analytics",
+      pipeline: "multiJoinAnalytics",
+      type: 13,
+      valueType: "AnalyticsResult",
+      xPos: 820,
+      yPos: -1669
     },
-    "writeJoinedAnalytics": {
-      "id": 23,
-      "idEndpoint": 7,
-      "idService": 1,
-      "idSource": 20,
-      "name": "Write Joined Analytics",
-      "pipeline": "joinAnalytics",
-      "type": 13,
-      "valueType": "AnalyticsResult",
-      "xPos": -231,
-      "yPos": -1079
+    writeJoinedAnalytics: {
+      id: 23,
+      idEndpoint: 7,
+      idService: 1,
+      idSource: 20,
+      name: "Write Joined Analytics",
+      pipeline: "joinAnalytics",
+      type: 13,
+      valueType: "AnalyticsResult",
+      xPos: -231,
+      yPos: -1079
     },
-    "writeStandardAnalytics": {
-      "id": 32,
-      "idEndpoint": 8,
-      "idService": 1,
-      "idSource": 30,
-      "name": "Write Standard Analytics",
-      "pipeline": "multiJoinAnalytics",
-      "type": 13,
-      "valueType": "AnalyticsResult",
-      "xPos": 966,
-      "yPos": -1453
+    writeStandardAnalytics: {
+      id: 32,
+      idEndpoint: 8,
+      idService: 1,
+      idSource: 30,
+      name: "Write Standard Analytics",
+      pipeline: "multiJoinAnalytics",
+      type: 13,
+      valueType: "AnalyticsResult",
+      xPos: 966,
+      yPos: -1453
     },
-    "writeSubstreamAnalytics": {
-      "id": 19,
-      "idEndpoint": 10,
-      "idService": 1,
-      "idSource": 17,
-      "name": "Write Substream Analytics",
-      "pipeline": "invokeSubstreamAnalytics",
-      "type": 13,
-      "valueType": "AnalyticsResult",
-      "xPos": -1110,
-      "yPos": -2530
+    writeSubstreamAnalytics: {
+      id: 19,
+      idEndpoint: 10,
+      idService: 1,
+      idSource: 17,
+      name: "Write Substream Analytics",
+      pipeline: "invokeSubstreamAnalytics",
+      type: 13,
+      valueType: "AnalyticsResult",
+      xPos: -1110,
+      yPos: -2530
     }
   },
-  "dataConnectors": {
-    "analyticsFunctions": {
-      "id": 1,
-      "implementation": "function",
-      "name": "Analytics Functions",
-      "type": 4
+  dataConnectors: {
+    analyticsFunctions: {
+      id: 1,
+      implementation: "function",
+      name: "Analytics Functions",
+      type: 4
     },
-    "localCron": {
-      "id": 2,
-      "implementation": "node/croner",
-      "name": "Local Cron",
-      "type": 5
+    localCron: {
+      id: 2,
+      implementation: "node/croner",
+      name: "Local Cron",
+      type: 5
     },
-    "orderEvents": {
-      "brokers": "redpanda:9092",
-      "dialTimeout": 5000,
-      "id": 3,
-      "implementation": "confluent/kafka-javascript",
-      "name": "Order Events",
-      "password": "",
-      "saslMechanism": "SCRAM-SHA-512",
-      "securityProtocol": "PLAINTEXT",
-      "type": 3,
-      "username": "",
-      "version": "2.8.0"
+    orderEvents: {
+      brokers: "redpanda:9092",
+      dialTimeout: 5000,
+      id: 3,
+      implementation: "confluent/kafka-javascript",
+      name: "Order Events",
+      password: "",
+      saslMechanism: "SCRAM-SHA-512",
+      securityProtocol: "PLAINTEXT",
+      type: 3,
+      username: "",
+      version: "2.8.0"
     }
   },
-  "endpoints": {
-    "analyticsOrders": {
-      "enabled": true,
-      "functionDescription": "Produce a deterministic order analytics event for the canonical join examples.",
-      "functionInitializerGroup": "",
-      "functionName": "AnalyticsOrders",
-      "functionPackage": "endpoint",
-      "id": 1,
-      "idDataConnector": 1,
-      "name": "Analytics Orders",
-      "publicFunction": false
+  endpoints: {
+    analyticsOrders: {
+      enabled: true,
+      functionDescription:
+        "Produce a deterministic order analytics event for the canonical join examples.",
+      functionInitializerGroup: "",
+      functionName: "AnalyticsOrders",
+      functionPackage: "endpoint",
+      id: 1,
+      idDataConnector: 1,
+      name: "Analytics Orders",
+      publicFunction: false
     },
-    "analyticsPayments": {
-      "enabled": true,
-      "functionDescription": "Produce a deterministic payment analytics event for the canonical join examples.",
-      "functionInitializerGroup": "",
-      "functionName": "AnalyticsPayments",
-      "functionPackage": "endpoint",
-      "id": 2,
-      "idDataConnector": 1,
-      "name": "Analytics Payments",
-      "publicFunction": false
+    analyticsPayments: {
+      enabled: true,
+      functionDescription:
+        "Produce a deterministic payment analytics event for the canonical join examples.",
+      functionInitializerGroup: "",
+      functionName: "AnalyticsPayments",
+      functionPackage: "endpoint",
+      id: 2,
+      idDataConnector: 1,
+      name: "Analytics Payments",
+      publicFunction: false
     },
-    "analyticsSchedule": {
-      "enabled": true,
-      "functionDescription": "Create an analytics job message identifying the local scheduled firing.\n",
-      "functionInitializerGroup": "",
-      "functionName": "AnalyticsSchedule",
-      "functionPackage": "cron",
-      "id": 11,
-      "idDataConnector": 2,
-      "missedRunPolicy": "FireOnce",
-      "name": "Analytics Schedule",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "*/5 * * * *",
-      "timezone": "UTC",
-      "tracingEnabled": false
+    analyticsSchedule: {
+      enabled: true,
+      functionDescription:
+        "Create an analytics job message identifying the local scheduled firing.\n",
+      functionInitializerGroup: "",
+      functionName: "AnalyticsSchedule",
+      functionPackage: "cron",
+      id: 11,
+      idDataConnector: 2,
+      missedRunPolicy: "FireOnce",
+      name: "Analytics Schedule",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "*/5 * * * *",
+      timezone: "UTC",
+      tracingEnabled: false
     },
-    "analyticsShipments": {
-      "enabled": true,
-      "functionDescription": "Produce a deterministic shipment analytics event for the canonical multi-way join example.",
-      "functionInitializerGroup": "",
-      "functionName": "AnalyticsShipments",
-      "functionPackage": "endpoint",
-      "id": 3,
-      "idDataConnector": 1,
-      "name": "Analytics Shipments",
-      "publicFunction": false
+    analyticsShipments: {
+      enabled: true,
+      functionDescription:
+        "Produce a deterministic shipment analytics event for the canonical multi-way join example.",
+      functionInitializerGroup: "",
+      functionName: "AnalyticsShipments",
+      functionPackage: "endpoint",
+      id: 3,
+      idDataConnector: 1,
+      name: "Analytics Shipments",
+      publicFunction: false
     },
-    "cycleAnalyticsInput": {
-      "enabled": true,
-      "functionDescription": "Produce one deterministic analytics event that exercises the finite feedback cycle.",
-      "functionInitializerGroup": "",
-      "functionName": "CycleAnalyticsInput",
-      "functionPackage": "endpoint",
-      "id": 4,
-      "idDataConnector": 1,
-      "name": "Cycle Analytics Input",
-      "publicFunction": false
+    cycleAnalyticsInput: {
+      enabled: true,
+      functionDescription:
+        "Produce one deterministic analytics event that exercises the finite feedback cycle.",
+      functionInitializerGroup: "",
+      functionName: "CycleAnalyticsInput",
+      functionPackage: "endpoint",
+      id: 4,
+      idDataConnector: 1,
+      name: "Cycle Analytics Input",
+      publicFunction: false
     },
-    "cycleAnalyticsResult": {
-      "enabled": true,
-      "functionDescription": "Validate the terminal event emitted after three passes through the feedback cycle.",
-      "functionInitializerGroup": "",
-      "functionName": "CycleAnalyticsResult",
-      "functionPackage": "endpoint",
-      "id": 5,
-      "idDataConnector": 1,
-      "name": "Cycle Analytics Result",
-      "publicFunction": false
+    cycleAnalyticsResult: {
+      enabled: true,
+      functionDescription:
+        "Validate the terminal event emitted after three passes through the feedback cycle.",
+      functionInitializerGroup: "",
+      functionName: "CycleAnalyticsResult",
+      functionPackage: "endpoint",
+      id: 5,
+      idDataConnector: 1,
+      name: "Cycle Analytics Result",
+      publicFunction: false
     },
-    "highValueAnalytics": {
-      "enabled": true,
-      "functionDescription": "Validate analytics results routed to the high-value Case branch.",
-      "functionInitializerGroup": "",
-      "functionName": "HighValueAnalytics",
-      "functionPackage": "endpoint",
-      "id": 6,
-      "idDataConnector": 1,
-      "name": "High Value Analytics",
-      "publicFunction": false
+    highValueAnalytics: {
+      enabled: true,
+      functionDescription: "Validate analytics results routed to the high-value Case branch.",
+      functionInitializerGroup: "",
+      functionName: "HighValueAnalytics",
+      functionPackage: "endpoint",
+      id: 6,
+      idDataConnector: 1,
+      name: "High Value Analytics",
+      publicFunction: false
     },
-    "joinedAnalytics": {
-      "enabled": true,
-      "functionDescription": "Validate the result of the two-way analytics join.",
-      "functionInitializerGroup": "",
-      "functionName": "JoinedAnalytics",
-      "functionPackage": "endpoint",
-      "id": 7,
-      "idDataConnector": 1,
-      "name": "Joined Analytics",
-      "publicFunction": false
+    joinedAnalytics: {
+      enabled: true,
+      functionDescription: "Validate the result of the two-way analytics join.",
+      functionInitializerGroup: "",
+      functionName: "JoinedAnalytics",
+      functionPackage: "endpoint",
+      id: 7,
+      idDataConnector: 1,
+      name: "Joined Analytics",
+      publicFunction: false
     },
-    "orderProcessed": {
-      "consumerGroup": "analytics-service",
-      "createTopic": true,
-      "enabled": true,
-      "functionDescription": "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a stable event ID so consumers can recognize redelivery of the same result.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
-      "functionInitializerGroup": "",
-      "functionName": "OrderProcessedEndpoint",
-      "functionPackage": "endpoint",
-      "id": 12,
-      "idDataConnector": 3,
-      "name": "Order Processed",
-      "partitions": 1,
-      "publicFunction": false,
-      "replicationFactor": 1,
-      "topic": "order-processed"
+    orderProcessed: {
+      consumerGroup: "analytics-service",
+      createTopic: true,
+      enabled: true,
+      functionDescription:
+        "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a stable event ID so consumers can recognize redelivery of the same result.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
+      functionInitializerGroup: "",
+      functionName: "OrderProcessedEndpoint",
+      functionPackage: "endpoint",
+      id: 12,
+      idDataConnector: 3,
+      name: "Order Processed",
+      partitions: 1,
+      publicFunction: false,
+      replicationFactor: 1,
+      topic: "order-processed"
     },
-    "standardAnalytics": {
-      "enabled": true,
-      "functionDescription": "Validate analytics results routed to the standard Case branch.",
-      "functionInitializerGroup": "",
-      "functionName": "StandardAnalytics",
-      "functionPackage": "endpoint",
-      "id": 8,
-      "idDataConnector": 1,
-      "name": "Standard Analytics",
-      "publicFunction": false
+    standardAnalytics: {
+      enabled: true,
+      functionDescription: "Validate analytics results routed to the standard Case branch.",
+      functionInitializerGroup: "",
+      functionName: "StandardAnalytics",
+      functionPackage: "endpoint",
+      id: 8,
+      idDataConnector: 1,
+      name: "Standard Analytics",
+      publicFunction: false
     },
-    "substreamAnalyticsInput": {
-      "enabled": true,
-      "functionDescription": "Produce one deterministic analytics event that invokes the service-local SubStream example.",
-      "functionInitializerGroup": "",
-      "functionName": "SubstreamAnalyticsInput",
-      "functionPackage": "endpoint",
-      "id": 9,
-      "idDataConnector": 1,
-      "name": "Substream Analytics Input",
-      "publicFunction": false
+    substreamAnalyticsInput: {
+      enabled: true,
+      functionDescription:
+        "Produce one deterministic analytics event that invokes the service-local SubStream example.",
+      functionInitializerGroup: "",
+      functionName: "SubstreamAnalyticsInput",
+      functionPackage: "endpoint",
+      id: 9,
+      idDataConnector: 1,
+      name: "Substream Analytics Input",
+      publicFunction: false
     },
-    "substreamAnalyticsResult": {
-      "enabled": true,
-      "functionDescription": "Validate the result returned by the service-local SubStream example.",
-      "functionInitializerGroup": "",
-      "functionName": "SubstreamAnalyticsResult",
-      "functionPackage": "endpoint",
-      "id": 10,
-      "idDataConnector": 1,
-      "name": "Substream Analytics Result",
-      "publicFunction": false
+    substreamAnalyticsResult: {
+      enabled: true,
+      functionDescription: "Validate the result returned by the service-local SubStream example.",
+      functionInitializerGroup: "",
+      functionName: "SubstreamAnalyticsResult",
+      functionPackage: "endpoint",
+      id: 10,
+      idDataConnector: 1,
+      name: "Substream Analytics Result",
+      publicFunction: false
     }
   },
-  "pools": {},
-  "links": {},
-  "modules": {
-    "inventoryServiceApi": {
-      "name": "inventory_service_api",
-      "path": "github.com/gorundebug/tsexample-inventory-service-api"
+  pools: {},
+  links: {},
+  modules: {
+    inventoryServiceApi: {
+      name: "inventory_service_api",
+      path: "github.com/gorundebug/tsexample-inventory-service-api"
     },
-    "model": {
-      "name": "model",
-      "path": "github.com/gorundebug/tsexample-model"
+    model: {
+      name: "model",
+      path: "github.com/gorundebug/tsexample-model"
     },
-    "orderServiceApi": {
-      "name": "order_service_api",
-      "path": "github.com/gorundebug/tsexample-order-service-api"
+    orderServiceApi: {
+      name: "order_service_api",
+      path: "github.com/gorundebug/tsexample-order-service-api"
     }
   },
-  "types": {
-    "analyticsEvent": {
-      "name": "AnalyticsEvent",
-      "type": "struct",
-      "typeDefinition": "AnalyticsEvent",
-      "typeImport": "./internal/types/analytics-event.js",
-      "definitionFormat": 1
+  types: {
+    analyticsEvent: {
+      name: "AnalyticsEvent",
+      type: "struct",
+      typeDefinition: "AnalyticsEvent",
+      typeImport: "./internal/types/analytics-event.js",
+      definitionFormat: 1
     },
-    "analyticsKey": {
-      "name": "AnalyticsKey",
-      "type": "string",
-      "typeDefinition": "string",
-      "typeImport": "./internal/types/analytics-key.js"
+    analyticsKey: {
+      name: "AnalyticsKey",
+      type: "string",
+      typeDefinition: "string",
+      typeImport: "./internal/types/analytics-key.js"
     },
-    "analyticsResult": {
-      "name": "AnalyticsResult",
-      "type": "struct",
-      "typeDefinition": "AnalyticsResult",
-      "typeImport": "./internal/types/analytics-result.js",
-      "definitionFormat": 1
+    analyticsResult: {
+      name: "AnalyticsResult",
+      type: "struct",
+      typeDefinition: "AnalyticsResult",
+      typeImport: "./internal/types/analytics-result.js",
+      definitionFormat: 1
     },
-    "automationJob": {
-      "name": "AutomationJob",
-      "type": "string",
-      "typeDefinition": "string",
-      "typeImport": "@gorundebug/model/types/automation-job.js",
-      "module": "model",
-      "publicType": true
+    automationJob: {
+      name: "AutomationJob",
+      type: "string",
+      typeDefinition: "string",
+      typeImport: "@gorundebug/model/types/automation-job.js",
+      module: "model",
+      publicType: true
     },
-    "orderProcessed": {
-      "name": "OrderProcessed",
-      "type": "struct",
-      "typeDefinition": "OrderProcessed",
-      "typeImport": "@gorundebug/model/types/order-processed.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderProcessed: {
+      name: "OrderProcessed",
+      type: "struct",
+      typeDefinition: "OrderProcessed",
+      typeImport: "@gorundebug/model/types/order-processed.js",
+      module: "model",
+      definitionFormat: 1
     }
   }
 } as const satisfies DefaultConfig;
 
-export function parseStringEnvironment(value: string): string { return value; }
+export function parseStringEnvironment(value: string): string {
+  return value;
+}
 
 export function parseIntegerEnvironment(value: string): number {
   const parsed = Number(value);
@@ -862,14 +868,26 @@ export function parseNumberEnvironment(value: string): number {
 
 export function parseBooleanEnvironment(value: string): boolean {
   switch (value.trim().toLowerCase()) {
-    case "1": case "true": case "yes": case "on": return true;
-    case "0": case "false": case "no": case "off": return false;
-    default: throw new Error(`expected a boolean, got ${value}`);
+    case "1":
+    case "true":
+    case "yes":
+    case "on":
+      return true;
+    case "0":
+    case "false":
+    case "no":
+    case "off":
+      return false;
+    default:
+      throw new Error(`expected a boolean, got ${value}`);
   }
 }
 
 export function parseStringListEnvironment(value: string): readonly string[] {
-  return value.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
 }
 
 export function parseIntegerListEnvironment(value: string): readonly number[] {
@@ -877,41 +895,164 @@ export function parseIntegerListEnvironment(value: string): readonly number[] {
 }
 
 const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
-  { environment: "ANALYTICS_ORDERS_ENABLED", path: ["endpoints", "analyticsOrders", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ANALYTICS_PAYMENTS_ENABLED", path: ["endpoints", "analyticsPayments", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_ENABLED", path: ["endpoints", "analyticsSchedule", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_MISSED_RUN_POLICY", path: ["endpoints", "analyticsSchedule", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_OVERLAP_POLICY", path: ["endpoints", "analyticsSchedule", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_SCHEDULE", path: ["endpoints", "analyticsSchedule", "schedule", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_TIMEZONE", path: ["endpoints", "analyticsSchedule", "timezone", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SCHEDULE_TRACING_ENABLED", path: ["endpoints", "analyticsSchedule", "tracingEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "ANALYTICS_SERVICE_DEFAULT_GRPC_TIMEOUT", path: ["services", "analyticsService", "defaultGrpcTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "ANALYTICS_SERVICE_ENVIRONMENT", path: ["services", "analyticsService", "environment", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SERVICE_GRPC_HOST", path: ["services", "analyticsService", "grpcHost", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SERVICE_GRPC_PORT", path: ["services", "analyticsService", "grpcPort", ], parse: parseIntegerEnvironment },
-  { environment: "ANALYTICS_SERVICE_HTTP_HOST", path: ["services", "analyticsService", "httpHost", ], parse: parseStringEnvironment },
-  { environment: "ANALYTICS_SERVICE_HTTP_PORT", path: ["services", "analyticsService", "httpPort", ], parse: parseIntegerEnvironment },
-  { environment: "ANALYTICS_SHIPMENTS_ENABLED", path: ["endpoints", "analyticsShipments", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "CYCLE_ANALYTICS_INPUT_ENABLED", path: ["endpoints", "cycleAnalyticsInput", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "CYCLE_ANALYTICS_RESULT_ENABLED", path: ["endpoints", "cycleAnalyticsResult", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "HIGH_VALUE_ANALYTICS_ENABLED", path: ["endpoints", "highValueAnalytics", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "JOINED_ANALYTICS_ENABLED", path: ["endpoints", "joinedAnalytics", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ORDER_EVENTS_BROKERS", path: ["dataConnectors", "orderEvents", "brokers", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_PASSWORD", path: ["dataConnectors", "orderEvents", "password", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_SASL_MECHANISM", path: ["dataConnectors", "orderEvents", "saslMechanism", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_SECURITY_PROTOCOL", path: ["dataConnectors", "orderEvents", "securityProtocol", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_USERNAME", path: ["dataConnectors", "orderEvents", "username", ], parse: parseStringEnvironment },
-  { environment: "ORDER_PROCESSED_CREATE_TOPIC", path: ["endpoints", "orderProcessed", "createTopic", ], parse: parseBooleanEnvironment },
-  { environment: "ORDER_PROCESSED_ENABLED", path: ["endpoints", "orderProcessed", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ORDER_PROCESSED_PARTITIONS", path: ["endpoints", "orderProcessed", "partitions", ], parse: parseIntegerEnvironment },
-  { environment: "ORDER_PROCESSED_TOPIC", path: ["endpoints", "orderProcessed", "topic", ], parse: parseStringEnvironment },
-  { environment: "STANDARD_ANALYTICS_ENABLED", path: ["endpoints", "standardAnalytics", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "SUBSTREAM_ANALYTICS_INPUT_ENABLED", path: ["endpoints", "substreamAnalyticsInput", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "SUBSTREAM_ANALYTICS_RESULT_ENABLED", path: ["endpoints", "substreamAnalyticsResult", "enabled", ], parse: parseBooleanEnvironment },
+  {
+    environment: "ANALYTICS_ORDERS_ENABLED",
+    path: ["endpoints", "analyticsOrders", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ANALYTICS_PAYMENTS_ENABLED",
+    path: ["endpoints", "analyticsPayments", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_ENABLED",
+    path: ["endpoints", "analyticsSchedule", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_MISSED_RUN_POLICY",
+    path: ["endpoints", "analyticsSchedule", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_OVERLAP_POLICY",
+    path: ["endpoints", "analyticsSchedule", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_SCHEDULE",
+    path: ["endpoints", "analyticsSchedule", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_TIMEZONE",
+    path: ["endpoints", "analyticsSchedule", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SCHEDULE_TRACING_ENABLED",
+    path: ["endpoints", "analyticsSchedule", "tracingEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_DEFAULT_GRPC_TIMEOUT",
+    path: ["services", "analyticsService", "defaultGrpcTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_ENVIRONMENT",
+    path: ["services", "analyticsService", "environment"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_GRPC_HOST",
+    path: ["services", "analyticsService", "grpcHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_GRPC_PORT",
+    path: ["services", "analyticsService", "grpcPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_HTTP_HOST",
+    path: ["services", "analyticsService", "httpHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ANALYTICS_SERVICE_HTTP_PORT",
+    path: ["services", "analyticsService", "httpPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ANALYTICS_SHIPMENTS_ENABLED",
+    path: ["endpoints", "analyticsShipments", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "CYCLE_ANALYTICS_INPUT_ENABLED",
+    path: ["endpoints", "cycleAnalyticsInput", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "CYCLE_ANALYTICS_RESULT_ENABLED",
+    path: ["endpoints", "cycleAnalyticsResult", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "HIGH_VALUE_ANALYTICS_ENABLED",
+    path: ["endpoints", "highValueAnalytics", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "JOINED_ANALYTICS_ENABLED",
+    path: ["endpoints", "joinedAnalytics", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_BROKERS",
+    path: ["dataConnectors", "orderEvents", "brokers"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_PASSWORD",
+    path: ["dataConnectors", "orderEvents", "password"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_SASL_MECHANISM",
+    path: ["dataConnectors", "orderEvents", "saslMechanism"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_SECURITY_PROTOCOL",
+    path: ["dataConnectors", "orderEvents", "securityProtocol"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_USERNAME",
+    path: ["dataConnectors", "orderEvents", "username"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_CREATE_TOPIC",
+    path: ["endpoints", "orderProcessed", "createTopic"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_ENABLED",
+    path: ["endpoints", "orderProcessed", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_PARTITIONS",
+    path: ["endpoints", "orderProcessed", "partitions"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_TOPIC",
+    path: ["endpoints", "orderProcessed", "topic"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "STANDARD_ANALYTICS_ENABLED",
+    path: ["endpoints", "standardAnalytics", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "SUBSTREAM_ANALYTICS_INPUT_ENABLED",
+    path: ["endpoints", "substreamAnalyticsInput", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "SUBSTREAM_ANALYTICS_RESULT_ENABLED",
+    path: ["endpoints", "substreamAnalyticsResult", "enabled"],
+    parse: parseBooleanEnvironment
+  }
 ];
 
 export class ConfigGenerated extends ConfigSnapshot {
-
   public static configPaths(arguments_: readonly string[]) {
     return parseConfigArguments(arguments_);
   }

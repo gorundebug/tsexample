@@ -6,7 +6,7 @@ import {
   MessageContext,
   type ServiceEnvironment,
   type Stream,
-  type StreamConfig,
+  type StreamConfig
 } from "@gorundebug/tsservicelib/runtime";
 import { TestMetrics } from "@gorundebug/tsservicelib/runtime/testmetrics";
 
@@ -45,7 +45,7 @@ function order(orderId: string, status: string): OrderProcessed {
     processedAt: new Date("2026-08-18T00:00:00.000Z"),
     totalItems: 1,
     confirmedItems: status === "CONFIRMED" ? 1 : 0,
-    failureReason: status === "CONFIRMED" ? "" : status,
+    failureReason: status === "CONFIRMED" ? "" : status
   };
 }
 

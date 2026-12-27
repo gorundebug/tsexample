@@ -2,7 +2,7 @@ import type {
   Context,
   MessageContext,
   ServiceAppOptions,
-  ServiceConfig,
+  ServiceConfig
 } from "@gorundebug/tsservicelib/runtime";
 import { environmentFlagEnabled } from "@gorundebug/tsservicelib/runtime";
 import { opentelemetry } from "@gorundebug/tsservicelib/runtime/telemetry";
@@ -36,17 +36,17 @@ export class Service extends ServiceGenerated {
         : {
             logsEngine: new opentelemetry.OpenTelemetryLogsEngine({
               serviceName: config.name,
-              ...exporter,
-            }),
+              ...exporter
+            })
           }),
       ...(environmentFlagEnabled("SERVICELIB_NOOP_TRACING")
         ? {}
         : {
             tracingEngine: new opentelemetry.OpenTelemetryTracingEngine({
               serviceName: config.name,
-              ...exporter,
-            }),
-          }),
+              ...exporter
+            })
+          })
     };
   }
 

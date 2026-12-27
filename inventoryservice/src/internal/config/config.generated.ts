@@ -16,7 +16,7 @@ import {
   type PoolConfigDocument,
   type ProcessStreamConfigDocument,
   type ServiceConfigDocument,
-  type TypeConfigDocument,
+  type TypeConfigDocument
 } from "@gorundebug/tsservicelib/runtime/config";
 
 import { ConfigSnapshot } from "./config-snapshot.generated.js";
@@ -26,213 +26,215 @@ export {
   EndpointIds,
   ServiceIds,
   StreamIds,
-  type NamedConfig,
+  type NamedConfig
 } from "./config-snapshot.generated.js";
 
 interface DefaultConfig {
   readonly services: {
-    readonly "inventoryService": ServiceConfigDocument;
+    readonly inventoryService: ServiceConfigDocument;
   };
   readonly streams: {
-    readonly "getInventoryItemData": ProcessStreamConfigDocument;
-    readonly "mapInventoryItemError": MapStreamConfigDocument;
-    readonly "mergeInventoryResult": MergeStreamConfigDocument;
-    readonly "processInventoryItem": InputStreamConfigDocument;
+    readonly getInventoryItemData: ProcessStreamConfigDocument;
+    readonly mapInventoryItemError: MapStreamConfigDocument;
+    readonly mergeInventoryResult: MergeStreamConfigDocument;
+    readonly processInventoryItem: InputStreamConfigDocument;
   };
   readonly dataConnectors: {
-    readonly "inventoryServiceApi": GrpcDataConnectorConfigDocument;
+    readonly inventoryServiceApi: GrpcDataConnectorConfigDocument;
   };
   readonly endpoints: {
-    readonly "processOrderItem": GrpcEndpointConfigDocument;
+    readonly processOrderItem: GrpcEndpointConfigDocument;
   };
   readonly pools: {
-    readonly "inventoryPriorityWorkers": PoolConfigDocument;
+    readonly inventoryPriorityWorkers: PoolConfigDocument;
   };
   readonly links: {
-    readonly "getInventoryItemDataToMergeInventoryResult": LinkConfigDocument;
-    readonly "processInventoryItemToGetInventoryItemData": LinkConfigDocument;
+    readonly getInventoryItemDataToMergeInventoryResult: LinkConfigDocument;
+    readonly processInventoryItemToGetInventoryItemData: LinkConfigDocument;
   };
   readonly modules: {
-    readonly "inventoryServiceApi": ModuleConfigDocument;
-    readonly "model": ModuleConfigDocument;
-    readonly "orderServiceApi": ModuleConfigDocument;
+    readonly inventoryServiceApi: ModuleConfigDocument;
+    readonly model: ModuleConfigDocument;
+    readonly orderServiceApi: ModuleConfigDocument;
   };
   readonly types: {
-    readonly "inventoryFailure": TypeConfigDocument;
-    readonly "orderItem": TypeConfigDocument;
-    readonly "orderItemResult": TypeConfigDocument;
+    readonly inventoryFailure: TypeConfigDocument;
+    readonly orderItem: TypeConfigDocument;
+    readonly orderItemResult: TypeConfigDocument;
   };
 }
 
 const DEFAULT_CONFIG = {
-  "services": {
-    "inventoryService": {
-      "color": "#6800FF",
-      "defaultCallSemantics": 2,
-      "defaultGrpcTimeout": 0,
-      "environment": "",
-      "golangVersion": "1.26.4",
-      "grpcHost": "0.0.0.0",
-      "grpcPort": 9202,
-      "httpHost": "0.0.0.0",
-      "httpPort": 9092,
-      "id": 1,
-      "metricsHandler": "metrics",
-      "startupHandler": "health/startup",
-      "readinessHandler": "health/ready",
-      "livenessHandler": "health/live",
-      "kubernetesWorkloadType": "Deployment",
-      "modulePath": "github.com/gorundebug/tsexample-inventoryservice",
-      "name": "Inventory Service",
-      "shutdownTimeout": 30000,
-      "statusHandler": "status"
+  services: {
+    inventoryService: {
+      color: "#6800FF",
+      defaultCallSemantics: 2,
+      defaultGrpcTimeout: 0,
+      environment: "",
+      golangVersion: "1.26.4",
+      grpcHost: "0.0.0.0",
+      grpcPort: 9202,
+      httpHost: "0.0.0.0",
+      httpPort: 9092,
+      id: 1,
+      metricsHandler: "metrics",
+      startupHandler: "health/startup",
+      readinessHandler: "health/ready",
+      livenessHandler: "health/live",
+      kubernetesWorkloadType: "Deployment",
+      modulePath: "github.com/gorundebug/tsexample-inventoryservice",
+      name: "Inventory Service",
+      shutdownTimeout: 30000,
+      statusHandler: "status"
     }
   },
-  "streams": {
-    "getInventoryItemData": {
-      "functionDescription": "Reserve the requested quantity without allowing concurrent orders to overdraw stock.\nOn success, return CONFIRMED with the requested quantity available. Otherwise return OUT_OF_STOCK with the current available quantity.\nPreserve the order and item identity, requested quantity, and unit price.\nThe example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "GetInventoryItemData",
-      "functionPackage": "inventoryItem",
-      "id": 1,
-      "idService": 1,
-      "idSource": 4,
-      "name": "Get Inventory Item Data",
-      "pipeline": "inventoryItem",
-      "type": 6,
-      "visualStyle": "admit",
-      "xPos": 527,
-      "yPos": -562
+  streams: {
+    getInventoryItemData: {
+      functionDescription:
+        "Reserve the requested quantity without allowing concurrent orders to overdraw stock.\nOn success, return CONFIRMED with the requested quantity available. Otherwise return OUT_OF_STOCK with the current available quantity.\nPreserve the order and item identity, requested quantity, and unit price.\nThe example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "GetInventoryItemData",
+      functionPackage: "inventoryItem",
+      id: 1,
+      idService: 1,
+      idSource: 4,
+      name: "Get Inventory Item Data",
+      pipeline: "inventoryItem",
+      type: 6,
+      visualStyle: "admit",
+      xPos: 527,
+      yPos: -562
     },
-    "mapInventoryItemError": {
-      "functionDescription": "When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.\nPreserve the order and item identity, requested quantity, unit price, and failure message.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "GetInventoryItemError",
-      "functionPackage": "inventoryItem",
-      "id": 2,
-      "idService": 1,
-      "idSource": -1,
-      "name": "Map Inventory Item Error",
-      "pipeline": "inventoryItem",
-      "type": 2,
-      "valueType": "OrderItemResult",
-      "xPos": 733,
-      "yPos": -263
+    mapInventoryItemError: {
+      functionDescription:
+        "When inventory processing fails, return an OUT_OF_STOCK result with the available quantity reported by the inventory check.\nPreserve the order and item identity, requested quantity, unit price, and failure message.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "GetInventoryItemError",
+      functionPackage: "inventoryItem",
+      id: 2,
+      idService: 1,
+      idSource: -1,
+      name: "Map Inventory Item Error",
+      pipeline: "inventoryItem",
+      type: 2,
+      valueType: "OrderItemResult",
+      xPos: 733,
+      yPos: -263
     },
-    "mergeInventoryResult": {
-      "id": 3,
-      "idService": 1,
-      "idSource": 0,
-      "idSources": [
-        1,
-        2
-      ],
-      "name": "Merge Inventory Result",
-      "pipeline": "inventoryItem",
-      "type": 10,
-      "xPos": 542,
-      "yPos": 33
+    mergeInventoryResult: {
+      id: 3,
+      idService: 1,
+      idSource: 0,
+      idSources: [1, 2],
+      name: "Merge Inventory Result",
+      pipeline: "inventoryItem",
+      type: 10,
+      xPos: 542,
+      yPos: 33
     },
-    "processInventoryItem": {
-      "id": 4,
-      "idEndpoint": 1,
-      "idService": 1,
-      "idSource": 3,
-      "name": "Process Inventory Item",
-      "pipeline": "inventoryItem",
-      "type": 1,
-      "valueType": "OrderItem",
-      "xPos": 250,
-      "yPos": -400
+    processInventoryItem: {
+      id: 4,
+      idEndpoint: 1,
+      idService: 1,
+      idSource: 3,
+      name: "Process Inventory Item",
+      pipeline: "inventoryItem",
+      type: 1,
+      valueType: "OrderItem",
+      xPos: 250,
+      yPos: -400
     }
   },
-  "dataConnectors": {
-    "inventoryServiceApi": {
-      "address": "dns:///localhost:9202",
-      "connectionsCount": 1,
-      "id": 1,
-      "implementation": "grpc/grpc-js",
-      "module": "inventory_service_api",
-      "name": "Inventory Service API",
-      "type": 2
+  dataConnectors: {
+    inventoryServiceApi: {
+      address: "dns:///localhost:9202",
+      connectionsCount: 1,
+      id: 1,
+      implementation: "grpc/grpc-js",
+      module: "inventory_service_api",
+      name: "Inventory Service API",
+      type: 2
     }
   },
-  "endpoints": {
-    "processOrderItem": {
-      "functionDescription": "Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n",
-      "functionInitializerGroup": "",
-      "functionName": "ProcessOrderItem",
-      "functionPackage": "endpoint",
-      "grpcMethodType": 1,
-      "id": 1,
-      "idDataConnector": 1,
-      "methodName": "ProcessOrderItem",
-      "name": "Process Order Item",
-      "publicFunction": false
+  endpoints: {
+    processOrderItem: {
+      functionDescription:
+        "Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n",
+      functionInitializerGroup: "",
+      functionName: "ProcessOrderItem",
+      functionPackage: "endpoint",
+      grpcMethodType: 1,
+      id: 1,
+      idDataConnector: 1,
+      methodName: "ProcessOrderItem",
+      name: "Process Order Item",
+      publicFunction: false
     }
   },
-  "pools": {
-    "inventoryPriorityWorkers": {
-      "executorsCount": 2,
-      "name": "Inventory Priority Workers"
+  pools: {
+    inventoryPriorityWorkers: {
+      executorsCount: 2,
+      name: "Inventory Priority Workers"
     }
   },
-  "links": {
-    "getInventoryItemDataToMergeInventoryResult": {
-      "callSemantics": 2,
-      "from": 1,
-      "to": 3
+  links: {
+    getInventoryItemDataToMergeInventoryResult: {
+      callSemantics: 2,
+      from: 1,
+      to: 3
     },
-    "processInventoryItemToGetInventoryItemData": {
-      "callSemantics": 2,
-      "from": 4,
-      "to": 1
+    processInventoryItemToGetInventoryItemData: {
+      callSemantics: 2,
+      from: 4,
+      to: 1
     }
   },
-  "modules": {
-    "inventoryServiceApi": {
-      "name": "inventory_service_api",
-      "path": "github.com/gorundebug/tsexample-inventory-service-api"
+  modules: {
+    inventoryServiceApi: {
+      name: "inventory_service_api",
+      path: "github.com/gorundebug/tsexample-inventory-service-api"
     },
-    "model": {
-      "name": "model",
-      "path": "github.com/gorundebug/tsexample-model"
+    model: {
+      name: "model",
+      path: "github.com/gorundebug/tsexample-model"
     },
-    "orderServiceApi": {
-      "name": "order_service_api",
-      "path": "github.com/gorundebug/tsexample-order-service-api"
+    orderServiceApi: {
+      name: "order_service_api",
+      path: "github.com/gorundebug/tsexample-order-service-api"
     }
   },
-  "types": {
-    "inventoryFailure": {
-      "name": "InventoryFailure",
-      "type": "struct",
-      "typeDefinition": "InventoryFailure",
-      "typeImport": "./internal/types/inventory-failure.js",
-      "definitionFormat": 1
+  types: {
+    inventoryFailure: {
+      name: "InventoryFailure",
+      type: "struct",
+      typeDefinition: "InventoryFailure",
+      typeImport: "./internal/types/inventory-failure.js",
+      definitionFormat: 1
     },
-    "orderItem": {
-      "name": "OrderItem",
-      "type": "struct",
-      "typeDefinition": "OrderItem",
-      "typeImport": "@gorundebug/model/types/order-item.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderItem: {
+      name: "OrderItem",
+      type: "struct",
+      typeDefinition: "OrderItem",
+      typeImport: "@gorundebug/model/types/order-item.js",
+      module: "model",
+      definitionFormat: 1
     },
-    "orderItemResult": {
-      "name": "OrderItemResult",
-      "type": "struct",
-      "typeDefinition": "OrderItemResult",
-      "typeImport": "@gorundebug/model/types/order-item-result.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderItemResult: {
+      name: "OrderItemResult",
+      type: "struct",
+      typeDefinition: "OrderItemResult",
+      typeImport: "@gorundebug/model/types/order-item-result.js",
+      module: "model",
+      definitionFormat: 1
     }
   }
 } as const satisfies DefaultConfig;
 
-export function parseStringEnvironment(value: string): string { return value; }
+export function parseStringEnvironment(value: string): string {
+  return value;
+}
 
 export function parseIntegerEnvironment(value: string): number {
   const parsed = Number(value);
@@ -248,14 +250,26 @@ export function parseNumberEnvironment(value: string): number {
 
 export function parseBooleanEnvironment(value: string): boolean {
   switch (value.trim().toLowerCase()) {
-    case "1": case "true": case "yes": case "on": return true;
-    case "0": case "false": case "no": case "off": return false;
-    default: throw new Error(`expected a boolean, got ${value}`);
+    case "1":
+    case "true":
+    case "yes":
+    case "on":
+      return true;
+    case "0":
+    case "false":
+    case "no":
+    case "off":
+      return false;
+    default:
+      throw new Error(`expected a boolean, got ${value}`);
   }
 }
 
 export function parseStringListEnvironment(value: string): readonly string[] {
-  return value.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
 }
 
 export function parseIntegerListEnvironment(value: string): readonly number[] {
@@ -263,19 +277,54 @@ export function parseIntegerListEnvironment(value: string): readonly number[] {
 }
 
 const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
-  { environment: "INVENTORY_PRIORITY_WORKERS_EXECUTORS_COUNT", path: ["pools", "inventoryPriorityWorkers", "executorsCount", ], parse: parseIntegerEnvironment },
-  { environment: "INVENTORY_SERVICE_API_ADDRESS", path: ["dataConnectors", "inventoryServiceApi", "address", ], parse: parseStringEnvironment },
-  { environment: "INVENTORY_SERVICE_API_CONNECTIONS_COUNT", path: ["dataConnectors", "inventoryServiceApi", "connectionsCount", ], parse: parseIntegerEnvironment },
-  { environment: "INVENTORY_SERVICE_DEFAULT_GRPC_TIMEOUT", path: ["services", "inventoryService", "defaultGrpcTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "INVENTORY_SERVICE_ENVIRONMENT", path: ["services", "inventoryService", "environment", ], parse: parseStringEnvironment },
-  { environment: "INVENTORY_SERVICE_GRPC_HOST", path: ["services", "inventoryService", "grpcHost", ], parse: parseStringEnvironment },
-  { environment: "INVENTORY_SERVICE_GRPC_PORT", path: ["services", "inventoryService", "grpcPort", ], parse: parseIntegerEnvironment },
-  { environment: "INVENTORY_SERVICE_HTTP_HOST", path: ["services", "inventoryService", "httpHost", ], parse: parseStringEnvironment },
-  { environment: "INVENTORY_SERVICE_HTTP_PORT", path: ["services", "inventoryService", "httpPort", ], parse: parseIntegerEnvironment },
+  {
+    environment: "INVENTORY_PRIORITY_WORKERS_EXECUTORS_COUNT",
+    path: ["pools", "inventoryPriorityWorkers", "executorsCount"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_API_ADDRESS",
+    path: ["dataConnectors", "inventoryServiceApi", "address"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_API_CONNECTIONS_COUNT",
+    path: ["dataConnectors", "inventoryServiceApi", "connectionsCount"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_DEFAULT_GRPC_TIMEOUT",
+    path: ["services", "inventoryService", "defaultGrpcTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_ENVIRONMENT",
+    path: ["services", "inventoryService", "environment"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_GRPC_HOST",
+    path: ["services", "inventoryService", "grpcHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_GRPC_PORT",
+    path: ["services", "inventoryService", "grpcPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_HTTP_HOST",
+    path: ["services", "inventoryService", "httpHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_HTTP_PORT",
+    path: ["services", "inventoryService", "httpPort"],
+    parse: parseIntegerEnvironment
+  }
 ];
 
 export class ConfigGenerated extends ConfigSnapshot {
-
   public static configPaths(arguments_: readonly string[]) {
     return parseConfigArguments(arguments_);
   }

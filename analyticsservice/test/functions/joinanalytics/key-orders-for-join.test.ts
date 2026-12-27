@@ -9,10 +9,15 @@ void test("Preserves the input and projects its correlation key", async () => {
   const context = new MessageContext();
   const value: AnalyticsEvent = { key: "order-1", value: 12, kind: "event" };
   const collected: KeyValue<string, AnalyticsEvent>[] = [];
-  await new KeyOrdersForJoin().keyBy(context, undefined!, value, new FunctionCollector((actualContext, result) => {
-    assert.equal(actualContext, context);
-    collected.push(result);
-  }));
+  await new KeyOrdersForJoin().keyBy(
+    context,
+    undefined!,
+    value,
+    new FunctionCollector((actualContext, result) => {
+      assert.equal(actualContext, context);
+      collected.push(result);
+    })
+  );
   assert.deepEqual(collected, [{ key: "order-1", value }]);
   assert.equal(collected[0]?.value, value);
 });

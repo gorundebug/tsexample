@@ -8,7 +8,7 @@ import type { WorkflowServiceMakers } from "./graph.generated.js";
  */
 export function customWorkflowMakersInit(
   context: MessageContext,
-  makers: WorkflowServiceMakers,
+  makers: WorkflowServiceMakers
 ): void | Promise<void> {
   void context;
   void makers;

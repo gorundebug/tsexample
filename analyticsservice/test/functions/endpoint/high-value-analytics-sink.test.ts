@@ -9,10 +9,17 @@ void test("Accepts correct business results and rejects a wrong result", async (
   const context = new MessageContext();
   const good: AnalyticsResult = { key: "high-value", total: 60, kind: "multi" };
   const bad: AnalyticsResult = { key: "high-value", total: 59, kind: "multi" };
-  const result = new FunctionCollector<Error>((_context, error) => { throw error; });
+  const result = new FunctionCollector<Error>((_context, error) => {
+    throw error;
+  });
   const begin = await fn.beginRequest(context, undefined!);
   assert.equal(begin.context, context);
-  assert.doesNotThrow(() => fn.consumeMessage(begin.context, undefined!, begin.state, good, result));
-  assert.throws(() => fn.consumeMessage(begin.context, undefined!, begin.state, bad, result), /unexpected/);
+  assert.doesNotThrow(() =>
+    fn.consumeMessage(begin.context, undefined!, begin.state, good, result)
+  );
+  assert.throws(
+    () => fn.consumeMessage(begin.context, undefined!, begin.state, bad, result),
+    /unexpected/
+  );
   fn.endRequest(begin.context, undefined!, undefined, begin.state);
 });

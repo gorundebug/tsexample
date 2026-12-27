@@ -43,7 +43,7 @@ export class AnalyticsScheduleSourceDependencies {}
 
 export async function makeAnalyticsScheduleSource(
   _context: MessageContext,
-    _config: CronEndpointConfig,
+  _config: CronEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: AnalyticsScheduleSourceDependencies | undefined
 ): Promise<AnalyticsScheduleSource> {

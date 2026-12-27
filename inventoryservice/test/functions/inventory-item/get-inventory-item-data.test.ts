@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runtime";
 
-import type { InventoryFailure } from '../../../src/internal/types/inventory-failure.js';
+import type { InventoryFailure } from "../../../src/internal/types/inventory-failure.js";
 import type { OrderItemResult } from "@gorundebug/model";
 import { GetInventoryItemData } from "#internal/functions/inventory-item/get-inventory-item-data.js";
 import { TestTypedStream } from "../../support/stream.js";
@@ -22,7 +22,7 @@ void test("GetInventoryItemData reserves available stock", async () => {
     }),
     new FunctionCollector((_context, value) => {
       errors.push(value);
-    }),
+    })
   );
 
   assert.deepEqual(errors, []);
@@ -36,8 +36,8 @@ void test("GetInventoryItemData reserves available stock", async () => {
       reserved: true,
       status: "CONFIRMED",
       unitPrice: 12.5,
-      error: "",
-    },
+      error: ""
+    }
   ]);
 });
 
@@ -57,14 +57,14 @@ void test("GetInventoryItemData reports current stock without overdrawing it", a
     new TestTypedStream(),
     { orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 2 },
     out,
-    errorOut,
+    errorOut
   );
   await function_.process(
     new MessageContext(),
     new TestTypedStream(),
     { orderId: "order-2", itemId: "item-2", sku: "SKU-001", quantity: 2, unitPrice: 2 },
     out,
-    errorOut,
+    errorOut
   );
 
   assert.equal(errors.length, 1);
@@ -72,7 +72,11 @@ void test("GetInventoryItemData reports current stock without overdrawing it", a
   assert.ok(rejected !== undefined);
   assert.equal(rejected.availableQty, 2);
   assert.deepEqual(rejected.item, {
-    orderId: "order-1", itemId: "item-1", sku: "SKU-001", quantity: 3, unitPrice: 2,
+    orderId: "order-1",
+    itemId: "item-1",
+    sku: "SKU-001",
+    quantity: 3,
+    unitPrice: 2
   });
   assert.equal(results.length, 1);
   const accepted = results.at(0);

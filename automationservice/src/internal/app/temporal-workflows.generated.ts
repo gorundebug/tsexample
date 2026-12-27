@@ -2,13 +2,13 @@
 
 export {
   servicelibTemporalEndpointV1,
-  servicelibTemporalEndpointV1 as "servicelib.temporal-endpoint.v1",
+  servicelibTemporalEndpointV1 as "servicelib.temporal-endpoint.v1"
 } from "@gorundebug/tsservicelib/datasource/temporal/workflow";
 
 import {
   MessageContext,
   RuntimeConfig,
-  makeDefaultSerdeRegistry,
+  makeDefaultSerdeRegistry
 } from "@gorundebug/tsservicelib/runtime/graph";
 import {
   TemporalWorkflowEnvironment,
@@ -19,25 +19,21 @@ import {
   makeTemporalWorkflowSinkEndpointConsumerWithResult,
   type EndpointWireResult,
   type EndpointWorkflowRequest,
-  deserializeConfigSnapshot,
+  deserializeConfigSnapshot
 } from "@gorundebug/tsservicelib/datasource/temporal/workflow";
 
-import {
-  ConfigSnapshot,
-  EndpointIds,
-  ServiceIds,
-} from "../config/config-snapshot.generated.js";
+import { ConfigSnapshot, EndpointIds, ServiceIds } from "../config/config-snapshot.generated.js";
 import {
   defaultWorkflowMakers,
   initFunctions,
   initStreams,
-  registerGeneratedSerdes,
+  registerGeneratedSerdes
 } from "./graph.generated.js";
 import { customWorkflowMakersInit } from "./temporal-workflows.js";
 
 async function executeGeneratedWorkflow(
   request: EndpointWorkflowRequest,
-  endpointId: number,
+  endpointId: number
 ): Promise<EndpointWireResult> {
   const recordedConfig = deserializeConfigSnapshot(request.runtimeConfig);
   const runtime = new RuntimeConfig(recordedConfig);
@@ -58,14 +54,38 @@ async function executeGeneratedWorkflow(
   await customWorkflowMakersInit(context, makers);
   const functions = await initFunctions(context, config, environment, makers);
   const streams = initStreams(config, environment, functions);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.callFanOutActivityA, makers.temporalSubmissionOptions.callFanOutActivityA);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.callFanOutActivityB, makers.temporalSubmissionOptions.callFanOutActivityB);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.callFanOutActivityC, makers.temporalSubmissionOptions.callFanOutActivityC);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.submitActivityJob, makers.temporalSubmissionOptions.submitActivityJob);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.submitWorkflowJob, makers.temporalSubmissionOptions.submitWorkflowJob);
-  makeTemporalWorkflowSinkEndpointConsumer(streams.submitFanOutWorkflowJob, makers.temporalSubmissionOptions.submitFanOutWorkflowJob);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.callSequentialActivityA, makers.temporalSubmissionOptions.callSequentialActivityA);
-  makeTemporalWorkflowSinkEndpointConsumerWithResult(streams.callSequentialActivityB, makers.temporalSubmissionOptions.callSequentialActivityB);
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.callFanOutActivityA,
+    makers.temporalSubmissionOptions.callFanOutActivityA
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.callFanOutActivityB,
+    makers.temporalSubmissionOptions.callFanOutActivityB
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.callFanOutActivityC,
+    makers.temporalSubmissionOptions.callFanOutActivityC
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.submitActivityJob,
+    makers.temporalSubmissionOptions.submitActivityJob
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.submitWorkflowJob,
+    makers.temporalSubmissionOptions.submitWorkflowJob
+  );
+  makeTemporalWorkflowSinkEndpointConsumer(
+    streams.submitFanOutWorkflowJob,
+    makers.temporalSubmissionOptions.submitFanOutWorkflowJob
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.callSequentialActivityA,
+    makers.temporalSubmissionOptions.callSequentialActivityA
+  );
+  makeTemporalWorkflowSinkEndpointConsumerWithResult(
+    streams.callSequentialActivityB,
+    makers.temporalSubmissionOptions.callSequentialActivityB
+  );
 
   switch (endpointId) {
     case EndpointIds.FAN_OUT_WORKFLOW_JOB:
@@ -76,16 +96,16 @@ async function executeGeneratedWorkflow(
         activate: (messageContext, envelope) => {
           return streams.consumeFanOutWorkflowJob.consume(
             messageContext,
-            streams.consumeFanOutWorkflowJob.serde().deserialize(Uint8Array.from(envelope.payload)),
+            streams.consumeFanOutWorkflowJob.serde().deserialize(Uint8Array.from(envelope.payload))
           );
-        },
+        }
       });
     case EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE:
       return executeTemporalScheduleWorkflowEndpoint({
         request,
         environment,
         stream: streams.temporalWorkflowSchedule,
-        handler: functions.temporalWorkflowSchedule,
+        handler: functions.temporalWorkflowSchedule
       });
     case EndpointIds.WORKFLOW_JOB:
       return executeTemporalWorkflowEndpoint({
@@ -95,31 +115,29 @@ async function executeGeneratedWorkflow(
         activate: (messageContext, envelope) => {
           return streams.consumeWorkflowJob.consume(
             messageContext,
-            streams.consumeWorkflowJob.serde().deserialize(Uint8Array.from(envelope.payload)),
+            streams.consumeWorkflowJob.serde().deserialize(Uint8Array.from(envelope.payload))
           );
-        },
+        }
       });
     default:
       throw new Error(`unknown generated Temporal Workflow endpoint ${String(endpointId)}`);
   }
 }
 async function fanOutWorkflowJobWorkflow(
-  request: EndpointWorkflowRequest,
+  request: EndpointWorkflowRequest
 ): Promise<EndpointWireResult> {
   return executeGeneratedWorkflow(request, EndpointIds.FAN_OUT_WORKFLOW_JOB);
 }
 
 export { fanOutWorkflowJobWorkflow as "temporal.endpoint.fan_out_workflow_job.workflow.v1" };
 async function temporalWorkflowScheduleWorkflow(
-  request: EndpointWorkflowRequest,
+  request: EndpointWorkflowRequest
 ): Promise<EndpointWireResult> {
   return executeGeneratedWorkflow(request, EndpointIds.TEMPORAL_WORKFLOW_SCHEDULE);
 }
 
 export { temporalWorkflowScheduleWorkflow as "temporal.endpoint.temporal_workflow_schedule.workflow.v1" };
-async function workflowJobWorkflow(
-  request: EndpointWorkflowRequest,
-): Promise<EndpointWireResult> {
+async function workflowJobWorkflow(request: EndpointWorkflowRequest): Promise<EndpointWireResult> {
   return executeGeneratedWorkflow(request, EndpointIds.WORKFLOW_JOB);
 }
 

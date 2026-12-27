@@ -1,17 +1,21 @@
 import type { FilterStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime/graph";
 import type {
-  FilterFunction,
-} from "@gorundebug/tsservicelib/transformation";
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime/graph";
+import type { FilterFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 /** Keep intermediate analytics events whose cycle counter is below three. */
 export class ContinueCycleAnalytics implements FilterFunction<AnalyticsEvent> {
   public filter(context: MessageContext, stream: Stream, value: Readonly<AnalyticsEvent>): boolean {
-    void context; void stream;
+    void context;
+    void stream;
     return value.value < 3;
   }
 }
@@ -21,10 +25,11 @@ export class ContinueCycleAnalyticsDependencies {}
 
 export async function makeContinueCycleAnalytics(
   context: MessageContext,
-    _config: FilterStreamConfig,
+  _config: FilterStreamConfig,
   environment: ServiceEnvironment,
-  _dependencies: ContinueCycleAnalyticsDependencies | undefined,
+  _dependencies: ContinueCycleAnalyticsDependencies | undefined
 ): Promise<ContinueCycleAnalytics> {
-  void context; void environment;
+  void context;
+  void environment;
   return new ContinueCycleAnalytics();
 }

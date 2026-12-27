@@ -3,11 +3,11 @@ import { makeCronEndpointConsumer } from "@gorundebug/tsservicelib/datasource/cr
 import { makeTemporalConnector } from "@gorundebug/tsservicelib/datasource/temporal";
 import {
   makeTemporalEndpointConsumerWithHandler,
-  makeTemporalScheduleEndpointConsumer,
+  makeTemporalScheduleEndpointConsumer
 } from "@gorundebug/tsservicelib/datasource/temporal";
 import {
   makeTemporalSinkEndpointConsumerWithHandler,
-  makeTemporalSinkEndpointConsumerWithResultHandler,
+  makeTemporalSinkEndpointConsumerWithResultHandler
 } from "@gorundebug/tsservicelib/datasink/temporal";
 
 import type { ServiceClients } from "./clients.generated.js";
@@ -19,27 +19,89 @@ function initDataConnectors(
   streams: ServiceStreams,
   functions: ServiceFunctions,
   clients: ServiceClients,
-  _makers: ServiceMakers,
+  _makers: ServiceMakers
 ) {
-  const consumeActivityJob = makeTemporalEndpointConsumerWithHandler(streams.consumeActivityJob, functions.consumeActivityJob);
-  const consumeFanOutActivityA = makeTemporalEndpointConsumerWithHandler(streams.consumeFanOutActivityA, functions.consumeFanOutActivityA);
-  const consumeFanOutActivityB = makeTemporalEndpointConsumerWithHandler(streams.consumeFanOutActivityB, functions.consumeFanOutActivityB);
-  const consumeFanOutActivityC = makeTemporalEndpointConsumerWithHandler(streams.consumeFanOutActivityC, functions.consumeFanOutActivityC);
-  const consumeFanOutWorkflowJob = makeTemporalEndpointConsumerWithHandler(streams.consumeFanOutWorkflowJob, functions.consumeFanOutWorkflowJob);
-  const callFanOutActivityA = makeTemporalSinkEndpointConsumerWithResultHandler(streams.callFanOutActivityA, functions.callFanOutActivityA, _makers.temporalSubmissionOptions.callFanOutActivityA);
-  const callFanOutActivityB = makeTemporalSinkEndpointConsumerWithResultHandler(streams.callFanOutActivityB, functions.callFanOutActivityB, _makers.temporalSubmissionOptions.callFanOutActivityB);
-  const callFanOutActivityC = makeTemporalSinkEndpointConsumerWithResultHandler(streams.callFanOutActivityC, functions.callFanOutActivityC, _makers.temporalSubmissionOptions.callFanOutActivityC);
-  const temporalActivitySchedule = makeTemporalScheduleEndpointConsumer(streams.temporalActivitySchedule, functions.temporalActivitySchedule);
-  const temporalWorkflowSchedule = makeTemporalScheduleEndpointConsumer(streams.temporalWorkflowSchedule, functions.temporalWorkflowSchedule);
-  const consumeSequentialActivityA = makeTemporalEndpointConsumerWithHandler(streams.consumeSequentialActivityA, functions.consumeSequentialActivityA);
-  const consumeSequentialActivityB = makeTemporalEndpointConsumerWithHandler(streams.consumeSequentialActivityB, functions.consumeSequentialActivityB);
+  const consumeActivityJob = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeActivityJob,
+    functions.consumeActivityJob
+  );
+  const consumeFanOutActivityA = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeFanOutActivityA,
+    functions.consumeFanOutActivityA
+  );
+  const consumeFanOutActivityB = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeFanOutActivityB,
+    functions.consumeFanOutActivityB
+  );
+  const consumeFanOutActivityC = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeFanOutActivityC,
+    functions.consumeFanOutActivityC
+  );
+  const consumeFanOutWorkflowJob = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeFanOutWorkflowJob,
+    functions.consumeFanOutWorkflowJob
+  );
+  const callFanOutActivityA = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.callFanOutActivityA,
+    functions.callFanOutActivityA,
+    _makers.temporalSubmissionOptions.callFanOutActivityA
+  );
+  const callFanOutActivityB = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.callFanOutActivityB,
+    functions.callFanOutActivityB,
+    _makers.temporalSubmissionOptions.callFanOutActivityB
+  );
+  const callFanOutActivityC = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.callFanOutActivityC,
+    functions.callFanOutActivityC,
+    _makers.temporalSubmissionOptions.callFanOutActivityC
+  );
+  const temporalActivitySchedule = makeTemporalScheduleEndpointConsumer(
+    streams.temporalActivitySchedule,
+    functions.temporalActivitySchedule
+  );
+  const temporalWorkflowSchedule = makeTemporalScheduleEndpointConsumer(
+    streams.temporalWorkflowSchedule,
+    functions.temporalWorkflowSchedule
+  );
+  const consumeSequentialActivityA = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeSequentialActivityA,
+    functions.consumeSequentialActivityA
+  );
+  const consumeSequentialActivityB = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeSequentialActivityB,
+    functions.consumeSequentialActivityB
+  );
   const localSchedule = makeCronEndpointConsumer(streams.localSchedule, functions.localSchedule);
-  const submitActivityJob = makeTemporalSinkEndpointConsumerWithResultHandler(streams.submitActivityJob, functions.submitActivityJob, _makers.temporalSubmissionOptions.submitActivityJob);
-  const submitWorkflowJob = makeTemporalSinkEndpointConsumerWithResultHandler(streams.submitWorkflowJob, functions.submitWorkflowJob, _makers.temporalSubmissionOptions.submitWorkflowJob);
-  const submitFanOutWorkflowJob = makeTemporalSinkEndpointConsumerWithHandler(streams.submitFanOutWorkflowJob, functions.submitFanOutWorkflowJob, _makers.temporalSubmissionOptions.submitFanOutWorkflowJob);
-  const consumeWorkflowJob = makeTemporalEndpointConsumerWithHandler(streams.consumeWorkflowJob, functions.consumeWorkflowJob);
-  const callSequentialActivityA = makeTemporalSinkEndpointConsumerWithResultHandler(streams.callSequentialActivityA, functions.callSequentialActivityA, _makers.temporalSubmissionOptions.callSequentialActivityA);
-  const callSequentialActivityB = makeTemporalSinkEndpointConsumerWithResultHandler(streams.callSequentialActivityB, functions.callSequentialActivityB, _makers.temporalSubmissionOptions.callSequentialActivityB);
+  const submitActivityJob = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.submitActivityJob,
+    functions.submitActivityJob,
+    _makers.temporalSubmissionOptions.submitActivityJob
+  );
+  const submitWorkflowJob = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.submitWorkflowJob,
+    functions.submitWorkflowJob,
+    _makers.temporalSubmissionOptions.submitWorkflowJob
+  );
+  const submitFanOutWorkflowJob = makeTemporalSinkEndpointConsumerWithHandler(
+    streams.submitFanOutWorkflowJob,
+    functions.submitFanOutWorkflowJob,
+    _makers.temporalSubmissionOptions.submitFanOutWorkflowJob
+  );
+  const consumeWorkflowJob = makeTemporalEndpointConsumerWithHandler(
+    streams.consumeWorkflowJob,
+    functions.consumeWorkflowJob
+  );
+  const callSequentialActivityA = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.callSequentialActivityA,
+    functions.callSequentialActivityA,
+    _makers.temporalSubmissionOptions.callSequentialActivityA
+  );
+  const callSequentialActivityB = makeTemporalSinkEndpointConsumerWithResultHandler(
+    streams.callSequentialActivityB,
+    functions.callSequentialActivityB,
+    _makers.temporalSubmissionOptions.callSequentialActivityB
+  );
   return {
     dataConnectors: {
       consumeActivityJob,
@@ -60,22 +122,25 @@ function initDataConnectors(
       submitFanOutWorkflowJob,
       consumeWorkflowJob,
       callSequentialActivityA,
-      callSequentialActivityB,
+      callSequentialActivityB
     },
-    handlers: {
-    },
+    handlers: {}
   };
 }
 
 export type ServiceDataConnectors = ReturnType<typeof initDataConnectors>["dataConnectors"];
 export type ServiceHandlers = ReturnType<typeof initDataConnectors>["handlers"];
 
-
 export class ServiceEndpoints {
   public dataConnectors!: ServiceDataConnectors;
   public handlers!: ServiceHandlers;
 
-  public bind(streams: ServiceStreams, functions: ServiceFunctions, clients: ServiceClients, makers: ServiceMakers) {
+  public bind(
+    streams: ServiceStreams,
+    functions: ServiceFunctions,
+    clients: ServiceClients,
+    makers: ServiceMakers
+  ) {
     const bindings = initDataConnectors(streams, functions, clients, makers);
     this.dataConnectors = bindings.dataConnectors;
     this.handlers = bindings.handlers;

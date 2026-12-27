@@ -6,9 +6,14 @@ import { ObserveActivityResult } from "#internal/functions/automation/observe-ac
 void test("Returns expected typed job result", async () => {
   const context = new MessageContext();
   const collected: string[] = [];
-  await new ObserveActivityResult().map(context, undefined!, "job-1", new FunctionCollector((actualContext, value) => {
-    assert.equal(actualContext, context);
-    collected.push(value);
-  }));
+  await new ObserveActivityResult().map(
+    context,
+    undefined!,
+    "job-1",
+    new FunctionCollector((actualContext, value) => {
+      assert.equal(actualContext, context);
+      collected.push(value);
+    })
+  );
   assert.deepEqual(collected, ["job-1"]);
 });

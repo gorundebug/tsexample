@@ -2,11 +2,26 @@
 
 import type { RuntimeEnvironment } from "@gorundebug/tsservicelib/runtime/graph";
 import {
-  makeCaseStream, makeDelayStream, makeFilterStream, makeFlatMapIterableStream,
-  makeFlatMapStream, makeInputStream, makeJoinStream, makeKeyByStream,
-  makeLinkStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
-  makeMultiJoinStream, makeProcessStream, makeQueryStream, makeSinkStream,
-  makeSinkStreamWithResult, makeSplitStream, makeSubStream, makeWhenStream,
+  makeCaseStream,
+  makeDelayStream,
+  makeFilterStream,
+  makeFlatMapIterableStream,
+  makeFlatMapStream,
+  makeInputStream,
+  makeJoinStream,
+  makeKeyByStream,
+  makeLinkStream,
+  makeMapStream,
+  makeMergeStream,
+  makeMultiJoinLink,
+  makeMultiJoinStream,
+  makeProcessStream,
+  makeQueryStream,
+  makeSinkStream,
+  makeSinkStreamWithResult,
+  makeSplitStream,
+  makeSubStream,
+  makeWhenStream
 } from "@gorundebug/tsservicelib/operators";
 import type { KeyValue } from "@gorundebug/tsservicelib/runtime/graph";
 
@@ -51,243 +66,315 @@ export class ServiceStreams {
   public analyzeAnalyticsSubstream!: ReturnType<typeof initAnalyzeAnalyticsSubstreamStream>;
   public buildSubstreamAnalyticsResult!: ReturnType<typeof initBuildSubstreamAnalyticsResultStream>;
 
-  public initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): void {
+  public initStreams(
+    config: ConfigSnapshot,
+    environment: RuntimeEnvironment,
+    functions: ServiceFunctions
+  ): void {
     const initializedCycleAnalyticsLink = initCycleAnalyticsLinkStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.cycleAnalyticsLink = initializedCycleAnalyticsLink;
     const initializedConsumeOrderProcessed = initConsumeOrderProcessedStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeOrderProcessed = initializedConsumeOrderProcessed;
     const initializedCountOrderProcessed = initCountOrderProcessedStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeOrderProcessed,
       undefined,
-      [],
+      []
     );
     this.countOrderProcessed = initializedCountOrderProcessed;
     const initializedAnalyticsSchedule = initAnalyticsScheduleStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.analyticsSchedule = initializedAnalyticsSchedule;
     const initializedAnalyticsOrders = initAnalyticsOrdersStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.analyticsOrders = initializedAnalyticsOrders;
     const initializedAnalyticsPayments = initAnalyticsPaymentsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.analyticsPayments = initializedAnalyticsPayments;
     const initializedAnalyticsShipments = initAnalyticsShipmentsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.analyticsShipments = initializedAnalyticsShipments;
     const initializedSplitAnalyticsOrders = initSplitAnalyticsOrdersStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.analyticsOrders,
       undefined,
-      [],
+      []
     );
     this.splitAnalyticsOrders = initializedSplitAnalyticsOrders;
     const initializedSplitAnalyticsPayments = initSplitAnalyticsPaymentsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.analyticsPayments,
       undefined,
-      [],
+      []
     );
     this.splitAnalyticsPayments = initializedSplitAnalyticsPayments;
     const initializedCycleAnalyticsInput = initCycleAnalyticsInputStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.cycleAnalyticsInput = initializedCycleAnalyticsInput;
     const initializedMergeCycleAnalytics = initMergeCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [this.cycleAnalyticsInput, this.cycleAnalyticsLink],
+      [this.cycleAnalyticsInput, this.cycleAnalyticsLink]
     );
     this.mergeCycleAnalytics = initializedMergeCycleAnalytics;
     const initializedAdvanceCycleAnalytics = initAdvanceCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.mergeCycleAnalytics,
       undefined,
-      [],
+      []
     );
     this.advanceCycleAnalytics = initializedAdvanceCycleAnalytics;
     const initializedSplitCycleAnalytics = initSplitCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.advanceCycleAnalytics,
       undefined,
-      [],
+      []
     );
     this.splitCycleAnalytics = initializedSplitCycleAnalytics;
     const initializedCompleteCycleAnalytics = initCompleteCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitCycleAnalytics.addStream(),
       undefined,
-      [],
+      []
     );
     this.completeCycleAnalytics = initializedCompleteCycleAnalytics;
     const initializedContinueCycleAnalytics = initContinueCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitCycleAnalytics.addStream(),
       undefined,
-      [],
+      []
     );
     this.continueCycleAnalytics = initializedContinueCycleAnalytics;
     const initializedWriteCycleAnalytics = initWriteCycleAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.completeCycleAnalytics,
       undefined,
-      [],
+      []
     );
     this.writeCycleAnalytics = initializedWriteCycleAnalytics;
     const initializedSubstreamAnalyticsInput = initSubstreamAnalyticsInputStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.substreamAnalyticsInput = initializedSubstreamAnalyticsInput;
     const initializedInvokeAnalyticsSubstream = initInvokeAnalyticsSubstreamStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.substreamAnalyticsInput,
       undefined,
-      [],
+      []
     );
     this.invokeAnalyticsSubstream = initializedInvokeAnalyticsSubstream;
     const initializedWriteSubstreamAnalytics = initWriteSubstreamAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.invokeAnalyticsSubstream,
       undefined,
-      [],
+      []
     );
     this.writeSubstreamAnalytics = initializedWriteSubstreamAnalytics;
     const initializedKeyOrdersForJoin = initKeyOrdersForJoinStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitAnalyticsOrders.addStream(),
       undefined,
-      [],
+      []
     );
     this.keyOrdersForJoin = initializedKeyOrdersForJoin;
     const initializedKeyPaymentsForJoin = initKeyPaymentsForJoinStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitAnalyticsPayments.addStream(),
       undefined,
-      [],
+      []
     );
     this.keyPaymentsForJoin = initializedKeyPaymentsForJoin;
     const initializedJoinOrderPaymentAnalytics = initJoinOrderPaymentAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.keyOrdersForJoin,
       this.keyPaymentsForJoin,
-      [],
+      []
     );
     this.joinOrderPaymentAnalytics = initializedJoinOrderPaymentAnalytics;
     const initializedWriteJoinedAnalytics = initWriteJoinedAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.joinOrderPaymentAnalytics,
       undefined,
-      [],
+      []
     );
     this.writeJoinedAnalytics = initializedWriteJoinedAnalytics;
     const initializedKeyOrdersForMultiJoin = initKeyOrdersForMultiJoinStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitAnalyticsOrders.addStream(),
       undefined,
-      [],
+      []
     );
     this.keyOrdersForMultiJoin = initializedKeyOrdersForMultiJoin;
     const initializedKeyPaymentsForMultiJoin = initKeyPaymentsForMultiJoinStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitAnalyticsPayments.addStream(),
       undefined,
-      [],
+      []
     );
     this.keyPaymentsForMultiJoin = initializedKeyPaymentsForMultiJoin;
     const initializedKeyShipmentsForMultiJoin = initKeyShipmentsForMultiJoinStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.analyticsShipments,
       undefined,
-      [],
+      []
     );
     this.keyShipmentsForMultiJoin = initializedKeyShipmentsForMultiJoin;
     const initializedMultiJoinAnalyticsEvents = initMultiJoinAnalyticsEventsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.keyOrdersForMultiJoin,
       undefined,
-      [this.keyPaymentsForMultiJoin, this.keyShipmentsForMultiJoin],
+      [this.keyPaymentsForMultiJoin, this.keyShipmentsForMultiJoin]
     );
     this.multiJoinAnalyticsEvents = initializedMultiJoinAnalyticsEvents;
     const initializedRouteAnalyticsResult = initRouteAnalyticsResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.multiJoinAnalyticsEvents,
       undefined,
-      [],
+      []
     );
     this.routeAnalyticsResult = initializedRouteAnalyticsResult;
     const initializedHighValueAnalytics = initHighValueAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.routeAnalyticsResult,
       undefined,
-      [],
+      []
     );
     this.highValueAnalytics = initializedHighValueAnalytics;
     const initializedStandardAnalytics = initStandardAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.routeAnalyticsResult,
       undefined,
-      [],
+      []
     );
     this.standardAnalytics = initializedStandardAnalytics;
     const initializedWriteHighValueAnalytics = initWriteHighValueAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.highValueAnalytics,
       undefined,
-      [],
+      []
     );
     this.writeHighValueAnalytics = initializedWriteHighValueAnalytics;
     const initializedWriteStandardAnalytics = initWriteStandardAnalyticsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.standardAnalytics,
       undefined,
-      [],
+      []
     );
     this.writeStandardAnalytics = initializedWriteStandardAnalytics;
     const initializedAnalyzeAnalyticsSubstream = initAnalyzeAnalyticsSubstreamStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.analyzeAnalyticsSubstream = initializedAnalyzeAnalyticsSubstream;
     const initializedBuildSubstreamAnalyticsResult = initBuildSubstreamAnalyticsResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.analyzeAnalyticsSubstream,
       undefined,
-      [],
+      []
     );
     this.buildSubstreamAnalyticsResult = initializedBuildSubstreamAnalyticsResult;
   }
@@ -299,7 +386,11 @@ export class ServiceStreams {
   }
 }
 
-export function initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): ServiceStreams {
+export function initStreams(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions
+): ServiceStreams {
   const streams = new ServiceStreams();
   streams.initStreams(config, environment, functions);
   streams.build();
@@ -311,9 +402,12 @@ export function initCycleAnalyticsLinkStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeLinkStream<AnalyticsEvent>(config.named.streams.cycleAnalyticsLink, environment);
+  const stream = makeLinkStream<AnalyticsEvent>(
+    config.named.streams.cycleAnalyticsLink,
+    environment
+  );
   return stream;
 }
 export function initConsumeOrderProcessedStream(
@@ -322,9 +416,12 @@ export function initConsumeOrderProcessedStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<OrderProcessed, OrderProcessed, Error>(config.named.streams.consumeOrderProcessed, environment);
+  const stream = makeInputStream<OrderProcessed, OrderProcessed, Error>(
+    config.named.streams.consumeOrderProcessed,
+    environment
+  );
   return stream;
 }
 export function initCountOrderProcessedStream(
@@ -333,9 +430,13 @@ export function initCountOrderProcessedStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeProcessStream<OrderProcessed, OrderProcessed, Error>(config.named.streams.countOrderProcessed, source as never, functions.countOrderProcessed);
+  const stream = makeProcessStream<OrderProcessed, OrderProcessed, Error>(
+    config.named.streams.countOrderProcessed,
+    source as never,
+    functions.countOrderProcessed
+  );
   return stream;
 }
 export function initAnalyticsScheduleStream(
@@ -344,9 +445,12 @@ export function initAnalyticsScheduleStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, unknown, Error>(config.named.streams.analyticsSchedule, environment);
+  const stream = makeInputStream<string, unknown, Error>(
+    config.named.streams.analyticsSchedule,
+    environment
+  );
   return stream;
 }
 export function initAnalyticsOrdersStream(
@@ -355,9 +459,12 @@ export function initAnalyticsOrdersStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.analyticsOrders, environment);
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(
+    config.named.streams.analyticsOrders,
+    environment
+  );
   return stream;
 }
 export function initAnalyticsPaymentsStream(
@@ -366,9 +473,12 @@ export function initAnalyticsPaymentsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.analyticsPayments, environment);
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(
+    config.named.streams.analyticsPayments,
+    environment
+  );
   return stream;
 }
 export function initAnalyticsShipmentsStream(
@@ -377,9 +487,12 @@ export function initAnalyticsShipmentsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.analyticsShipments, environment);
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(
+    config.named.streams.analyticsShipments,
+    environment
+  );
   return stream;
 }
 export function initSplitAnalyticsOrdersStream(
@@ -388,9 +501,12 @@ export function initSplitAnalyticsOrdersStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSplitStream<AnalyticsEvent>(config.named.streams.splitAnalyticsOrders, source as never);
+  const stream = makeSplitStream<AnalyticsEvent>(
+    config.named.streams.splitAnalyticsOrders,
+    source as never
+  );
   return stream;
 }
 export function initSplitAnalyticsPaymentsStream(
@@ -399,9 +515,12 @@ export function initSplitAnalyticsPaymentsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSplitStream<AnalyticsEvent>(config.named.streams.splitAnalyticsPayments, source as never);
+  const stream = makeSplitStream<AnalyticsEvent>(
+    config.named.streams.splitAnalyticsPayments,
+    source as never
+  );
   return stream;
 }
 export function initCycleAnalyticsInputStream(
@@ -410,9 +529,12 @@ export function initCycleAnalyticsInputStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.cycleAnalyticsInput, environment);
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(
+    config.named.streams.cycleAnalyticsInput,
+    environment
+  );
   return stream;
 }
 export function initMergeCycleAnalyticsStream(
@@ -421,9 +543,13 @@ export function initMergeCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMergeStream<AnalyticsEvent>(config.named.streams.mergeCycleAnalytics, sources[0] as never, sources[1] as never);
+  const stream = makeMergeStream<AnalyticsEvent>(
+    config.named.streams.mergeCycleAnalytics,
+    sources[0] as never,
+    sources[1] as never
+  );
   return stream;
 }
 export function initAdvanceCycleAnalyticsStream(
@@ -432,9 +558,13 @@ export function initAdvanceCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<AnalyticsEvent, AnalyticsEvent>(config.named.streams.advanceCycleAnalytics, source as never, functions.advanceCycleAnalytics);
+  const stream = makeMapStream<AnalyticsEvent, AnalyticsEvent>(
+    config.named.streams.advanceCycleAnalytics,
+    source as never,
+    functions.advanceCycleAnalytics
+  );
   return stream;
 }
 export function initSplitCycleAnalyticsStream(
@@ -443,9 +573,12 @@ export function initSplitCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSplitStream<AnalyticsEvent>(config.named.streams.splitCycleAnalytics, source as never);
+  const stream = makeSplitStream<AnalyticsEvent>(
+    config.named.streams.splitCycleAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initCompleteCycleAnalyticsStream(
@@ -454,9 +587,13 @@ export function initCompleteCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeFilterStream<AnalyticsEvent>(config.named.streams.completeCycleAnalytics, source as never, functions.completeCycleAnalytics);
+  const stream = makeFilterStream<AnalyticsEvent>(
+    config.named.streams.completeCycleAnalytics,
+    source as never,
+    functions.completeCycleAnalytics
+  );
   return stream;
 }
 export function initContinueCycleAnalyticsStream(
@@ -465,9 +602,13 @@ export function initContinueCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeFilterStream<AnalyticsEvent>(config.named.streams.continueCycleAnalytics, source as never, functions.continueCycleAnalytics);
+  const stream = makeFilterStream<AnalyticsEvent>(
+    config.named.streams.continueCycleAnalytics,
+    source as never,
+    functions.continueCycleAnalytics
+  );
   return stream;
 }
 export function initWriteCycleAnalyticsStream(
@@ -476,9 +617,12 @@ export function initWriteCycleAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<AnalyticsEvent, Error>(config.named.streams.writeCycleAnalytics, source as never);
+  const stream = makeSinkStream<AnalyticsEvent, Error>(
+    config.named.streams.writeCycleAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initSubstreamAnalyticsInputStream(
@@ -487,9 +631,12 @@ export function initSubstreamAnalyticsInputStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(config.named.streams.substreamAnalyticsInput, environment);
+  const stream = makeInputStream<AnalyticsEvent, unknown, Error>(
+    config.named.streams.substreamAnalyticsInput,
+    environment
+  );
   return stream;
 }
 export function initInvokeAnalyticsSubstreamStream(
@@ -498,9 +645,13 @@ export function initInvokeAnalyticsSubstreamStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.invokeAnalyticsSubstream, source as never, functions.invokeAnalyticsSubstream);
+  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(
+    config.named.streams.invokeAnalyticsSubstream,
+    source as never,
+    functions.invokeAnalyticsSubstream
+  );
   return stream;
 }
 export function initWriteSubstreamAnalyticsStream(
@@ -509,9 +660,12 @@ export function initWriteSubstreamAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeSubstreamAnalytics, source as never);
+  const stream = makeSinkStream<AnalyticsResult, Error>(
+    config.named.streams.writeSubstreamAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initKeyOrdersForJoinStream(
@@ -520,9 +674,13 @@ export function initKeyOrdersForJoinStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(config.named.streams.keyOrdersForJoin, source as never, functions.keyOrdersForJoin);
+  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(
+    config.named.streams.keyOrdersForJoin,
+    source as never,
+    functions.keyOrdersForJoin
+  );
   return stream;
 }
 export function initKeyPaymentsForJoinStream(
@@ -531,9 +689,13 @@ export function initKeyPaymentsForJoinStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(config.named.streams.keyPaymentsForJoin, source as never, functions.keyPaymentsForJoin);
+  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(
+    config.named.streams.keyPaymentsForJoin,
+    source as never,
+    functions.keyPaymentsForJoin
+  );
   return stream;
 }
 export function initJoinOrderPaymentAnalyticsStream(
@@ -542,9 +704,14 @@ export function initJoinOrderPaymentAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeJoinStream<string, AnalyticsEvent, AnalyticsEvent, AnalyticsResult>(config.named.streams.joinOrderPaymentAnalytics, source as never, right as never, functions.joinOrderPaymentAnalytics);
+  const stream = makeJoinStream<string, AnalyticsEvent, AnalyticsEvent, AnalyticsResult>(
+    config.named.streams.joinOrderPaymentAnalytics,
+    source as never,
+    right as never,
+    functions.joinOrderPaymentAnalytics
+  );
   return stream;
 }
 export function initWriteJoinedAnalyticsStream(
@@ -553,9 +720,12 @@ export function initWriteJoinedAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeJoinedAnalytics, source as never);
+  const stream = makeSinkStream<AnalyticsResult, Error>(
+    config.named.streams.writeJoinedAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initKeyOrdersForMultiJoinStream(
@@ -564,9 +734,13 @@ export function initKeyOrdersForMultiJoinStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(config.named.streams.keyOrdersForMultiJoin, source as never, functions.keyOrdersForMultiJoin);
+  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(
+    config.named.streams.keyOrdersForMultiJoin,
+    source as never,
+    functions.keyOrdersForMultiJoin
+  );
   return stream;
 }
 export function initKeyPaymentsForMultiJoinStream(
@@ -575,9 +749,13 @@ export function initKeyPaymentsForMultiJoinStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(config.named.streams.keyPaymentsForMultiJoin, source as never, functions.keyPaymentsForMultiJoin);
+  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(
+    config.named.streams.keyPaymentsForMultiJoin,
+    source as never,
+    functions.keyPaymentsForMultiJoin
+  );
   return stream;
 }
 export function initKeyShipmentsForMultiJoinStream(
@@ -586,9 +764,13 @@ export function initKeyShipmentsForMultiJoinStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(config.named.streams.keyShipmentsForMultiJoin, source as never, functions.keyShipmentsForMultiJoin);
+  const stream = makeKeyByStream<AnalyticsEvent, string, AnalyticsEvent>(
+    config.named.streams.keyShipmentsForMultiJoin,
+    source as never,
+    functions.keyShipmentsForMultiJoin
+  );
   return stream;
 }
 export function initMultiJoinAnalyticsEventsStream(
@@ -597,9 +779,13 @@ export function initMultiJoinAnalyticsEventsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMultiJoinStream<string, AnalyticsEvent, AnalyticsResult>(config.named.streams.multiJoinAnalyticsEvents, source as never, functions.multiJoinAnalyticsEvents);
+  const stream = makeMultiJoinStream<string, AnalyticsEvent, AnalyticsResult>(
+    config.named.streams.multiJoinAnalyticsEvents,
+    source as never,
+    functions.multiJoinAnalyticsEvents
+  );
   makeMultiJoinLink(stream, sources[0] as never);
   makeMultiJoinLink(stream, sources[1] as never);
   return stream;
@@ -610,9 +796,13 @@ export function initRouteAnalyticsResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeCaseStream<AnalyticsResult>(config.named.streams.routeAnalyticsResult, source as never, functions.routeAnalyticsResult);
+  const stream = makeCaseStream<AnalyticsResult>(
+    config.named.streams.routeAnalyticsResult,
+    source as never,
+    functions.routeAnalyticsResult
+  );
   return stream;
 }
 export function initHighValueAnalyticsStream(
@@ -621,9 +811,12 @@ export function initHighValueAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeWhenStream<AnalyticsResult, AnalyticsResult>(config.named.streams.highValueAnalytics, source as never);
+  const stream = makeWhenStream<AnalyticsResult, AnalyticsResult>(
+    config.named.streams.highValueAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initStandardAnalyticsStream(
@@ -632,9 +825,12 @@ export function initStandardAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeWhenStream<AnalyticsResult, AnalyticsResult>(config.named.streams.standardAnalytics, source as never);
+  const stream = makeWhenStream<AnalyticsResult, AnalyticsResult>(
+    config.named.streams.standardAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initWriteHighValueAnalyticsStream(
@@ -643,9 +839,12 @@ export function initWriteHighValueAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeHighValueAnalytics, source as never);
+  const stream = makeSinkStream<AnalyticsResult, Error>(
+    config.named.streams.writeHighValueAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initWriteStandardAnalyticsStream(
@@ -654,9 +853,12 @@ export function initWriteStandardAnalyticsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<AnalyticsResult, Error>(config.named.streams.writeStandardAnalytics, source as never);
+  const stream = makeSinkStream<AnalyticsResult, Error>(
+    config.named.streams.writeStandardAnalytics,
+    source as never
+  );
   return stream;
 }
 export function initAnalyzeAnalyticsSubstreamStream(
@@ -665,9 +867,12 @@ export function initAnalyzeAnalyticsSubstreamStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSubStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.analyzeAnalyticsSubstream, environment);
+  const stream = makeSubStream<AnalyticsEvent, AnalyticsResult>(
+    config.named.streams.analyzeAnalyticsSubstream,
+    environment
+  );
   return stream;
 }
 export function initBuildSubstreamAnalyticsResultStream(
@@ -676,8 +881,12 @@ export function initBuildSubstreamAnalyticsResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(config.named.streams.buildSubstreamAnalyticsResult, source as never, functions.buildSubstreamAnalyticsResult);
+  const stream = makeMapStream<AnalyticsEvent, AnalyticsResult>(
+    config.named.streams.buildSubstreamAnalyticsResult,
+    source as never,
+    functions.buildSubstreamAnalyticsResult
+  );
   return stream;
 }

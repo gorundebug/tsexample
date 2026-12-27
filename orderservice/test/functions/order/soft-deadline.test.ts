@@ -7,8 +7,12 @@ import { SoftDeadline } from "#internal/functions/order/soft-deadline.js";
 import { delayStream } from "../../support/stream.js";
 
 const order = {
-  id: "order-1", customerId: "customer-1", items: [], totalAmount: 0,
-  createdAt: new Date(), traceId: "",
+  id: "order-1",
+  customerId: "customer-1",
+  items: [],
+  totalAmount: 0,
+  createdAt: new Date(),
+  traceId: ""
 };
 
 void test("SoftDeadline reserves the configured response margin", () => {
@@ -22,5 +26,8 @@ void test("SoftDeadline uses the configured duration without a request deadline"
 });
 
 void test("SoftDeadline clamps a margin beyond the request deadline to zero", () => {
-  assert.equal(new SoftDeadline(5000).duration(new MessageContext().bounded(100), delayStream(5_000), order), 0);
+  assert.equal(
+    new SoftDeadline(5000).duration(new MessageContext().bounded(100), delayStream(5_000), order),
+    0
+  );
 });

@@ -24,7 +24,7 @@ import {
   type ServiceConfigDocument,
   type SinkStreamConfigDocument,
   type SplitStreamConfigDocument,
-  type TypeConfigDocument,
+  type TypeConfigDocument
 } from "@gorundebug/tsservicelib/runtime/config";
 
 import { ConfigSnapshot } from "./config-snapshot.generated.js";
@@ -34,415 +34,421 @@ export {
   EndpointIds,
   ServiceIds,
   StreamIds,
-  type NamedConfig,
+  type NamedConfig
 } from "./config-snapshot.generated.js";
 
 interface DefaultConfig {
   readonly services: {
-    readonly "orderService": ServiceConfigDocument;
+    readonly orderService: ServiceConfigDocument;
   };
   readonly streams: {
-    readonly "convertOrder": ConvertStreamConfigDocument;
-    readonly "mapOrderItemResultToOrderState": MapStreamConfigDocument;
-    readonly "mapToOrderProcessed": MapStreamConfigDocument;
-    readonly "mapToOrderState": MapStreamConfigDocument;
-    readonly "mergeResults": MergeStreamConfigDocument;
-    readonly "processOrder": InputStreamConfigDocument;
-    readonly "processOrderItem": SinkStreamConfigDocument;
-    readonly "processOrderItems": FlatMapStreamConfigDocument;
-    readonly "publishOrderProcessed": SinkStreamConfigDocument;
-    readonly "softDeadline": DelayStreamConfigDocument;
-    readonly "splitOrderResult": SplitStreamConfigDocument;
-    readonly "splitPipeline": SplitStreamConfigDocument;
+    readonly convertOrder: ConvertStreamConfigDocument;
+    readonly mapOrderItemResultToOrderState: MapStreamConfigDocument;
+    readonly mapToOrderProcessed: MapStreamConfigDocument;
+    readonly mapToOrderState: MapStreamConfigDocument;
+    readonly mergeResults: MergeStreamConfigDocument;
+    readonly processOrder: InputStreamConfigDocument;
+    readonly processOrderItem: SinkStreamConfigDocument;
+    readonly processOrderItems: FlatMapStreamConfigDocument;
+    readonly publishOrderProcessed: SinkStreamConfigDocument;
+    readonly softDeadline: DelayStreamConfigDocument;
+    readonly splitOrderResult: SplitStreamConfigDocument;
+    readonly splitPipeline: SplitStreamConfigDocument;
   };
   readonly dataConnectors: {
-    readonly "inventoryServiceApi": GrpcDataConnectorConfigDocument;
-    readonly "orderEvents": KafkaDataConnectorConfigDocument;
-    readonly "orderServiceApi": HttpDataConnectorConfigDocument;
+    readonly inventoryServiceApi: GrpcDataConnectorConfigDocument;
+    readonly orderEvents: KafkaDataConnectorConfigDocument;
+    readonly orderServiceApi: HttpDataConnectorConfigDocument;
   };
   readonly endpoints: {
-    readonly "orderProcessed": KafkaEndpointConfigDocument;
-    readonly "processOrder": HttpEndpointConfigDocument;
-    readonly "processOrderItem": GrpcEndpointConfigDocument;
+    readonly orderProcessed: KafkaEndpointConfigDocument;
+    readonly processOrder: HttpEndpointConfigDocument;
+    readonly processOrderItem: GrpcEndpointConfigDocument;
   };
   readonly pools: {
-    readonly "defaultPool": PoolConfigDocument;
+    readonly defaultPool: PoolConfigDocument;
   };
   readonly links: {
-    readonly "convertOrderToSplitPipeline": LinkConfigDocument;
-    readonly "mergeResultsToSplitOrderResult": LinkConfigDocument;
-    readonly "processOrderToConvertOrder": LinkConfigDocument;
-    readonly "splitPipelineToProcessOrderItems": LinkConfigDocument;
-    readonly "splitPipelineToSoftDeadline": LinkConfigDocument;
+    readonly convertOrderToSplitPipeline: LinkConfigDocument;
+    readonly mergeResultsToSplitOrderResult: LinkConfigDocument;
+    readonly processOrderToConvertOrder: LinkConfigDocument;
+    readonly splitPipelineToProcessOrderItems: LinkConfigDocument;
+    readonly splitPipelineToSoftDeadline: LinkConfigDocument;
   };
   readonly modules: {
-    readonly "inventoryServiceApi": ModuleConfigDocument;
-    readonly "model": ModuleConfigDocument;
-    readonly "orderServiceApi": ModuleConfigDocument;
+    readonly inventoryServiceApi: ModuleConfigDocument;
+    readonly model: ModuleConfigDocument;
+    readonly orderServiceApi: ModuleConfigDocument;
   };
   readonly types: {
-    readonly "order": TypeConfigDocument;
-    readonly "orderItem": TypeConfigDocument;
-    readonly "orderItemResult": TypeConfigDocument;
-    readonly "orderProcessed": TypeConfigDocument;
-    readonly "orderState": TypeConfigDocument;
+    readonly order: TypeConfigDocument;
+    readonly orderItem: TypeConfigDocument;
+    readonly orderItemResult: TypeConfigDocument;
+    readonly orderProcessed: TypeConfigDocument;
+    readonly orderState: TypeConfigDocument;
   };
 }
 
 const DEFAULT_CONFIG = {
-  "services": {
-    "orderService": {
-      "color": "#FF5C00",
-      "defaultCallSemantics": 2,
-      "defaultGrpcTimeout": 0,
-      "environment": "",
-      "golangVersion": "1.26.4",
-      "grpcHost": "0.0.0.0",
-      "grpcPort": 9201,
-      "httpHost": "0.0.0.0",
-      "httpPort": 9091,
-      "id": 1,
-      "metricsHandler": "metrics",
-      "startupHandler": "health/startup",
-      "readinessHandler": "health/ready",
-      "livenessHandler": "health/live",
-      "kubernetesWorkloadType": "Deployment",
-      "modulePath": "github.com/gorundebug/tsexample-orderservice",
-      "name": "Order Service",
-      "shutdownTimeout": 30000,
-      "statusHandler": "status"
+  services: {
+    orderService: {
+      color: "#FF5C00",
+      defaultCallSemantics: 2,
+      defaultGrpcTimeout: 0,
+      environment: "",
+      golangVersion: "1.26.4",
+      grpcHost: "0.0.0.0",
+      grpcPort: 9201,
+      httpHost: "0.0.0.0",
+      httpPort: 9091,
+      id: 1,
+      metricsHandler: "metrics",
+      startupHandler: "health/startup",
+      readinessHandler: "health/ready",
+      livenessHandler: "health/live",
+      kubernetesWorkloadType: "Deployment",
+      modulePath: "github.com/gorundebug/tsexample-orderservice",
+      name: "Order Service",
+      shutdownTimeout: 30000,
+      statusHandler: "status"
     }
   },
-  "streams": {
-    "convertOrder": {
-      "id": 1,
-      "idService": 1,
-      "idSource": 6,
-      "name": "Convert Order",
-      "pipeline": "order",
-      "type": 20,
-      "valueType": "Order",
-      "xPos": -760,
-      "yPos": -597
+  streams: {
+    convertOrder: {
+      id: 1,
+      idService: 1,
+      idSource: 6,
+      name: "Convert Order",
+      pipeline: "order",
+      type: 20,
+      valueType: "Order",
+      xPos: -760,
+      yPos: -597
     },
-    "mapOrderItemResultToOrderState": {
-      "functionDescription": "Produce an order result containing one inventory result and preserving its order ID.\nMark it CONFIRMED when the item was reserved; otherwise mark it PARTIALLY_CONFIRMED.\nRecord the time when this result is produced.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "MapOrderItemResultToOrderState",
-      "functionPackage": "order",
-      "id": 2,
-      "idService": 1,
-      "idSource": 7,
-      "name": "Map Order Item Result To Order State",
-      "pipeline": "order",
-      "type": 2,
-      "valueType": "OrderState",
-      "xPos": 103,
-      "yPos": -52
+    mapOrderItemResultToOrderState: {
+      functionDescription:
+        "Produce an order result containing one inventory result and preserving its order ID.\nMark it CONFIRMED when the item was reserved; otherwise mark it PARTIALLY_CONFIRMED.\nRecord the time when this result is produced.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "MapOrderItemResultToOrderState",
+      functionPackage: "order",
+      id: 2,
+      idService: 1,
+      idSource: 7,
+      name: "Map Order Item Result To Order State",
+      pipeline: "order",
+      type: 2,
+      valueType: "OrderState",
+      xPos: 103,
+      yPos: -52
     },
-    "mapToOrderProcessed": {
-      "functionDescription": "Create an OrderProcessed event from each order result or timeout.\nGive each result a deterministic event ID derived from the order ID, result kind and sorted item IDs. The same logical result retains its identity on replay.\nPreserve the order ID, status, and processing time. Count all item results and reserved items; for unsuccessful orders use the final status as the failure reason.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "MapToOrderProcessed",
-      "functionPackage": "order",
-      "id": 3,
-      "idService": 1,
-      "idSource": 11,
-      "name": "MapToOrderProcessed",
-      "pipeline": "order",
-      "type": 2,
-      "valueType": "OrderProcessed",
-      "xPos": -821,
-      "yPos": -26
+    mapToOrderProcessed: {
+      functionDescription:
+        "Create an OrderProcessed event from each order result or timeout.\nGive each result a deterministic event ID derived from the order ID, result kind and sorted item IDs. The same logical result retains its identity on replay.\nPreserve the order ID, status, and processing time. Count all item results and reserved items; for unsuccessful orders use the final status as the failure reason.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "MapToOrderProcessed",
+      functionPackage: "order",
+      id: 3,
+      idService: 1,
+      idSource: 11,
+      name: "MapToOrderProcessed",
+      pipeline: "order",
+      type: 2,
+      valueType: "OrderProcessed",
+      xPos: -821,
+      yPos: -26
     },
-    "mapToOrderState": {
-      "functionDescription": "Produce a TIMED_OUT order result that preserves the order ID and submitted total.\nDo not add item results at this stage; results received before the timeout are included in the final response.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "MapToOrderState",
-      "functionPackage": "order",
-      "id": 4,
-      "idService": 1,
-      "idSource": 10,
-      "name": "Map to Order State",
-      "pipeline": "order",
-      "type": 2,
-      "valueType": "OrderState",
-      "xPos": -368,
-      "yPos": -227
+    mapToOrderState: {
+      functionDescription:
+        "Produce a TIMED_OUT order result that preserves the order ID and submitted total.\nDo not add item results at this stage; results received before the timeout are included in the final response.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "MapToOrderState",
+      functionPackage: "order",
+      id: 4,
+      idService: 1,
+      idSource: 10,
+      name: "Map to Order State",
+      pipeline: "order",
+      type: 2,
+      valueType: "OrderState",
+      xPos: -368,
+      yPos: -227
     },
-    "mergeResults": {
-      "id": 5,
-      "idService": 1,
-      "idSource": 0,
-      "idSources": [
-        4,
-        2,
-        -7
-      ],
-      "name": "Merge Results",
-      "pipeline": "order",
-      "type": 10,
-      "xPos": -228,
-      "yPos": 130
+    mergeResults: {
+      id: 5,
+      idService: 1,
+      idSource: 0,
+      idSources: [4, 2, -7],
+      name: "Merge Results",
+      pipeline: "order",
+      type: 10,
+      xPos: -228,
+      yPos: 130
     },
-    "processOrder": {
-      "id": 6,
-      "idEndpoint": 3,
-      "idService": 1,
-      "idSource": 11,
-      "name": "Process Order",
-      "pipeline": "order",
-      "type": 1,
-      "valueType": "Order",
-      "xPos": -760,
-      "yPos": -367
+    processOrder: {
+      id: 6,
+      idEndpoint: 3,
+      idService: 1,
+      idSource: 11,
+      name: "Process Order",
+      pipeline: "order",
+      type: 1,
+      valueType: "Order",
+      xPos: -760,
+      yPos: -367
     },
-    "processOrderItem": {
-      "id": 7,
-      "idEndpoint": 1,
-      "idService": 1,
-      "idSource": 8,
-      "name": "Process Order Item",
-      "pipeline": "order",
-      "type": 13,
-      "valueType": "OrderItemResult",
-      "xPos": -60,
-      "yPos": -375
+    processOrderItem: {
+      id: 7,
+      idEndpoint: 1,
+      idService: 1,
+      idSource: 8,
+      name: "Process Order Item",
+      pipeline: "order",
+      type: 13,
+      valueType: "OrderItemResult",
+      xPos: -60,
+      yPos: -375
     },
-    "processOrderItems": {
-      "functionDescription": "Emit every order item independently for inventory processing.\nPreserve each item's data and assign the parent order ID.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessOrderItems",
-      "functionPackage": "order",
-      "id": 8,
-      "idService": 1,
-      "idSource": 12,
-      "name": "Process Order Items",
-      "pipeline": "order",
-      "type": 7,
-      "valueType": "OrderItem",
-      "xPos": -198,
-      "yPos": -662
+    processOrderItems: {
+      functionDescription:
+        "Emit every order item independently for inventory processing.\nPreserve each item's data and assign the parent order ID.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessOrderItems",
+      functionPackage: "order",
+      id: 8,
+      idService: 1,
+      idSource: 12,
+      name: "Process Order Items",
+      pipeline: "order",
+      type: 7,
+      valueType: "OrderItem",
+      xPos: -198,
+      yPos: -662
     },
-    "publishOrderProcessed": {
-      "id": 9,
-      "idEndpoint": 2,
-      "idService": 1,
-      "idSource": 3,
-      "name": "Publish Order Processed",
-      "pipeline": "order",
-      "type": 13,
-      "valueType": "OrderProcessed",
-      "xPos": -944,
-      "yPos": -255
+    publishOrderProcessed: {
+      id: 9,
+      idEndpoint: 2,
+      idService: 1,
+      idSource: 3,
+      name: "Publish Order Processed",
+      pipeline: "order",
+      type: 13,
+      valueType: "OrderProcessed",
+      xPos: -944,
+      yPos: -255
     },
-    "softDeadline": {
-      "duration": 1000,
-      "functionDescription": "Trigger the timeout branch shortly before the request deadline, leaving the configured duration to assemble a response.\nWhen no request deadline exists, use the configured duration itself. Never wait past an existing deadline.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "SoftDeadline",
-      "functionPackage": "order",
-      "id": 10,
-      "idService": 1,
-      "idSource": 12,
-      "name": "Soft Deadline",
-      "pipeline": "order",
-      "type": 16,
-      "xPos": -477,
-      "yPos": -444
+    softDeadline: {
+      duration: 1000,
+      functionDescription:
+        "Trigger the timeout branch shortly before the request deadline, leaving the configured duration to assemble a response.\nWhen no request deadline exists, use the configured duration itself. Never wait past an existing deadline.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "SoftDeadline",
+      functionPackage: "order",
+      id: 10,
+      idService: 1,
+      idSource: 12,
+      name: "Soft Deadline",
+      pipeline: "order",
+      type: 16,
+      xPos: -477,
+      yPos: -444
     },
-    "splitOrderResult": {
-      "id": 11,
-      "idService": 1,
-      "idSource": 5,
-      "name": "Split Order Result",
-      "pipeline": "order",
-      "type": 11,
-      "xPos": -671,
-      "yPos": -129
+    splitOrderResult: {
+      id: 11,
+      idService: 1,
+      idSource: 5,
+      name: "Split Order Result",
+      pipeline: "order",
+      type: 11,
+      xPos: -671,
+      yPos: -129
     },
-    "splitPipeline": {
-      "id": 12,
-      "idService": 1,
-      "idSource": 1,
-      "name": "Split Pipeline",
-      "pipeline": "order",
-      "type": 11,
-      "xPos": -640,
-      "yPos": -597
+    splitPipeline: {
+      id: 12,
+      idService: 1,
+      idSource: 1,
+      name: "Split Pipeline",
+      pipeline: "order",
+      type: 11,
+      xPos: -640,
+      yPos: -597
     }
   },
-  "dataConnectors": {
-    "inventoryServiceApi": {
-      "address": "dns:///localhost:9202",
-      "connectionsCount": 1,
-      "id": 1,
-      "implementation": "grpc/grpc-js",
-      "module": "inventory_service_api",
-      "name": "Inventory Service API",
-      "type": 2
+  dataConnectors: {
+    inventoryServiceApi: {
+      address: "dns:///localhost:9202",
+      connectionsCount: 1,
+      id: 1,
+      implementation: "grpc/grpc-js",
+      module: "inventory_service_api",
+      name: "Inventory Service API",
+      type: 2
     },
-    "orderEvents": {
-      "brokers": "redpanda:9092",
-      "dialTimeout": 5000,
-      "id": 2,
-      "implementation": "confluent/kafka-javascript",
-      "name": "Order Events",
-      "password": "",
-      "saslMechanism": "SCRAM-SHA-512",
-      "securityProtocol": "PLAINTEXT",
-      "type": 3,
-      "username": "",
-      "version": "2.8.0"
+    orderEvents: {
+      brokers: "redpanda:9092",
+      dialTimeout: 5000,
+      id: 2,
+      implementation: "confluent/kafka-javascript",
+      name: "Order Events",
+      password: "",
+      saslMechanism: "SCRAM-SHA-512",
+      securityProtocol: "PLAINTEXT",
+      type: 3,
+      username: "",
+      version: "2.8.0"
     },
-    "orderServiceApi": {
-      "id": 3,
-      "implementation": "node/http",
-      "module": "order_service_api",
-      "name": "Order Service API",
-      "type": 1,
-      "useDedicatedListener": false
+    orderServiceApi: {
+      id: 3,
+      implementation: "node/http",
+      module: "order_service_api",
+      name: "Order Service API",
+      type: 1,
+      useDedicatedListener: false
     }
   },
-  "endpoints": {
-    "orderProcessed": {
-      "consumerGroup": "analytics-service",
-      "createTopic": true,
-      "enabled": true,
-      "functionDescription": "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a stable event ID so consumers can recognize redelivery of the same result.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
-      "functionInitializerGroup": "",
-      "functionName": "OrderProcessedEndpoint",
-      "functionPackage": "endpoint",
-      "id": 2,
-      "idDataConnector": 2,
-      "name": "Order Processed",
-      "partitions": 1,
-      "publicFunction": false,
-      "replicationFactor": 1,
-      "topic": "order-processed"
+  endpoints: {
+    orderProcessed: {
+      consumerGroup: "analytics-service",
+      createTopic: true,
+      enabled: true,
+      functionDescription:
+        "Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a stable event ID so consumers can recognize redelivery of the same result.\nProducers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.\nConsumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully.\n",
+      functionInitializerGroup: "",
+      functionName: "OrderProcessedEndpoint",
+      functionPackage: "endpoint",
+      id: 2,
+      idDataConnector: 2,
+      name: "Order Processed",
+      partitions: 1,
+      publicFunction: false,
+      replicationFactor: 1,
+      topic: "order-processed"
     },
-    "processOrder": {
-      "functionDescription": "Accept orders with at least one item, unique nonempty item IDs and positive quantities; reject malformed or invalid requests as client errors.\nRedact internal failure details in public item responses.\nReuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.\nReturn one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.\nCalculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response.\n",
-      "functionInitializerGroup": "",
-      "functionName": "ProcessOrder",
-      "functionPackage": "endpoint",
-      "httpMethodType": "POST",
-      "id": 3,
-      "idDataConnector": 3,
-      "name": "Process Order",
-      "path": "/v1/processorder",
-      "publicFunction": false
+    processOrder: {
+      functionDescription:
+        "Accept orders with at least one item, unique nonempty item IDs and positive quantities; reject malformed or invalid requests as client errors.\nRedact internal failure details in public item responses.\nReuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.\nReturn one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.\nCalculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response.\n",
+      functionInitializerGroup: "",
+      functionName: "ProcessOrder",
+      functionPackage: "endpoint",
+      httpMethodType: "POST",
+      id: 3,
+      idDataConnector: 3,
+      name: "Process Order",
+      path: "/v1/processorder",
+      publicFunction: false
     },
-    "processOrderItem": {
-      "functionDescription": "Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n",
-      "functionInitializerGroup": "",
-      "functionName": "ProcessOrderItem",
-      "functionPackage": "endpoint",
-      "grpcMethodType": 1,
-      "id": 1,
-      "idDataConnector": 1,
-      "methodName": "ProcessOrderItem",
-      "name": "Process Order Item",
-      "publicFunction": false
+    processOrderItem: {
+      functionDescription:
+        "Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.\nReturn the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.\nIf the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message.\n",
+      functionInitializerGroup: "",
+      functionName: "ProcessOrderItem",
+      functionPackage: "endpoint",
+      grpcMethodType: 1,
+      id: 1,
+      idDataConnector: 1,
+      methodName: "ProcessOrderItem",
+      name: "Process Order Item",
+      publicFunction: false
     }
   },
-  "pools": {
-    "defaultPool": {
-      "executorsCount": 2,
-      "name": "Default Pool"
+  pools: {
+    defaultPool: {
+      executorsCount: 2,
+      name: "Default Pool"
     }
   },
-  "links": {
-    "convertOrderToSplitPipeline": {
-      "callSemantics": 2,
-      "from": 1,
-      "to": 12
+  links: {
+    convertOrderToSplitPipeline: {
+      callSemantics: 2,
+      from: 1,
+      to: 12
     },
-    "mergeResultsToSplitOrderResult": {
-      "callSemantics": 2,
-      "from": 5,
-      "to": 11
+    mergeResultsToSplitOrderResult: {
+      callSemantics: 2,
+      from: 5,
+      to: 11
     },
-    "processOrderToConvertOrder": {
-      "callSemantics": 2,
-      "from": 6,
-      "to": 1
+    processOrderToConvertOrder: {
+      callSemantics: 2,
+      from: 6,
+      to: 1
     },
-    "splitPipelineToProcessOrderItems": {
-      "callSemantics": 2,
-      "from": 12,
-      "order": 2,
-      "to": 8
+    splitPipelineToProcessOrderItems: {
+      callSemantics: 2,
+      from: 12,
+      order: 2,
+      to: 8
     },
-    "splitPipelineToSoftDeadline": {
-      "callSemantics": 2,
-      "from": 12,
-      "order": 1,
-      "to": 10
+    splitPipelineToSoftDeadline: {
+      callSemantics: 2,
+      from: 12,
+      order: 1,
+      to: 10
     }
   },
-  "modules": {
-    "inventoryServiceApi": {
-      "name": "inventory_service_api",
-      "path": "github.com/gorundebug/tsexample-inventory-service-api"
+  modules: {
+    inventoryServiceApi: {
+      name: "inventory_service_api",
+      path: "github.com/gorundebug/tsexample-inventory-service-api"
     },
-    "model": {
-      "name": "model",
-      "path": "github.com/gorundebug/tsexample-model"
+    model: {
+      name: "model",
+      path: "github.com/gorundebug/tsexample-model"
     },
-    "orderServiceApi": {
-      "name": "order_service_api",
-      "path": "github.com/gorundebug/tsexample-order-service-api"
+    orderServiceApi: {
+      name: "order_service_api",
+      path: "github.com/gorundebug/tsexample-order-service-api"
     }
   },
-  "types": {
-    "order": {
-      "name": "Order",
-      "type": "struct",
-      "typeDefinition": "Order",
-      "typeImport": "./internal/types/order.js",
-      "definitionFormat": 1
+  types: {
+    order: {
+      name: "Order",
+      type: "struct",
+      typeDefinition: "Order",
+      typeImport: "./internal/types/order.js",
+      definitionFormat: 1
     },
-    "orderItem": {
-      "name": "OrderItem",
-      "type": "struct",
-      "typeDefinition": "OrderItem",
-      "typeImport": "@gorundebug/model/types/order-item.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderItem: {
+      name: "OrderItem",
+      type: "struct",
+      typeDefinition: "OrderItem",
+      typeImport: "@gorundebug/model/types/order-item.js",
+      module: "model",
+      definitionFormat: 1
     },
-    "orderItemResult": {
-      "name": "OrderItemResult",
-      "type": "struct",
-      "typeDefinition": "OrderItemResult",
-      "typeImport": "@gorundebug/model/types/order-item-result.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderItemResult: {
+      name: "OrderItemResult",
+      type: "struct",
+      typeDefinition: "OrderItemResult",
+      typeImport: "@gorundebug/model/types/order-item-result.js",
+      module: "model",
+      definitionFormat: 1
     },
-    "orderProcessed": {
-      "name": "OrderProcessed",
-      "type": "struct",
-      "typeDefinition": "OrderProcessed",
-      "typeImport": "@gorundebug/model/types/order-processed.js",
-      "module": "model",
-      "definitionFormat": 1
+    orderProcessed: {
+      name: "OrderProcessed",
+      type: "struct",
+      typeDefinition: "OrderProcessed",
+      typeImport: "@gorundebug/model/types/order-processed.js",
+      module: "model",
+      definitionFormat: 1
     },
-    "orderState": {
-      "name": "OrderState",
-      "type": "struct",
-      "typeDefinition": "OrderState",
-      "typeImport": "./internal/types/order-state.js",
-      "definitionFormat": 1
+    orderState: {
+      name: "OrderState",
+      type: "struct",
+      typeDefinition: "OrderState",
+      typeImport: "./internal/types/order-state.js",
+      definitionFormat: 1
     }
   }
 } as const satisfies DefaultConfig;
 
-export function parseStringEnvironment(value: string): string { return value; }
+export function parseStringEnvironment(value: string): string {
+  return value;
+}
 
 export function parseIntegerEnvironment(value: string): number {
   const parsed = Number(value);
@@ -458,14 +464,26 @@ export function parseNumberEnvironment(value: string): number {
 
 export function parseBooleanEnvironment(value: string): boolean {
   switch (value.trim().toLowerCase()) {
-    case "1": case "true": case "yes": case "on": return true;
-    case "0": case "false": case "no": case "off": return false;
-    default: throw new Error(`expected a boolean, got ${value}`);
+    case "1":
+    case "true":
+    case "yes":
+    case "on":
+      return true;
+    case "0":
+    case "false":
+    case "no":
+    case "off":
+      return false;
+    default:
+      throw new Error(`expected a boolean, got ${value}`);
   }
 }
 
 export function parseStringListEnvironment(value: string): readonly string[] {
-  return value.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
 }
 
 export function parseIntegerListEnvironment(value: string): readonly number[] {
@@ -473,29 +491,104 @@ export function parseIntegerListEnvironment(value: string): readonly number[] {
 }
 
 const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
-  { environment: "DEFAULT_POOL_EXECUTORS_COUNT", path: ["pools", "defaultPool", "executorsCount", ], parse: parseIntegerEnvironment },
-  { environment: "INVENTORY_SERVICE_API_ADDRESS", path: ["dataConnectors", "inventoryServiceApi", "address", ], parse: parseStringEnvironment },
-  { environment: "INVENTORY_SERVICE_API_CONNECTIONS_COUNT", path: ["dataConnectors", "inventoryServiceApi", "connectionsCount", ], parse: parseIntegerEnvironment },
-  { environment: "ORDER_EVENTS_BROKERS", path: ["dataConnectors", "orderEvents", "brokers", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_PASSWORD", path: ["dataConnectors", "orderEvents", "password", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_SASL_MECHANISM", path: ["dataConnectors", "orderEvents", "saslMechanism", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_SECURITY_PROTOCOL", path: ["dataConnectors", "orderEvents", "securityProtocol", ], parse: parseStringEnvironment },
-  { environment: "ORDER_EVENTS_USERNAME", path: ["dataConnectors", "orderEvents", "username", ], parse: parseStringEnvironment },
-  { environment: "ORDER_PROCESSED_CREATE_TOPIC", path: ["endpoints", "orderProcessed", "createTopic", ], parse: parseBooleanEnvironment },
-  { environment: "ORDER_PROCESSED_ENABLED", path: ["endpoints", "orderProcessed", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ORDER_PROCESSED_PARTITIONS", path: ["endpoints", "orderProcessed", "partitions", ], parse: parseIntegerEnvironment },
-  { environment: "ORDER_PROCESSED_TOPIC", path: ["endpoints", "orderProcessed", "topic", ], parse: parseStringEnvironment },
-  { environment: "ORDER_SERVICE_DEFAULT_GRPC_TIMEOUT", path: ["services", "orderService", "defaultGrpcTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "ORDER_SERVICE_ENVIRONMENT", path: ["services", "orderService", "environment", ], parse: parseStringEnvironment },
-  { environment: "ORDER_SERVICE_GRPC_HOST", path: ["services", "orderService", "grpcHost", ], parse: parseStringEnvironment },
-  { environment: "ORDER_SERVICE_GRPC_PORT", path: ["services", "orderService", "grpcPort", ], parse: parseIntegerEnvironment },
-  { environment: "ORDER_SERVICE_HTTP_HOST", path: ["services", "orderService", "httpHost", ], parse: parseStringEnvironment },
-  { environment: "ORDER_SERVICE_HTTP_PORT", path: ["services", "orderService", "httpPort", ], parse: parseIntegerEnvironment },
-  { environment: "SOFT_DEADLINE_DURATION", path: ["streams", "softDeadline", "duration", ], parse: parseIntegerEnvironment },
+  {
+    environment: "DEFAULT_POOL_EXECUTORS_COUNT",
+    path: ["pools", "defaultPool", "executorsCount"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_API_ADDRESS",
+    path: ["dataConnectors", "inventoryServiceApi", "address"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "INVENTORY_SERVICE_API_CONNECTIONS_COUNT",
+    path: ["dataConnectors", "inventoryServiceApi", "connectionsCount"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_BROKERS",
+    path: ["dataConnectors", "orderEvents", "brokers"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_PASSWORD",
+    path: ["dataConnectors", "orderEvents", "password"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_SASL_MECHANISM",
+    path: ["dataConnectors", "orderEvents", "saslMechanism"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_SECURITY_PROTOCOL",
+    path: ["dataConnectors", "orderEvents", "securityProtocol"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_EVENTS_USERNAME",
+    path: ["dataConnectors", "orderEvents", "username"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_CREATE_TOPIC",
+    path: ["endpoints", "orderProcessed", "createTopic"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_ENABLED",
+    path: ["endpoints", "orderProcessed", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_PARTITIONS",
+    path: ["endpoints", "orderProcessed", "partitions"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ORDER_PROCESSED_TOPIC",
+    path: ["endpoints", "orderProcessed", "topic"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_DEFAULT_GRPC_TIMEOUT",
+    path: ["services", "orderService", "defaultGrpcTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_ENVIRONMENT",
+    path: ["services", "orderService", "environment"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_GRPC_HOST",
+    path: ["services", "orderService", "grpcHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_GRPC_PORT",
+    path: ["services", "orderService", "grpcPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_HTTP_HOST",
+    path: ["services", "orderService", "httpHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ORDER_SERVICE_HTTP_PORT",
+    path: ["services", "orderService", "httpPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SOFT_DEADLINE_DURATION",
+    path: ["streams", "softDeadline", "duration"],
+    parse: parseIntegerEnvironment
+  }
 ];
 
 export class ConfigGenerated extends ConfigSnapshot {
-
   public static configPaths(arguments_: readonly string[]) {
     return parseConfigArguments(arguments_);
   }

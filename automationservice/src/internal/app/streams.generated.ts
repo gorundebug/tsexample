@@ -2,11 +2,26 @@
 
 import type { RuntimeEnvironment } from "@gorundebug/tsservicelib/runtime/graph";
 import {
-  makeCaseStream, makeDelayStream, makeFilterStream, makeFlatMapIterableStream,
-  makeFlatMapStream, makeInputStream, makeJoinStream, makeKeyByStream,
-  makeLinkStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
-  makeMultiJoinStream, makeProcessStream, makeQueryStream, makeSinkStream,
-  makeSinkStreamWithResult, makeSplitStream, makeSubStream, makeWhenStream,
+  makeCaseStream,
+  makeDelayStream,
+  makeFilterStream,
+  makeFlatMapIterableStream,
+  makeFlatMapStream,
+  makeInputStream,
+  makeJoinStream,
+  makeKeyByStream,
+  makeLinkStream,
+  makeMapStream,
+  makeMergeStream,
+  makeMultiJoinLink,
+  makeMultiJoinStream,
+  makeProcessStream,
+  makeQueryStream,
+  makeSinkStream,
+  makeSinkStreamWithResult,
+  makeSplitStream,
+  makeSubStream,
+  makeWhenStream
 } from "@gorundebug/tsservicelib/operators";
 
 import type { AutomationJob } from "@gorundebug/model";
@@ -53,271 +68,351 @@ export class ServiceStreams {
   public callSequentialActivityB!: ReturnType<typeof initCallSequentialActivityBStream>;
   public processWorkflowJob!: ReturnType<typeof initProcessWorkflowJobStream>;
 
-  public initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): void {
+  public initStreams(
+    config: ConfigSnapshot,
+    environment: RuntimeEnvironment,
+    functions: ServiceFunctions
+  ): void {
     const initializedConsumeActivityJob = initConsumeActivityJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeActivityJob = initializedConsumeActivityJob;
     const initializedActivityPause = initActivityPauseStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeActivityJob,
       undefined,
-      [],
+      []
     );
     this.activityPause = initializedActivityPause;
     const initializedProcessActivityJob = initProcessActivityJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.activityPause,
       undefined,
-      [],
+      []
     );
     this.processActivityJob = initializedProcessActivityJob;
     const initializedConsumeFanOutActivityA = initConsumeFanOutActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeFanOutActivityA = initializedConsumeFanOutActivityA;
     const initializedProcessFanOutActivityA = initProcessFanOutActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeFanOutActivityA,
       undefined,
-      [],
+      []
     );
     this.processFanOutActivityA = initializedProcessFanOutActivityA;
     const initializedConsumeFanOutActivityB = initConsumeFanOutActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeFanOutActivityB = initializedConsumeFanOutActivityB;
     const initializedProcessFanOutActivityB = initProcessFanOutActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeFanOutActivityB,
       undefined,
-      [],
+      []
     );
     this.processFanOutActivityB = initializedProcessFanOutActivityB;
     const initializedConsumeFanOutActivityC = initConsumeFanOutActivityCStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeFanOutActivityC = initializedConsumeFanOutActivityC;
     const initializedProcessFanOutActivityC = initProcessFanOutActivityCStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeFanOutActivityC,
       undefined,
-      [],
+      []
     );
     this.processFanOutActivityC = initializedProcessFanOutActivityC;
     const initializedConsumeFanOutWorkflowJob = initConsumeFanOutWorkflowJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeFanOutWorkflowJob = initializedConsumeFanOutWorkflowJob;
     const initializedCallFanOutActivityA = initCallFanOutActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeFanOutWorkflowJob,
       undefined,
-      [],
+      []
     );
     this.callFanOutActivityA = initializedCallFanOutActivityA;
     const initializedSplitActivityAResult = initSplitActivityAResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.callFanOutActivityA,
       undefined,
-      [],
+      []
     );
     this.splitActivityAResult = initializedSplitActivityAResult;
     const initializedCallFanOutActivityB = initCallFanOutActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitActivityAResult.addStream(),
       undefined,
-      [],
+      []
     );
     this.callFanOutActivityB = initializedCallFanOutActivityB;
     const initializedCallFanOutActivityC = initCallFanOutActivityCStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitActivityAResult.addStream(),
       undefined,
-      [],
+      []
     );
     this.callFanOutActivityC = initializedCallFanOutActivityC;
     const initializedObserveFanOutActivityB = initObserveFanOutActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.callFanOutActivityB,
       undefined,
-      [],
+      []
     );
     this.observeFanOutActivityB = initializedObserveFanOutActivityB;
     const initializedObserveFanOutActivityC = initObserveFanOutActivityCStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.callFanOutActivityC,
       undefined,
-      [],
+      []
     );
     this.observeFanOutActivityC = initializedObserveFanOutActivityC;
     const initializedTemporalActivitySchedule = initTemporalActivityScheduleStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.temporalActivitySchedule = initializedTemporalActivitySchedule;
     const initializedScheduledActivityPause = initScheduledActivityPauseStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.temporalActivitySchedule,
       undefined,
-      [],
+      []
     );
     this.scheduledActivityPause = initializedScheduledActivityPause;
     const initializedProcessScheduledActivity = initProcessScheduledActivityStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.scheduledActivityPause,
       undefined,
-      [],
+      []
     );
     this.processScheduledActivity = initializedProcessScheduledActivity;
     const initializedTemporalWorkflowSchedule = initTemporalWorkflowScheduleStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.temporalWorkflowSchedule = initializedTemporalWorkflowSchedule;
     const initializedScheduledWorkflowPause = initScheduledWorkflowPauseStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.temporalWorkflowSchedule,
       undefined,
-      [],
+      []
     );
     this.scheduledWorkflowPause = initializedScheduledWorkflowPause;
     const initializedProcessScheduledWorkflow = initProcessScheduledWorkflowStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.scheduledWorkflowPause,
       undefined,
-      [],
+      []
     );
     this.processScheduledWorkflow = initializedProcessScheduledWorkflow;
     const initializedConsumeSequentialActivityA = initConsumeSequentialActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeSequentialActivityA = initializedConsumeSequentialActivityA;
     const initializedProcessSequentialActivityA = initProcessSequentialActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeSequentialActivityA,
       undefined,
-      [],
+      []
     );
     this.processSequentialActivityA = initializedProcessSequentialActivityA;
     const initializedConsumeSequentialActivityB = initConsumeSequentialActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeSequentialActivityB = initializedConsumeSequentialActivityB;
     const initializedProcessSequentialActivityB = initProcessSequentialActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeSequentialActivityB,
       undefined,
-      [],
+      []
     );
     this.processSequentialActivityB = initializedProcessSequentialActivityB;
     const initializedLocalSchedule = initLocalScheduleStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.localSchedule = initializedLocalSchedule;
     const initializedSplitOnDemandJobs = initSplitOnDemandJobsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.localSchedule,
       undefined,
-      [],
+      []
     );
     this.splitOnDemandJobs = initializedSplitOnDemandJobs;
     const initializedSubmitActivityJob = initSubmitActivityJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitOnDemandJobs.addStream(),
       undefined,
-      [],
+      []
     );
     this.submitActivityJob = initializedSubmitActivityJob;
     const initializedObserveActivityResult = initObserveActivityResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.submitActivityJob,
       undefined,
-      [],
+      []
     );
     this.observeActivityResult = initializedObserveActivityResult;
     const initializedSubmitWorkflowJob = initSubmitWorkflowJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitOnDemandJobs.addStream(),
       undefined,
-      [],
+      []
     );
     this.submitWorkflowJob = initializedSubmitWorkflowJob;
     const initializedObserveWorkflowResult = initObserveWorkflowResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.submitWorkflowJob,
       undefined,
-      [],
+      []
     );
     this.observeWorkflowResult = initializedObserveWorkflowResult;
     const initializedSubmitFanOutWorkflowJob = initSubmitFanOutWorkflowJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitOnDemandJobs.addStream(),
       undefined,
-      [],
+      []
     );
     this.submitFanOutWorkflowJob = initializedSubmitFanOutWorkflowJob;
     const initializedConsumeWorkflowJob = initConsumeWorkflowJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.consumeWorkflowJob = initializedConsumeWorkflowJob;
     const initializedWorkflowPause = initWorkflowPauseStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.consumeWorkflowJob,
       undefined,
-      [],
+      []
     );
     this.workflowPause = initializedWorkflowPause;
     const initializedCallSequentialActivityA = initCallSequentialActivityAStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.workflowPause,
       undefined,
-      [],
+      []
     );
     this.callSequentialActivityA = initializedCallSequentialActivityA;
     const initializedCallSequentialActivityB = initCallSequentialActivityBStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.callSequentialActivityA,
       undefined,
-      [],
+      []
     );
     this.callSequentialActivityB = initializedCallSequentialActivityB;
     const initializedProcessWorkflowJob = initProcessWorkflowJobStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.callSequentialActivityB,
       undefined,
-      [],
+      []
     );
     this.processWorkflowJob = initializedProcessWorkflowJob;
   }
@@ -335,7 +430,11 @@ export class ServiceStreams {
   }
 }
 
-export function initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): ServiceStreams {
+export function initStreams(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions
+): ServiceStreams {
   const streams = new ServiceStreams();
   streams.initStreams(config, environment, functions);
   streams.build();
@@ -347,9 +446,12 @@ export function initConsumeActivityJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeActivityJob, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeActivityJob,
+    environment
+  );
   return stream;
 }
 export function initActivityPauseStream(
@@ -358,9 +460,13 @@ export function initActivityPauseStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeDelayStream<string>(config.named.streams.activityPause, source as never, functions.activityPause);
+  const stream = makeDelayStream<string>(
+    config.named.streams.activityPause,
+    source as never,
+    functions.activityPause
+  );
   return stream;
 }
 export function initProcessActivityJobStream(
@@ -369,9 +475,13 @@ export function initProcessActivityJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processActivityJob, source as never, functions.processActivityJob);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processActivityJob,
+    source as never,
+    functions.processActivityJob
+  );
   return stream;
 }
 export function initConsumeFanOutActivityAStream(
@@ -380,9 +490,12 @@ export function initConsumeFanOutActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeFanOutActivityA, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeFanOutActivityA,
+    environment
+  );
   return stream;
 }
 export function initProcessFanOutActivityAStream(
@@ -391,9 +504,13 @@ export function initProcessFanOutActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityA, source as never, functions.processFanOutActivityA);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processFanOutActivityA,
+    source as never,
+    functions.processFanOutActivityA
+  );
   return stream;
 }
 export function initConsumeFanOutActivityBStream(
@@ -402,9 +519,12 @@ export function initConsumeFanOutActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeFanOutActivityB, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeFanOutActivityB,
+    environment
+  );
   return stream;
 }
 export function initProcessFanOutActivityBStream(
@@ -413,9 +533,13 @@ export function initProcessFanOutActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityB, source as never, functions.processFanOutActivityB);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processFanOutActivityB,
+    source as never,
+    functions.processFanOutActivityB
+  );
   return stream;
 }
 export function initConsumeFanOutActivityCStream(
@@ -424,9 +548,12 @@ export function initConsumeFanOutActivityCStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeFanOutActivityC, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeFanOutActivityC,
+    environment
+  );
   return stream;
 }
 export function initProcessFanOutActivityCStream(
@@ -435,9 +562,13 @@ export function initProcessFanOutActivityCStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processFanOutActivityC, source as never, functions.processFanOutActivityC);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processFanOutActivityC,
+    source as never,
+    functions.processFanOutActivityC
+  );
   return stream;
 }
 export function initConsumeFanOutWorkflowJobStream(
@@ -446,9 +577,12 @@ export function initConsumeFanOutWorkflowJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, unknown, Error>(config.named.streams.consumeFanOutWorkflowJob, environment);
+  const stream = makeInputStream<string, unknown, Error>(
+    config.named.streams.consumeFanOutWorkflowJob,
+    environment
+  );
   return stream;
 }
 export function initCallFanOutActivityAStream(
@@ -457,9 +591,12 @@ export function initCallFanOutActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.callFanOutActivityA, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.callFanOutActivityA,
+    source as never
+  );
   return stream;
 }
 export function initSplitActivityAResultStream(
@@ -468,9 +605,12 @@ export function initSplitActivityAResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSplitStream<string>(config.named.streams.splitActivityAResult, source as never);
+  const stream = makeSplitStream<string>(
+    config.named.streams.splitActivityAResult,
+    source as never
+  );
   return stream;
 }
 export function initCallFanOutActivityBStream(
@@ -479,9 +619,12 @@ export function initCallFanOutActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.callFanOutActivityB, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.callFanOutActivityB,
+    source as never
+  );
   return stream;
 }
 export function initCallFanOutActivityCStream(
@@ -490,9 +633,12 @@ export function initCallFanOutActivityCStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.callFanOutActivityC, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.callFanOutActivityC,
+    source as never
+  );
   return stream;
 }
 export function initObserveFanOutActivityBStream(
@@ -501,9 +647,13 @@ export function initObserveFanOutActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityB, source as never, functions.observeFanOutActivityB);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.observeFanOutActivityB,
+    source as never,
+    functions.observeFanOutActivityB
+  );
   return stream;
 }
 export function initObserveFanOutActivityCStream(
@@ -512,9 +662,13 @@ export function initObserveFanOutActivityCStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeFanOutActivityC, source as never, functions.observeFanOutActivityC);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.observeFanOutActivityC,
+    source as never,
+    functions.observeFanOutActivityC
+  );
   return stream;
 }
 export function initTemporalActivityScheduleStream(
@@ -523,9 +677,12 @@ export function initTemporalActivityScheduleStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.temporalActivitySchedule, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.temporalActivitySchedule,
+    environment
+  );
   return stream;
 }
 export function initScheduledActivityPauseStream(
@@ -534,9 +691,13 @@ export function initScheduledActivityPauseStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeDelayStream<string>(config.named.streams.scheduledActivityPause, source as never, functions.scheduledActivityPause);
+  const stream = makeDelayStream<string>(
+    config.named.streams.scheduledActivityPause,
+    source as never,
+    functions.scheduledActivityPause
+  );
   return stream;
 }
 export function initProcessScheduledActivityStream(
@@ -545,9 +706,13 @@ export function initProcessScheduledActivityStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processScheduledActivity, source as never, functions.processScheduledActivity);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processScheduledActivity,
+    source as never,
+    functions.processScheduledActivity
+  );
   return stream;
 }
 export function initTemporalWorkflowScheduleStream(
@@ -556,9 +721,12 @@ export function initTemporalWorkflowScheduleStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.temporalWorkflowSchedule, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.temporalWorkflowSchedule,
+    environment
+  );
   return stream;
 }
 export function initScheduledWorkflowPauseStream(
@@ -567,9 +735,13 @@ export function initScheduledWorkflowPauseStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeDelayStream<string>(config.named.streams.scheduledWorkflowPause, source as never, functions.scheduledWorkflowPause);
+  const stream = makeDelayStream<string>(
+    config.named.streams.scheduledWorkflowPause,
+    source as never,
+    functions.scheduledWorkflowPause
+  );
   return stream;
 }
 export function initProcessScheduledWorkflowStream(
@@ -578,9 +750,13 @@ export function initProcessScheduledWorkflowStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processScheduledWorkflow, source as never, functions.processScheduledWorkflow);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processScheduledWorkflow,
+    source as never,
+    functions.processScheduledWorkflow
+  );
   return stream;
 }
 export function initConsumeSequentialActivityAStream(
@@ -589,9 +765,12 @@ export function initConsumeSequentialActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeSequentialActivityA, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeSequentialActivityA,
+    environment
+  );
   return stream;
 }
 export function initProcessSequentialActivityAStream(
@@ -600,9 +779,13 @@ export function initProcessSequentialActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processSequentialActivityA, source as never, functions.processSequentialActivityA);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processSequentialActivityA,
+    source as never,
+    functions.processSequentialActivityA
+  );
   return stream;
 }
 export function initConsumeSequentialActivityBStream(
@@ -611,9 +794,12 @@ export function initConsumeSequentialActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeSequentialActivityB, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeSequentialActivityB,
+    environment
+  );
   return stream;
 }
 export function initProcessSequentialActivityBStream(
@@ -622,9 +808,13 @@ export function initProcessSequentialActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processSequentialActivityB, source as never, functions.processSequentialActivityB);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processSequentialActivityB,
+    source as never,
+    functions.processSequentialActivityB
+  );
   return stream;
 }
 export function initLocalScheduleStream(
@@ -633,9 +823,12 @@ export function initLocalScheduleStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, unknown, Error>(config.named.streams.localSchedule, environment);
+  const stream = makeInputStream<string, unknown, Error>(
+    config.named.streams.localSchedule,
+    environment
+  );
   return stream;
 }
 export function initSplitOnDemandJobsStream(
@@ -644,7 +837,7 @@ export function initSplitOnDemandJobsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
   const stream = makeSplitStream<string>(config.named.streams.splitOnDemandJobs, source as never);
   return stream;
@@ -655,9 +848,12 @@ export function initSubmitActivityJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.submitActivityJob, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.submitActivityJob,
+    source as never
+  );
   return stream;
 }
 export function initObserveActivityResultStream(
@@ -666,9 +862,13 @@ export function initObserveActivityResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeActivityResult, source as never, functions.observeActivityResult);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.observeActivityResult,
+    source as never,
+    functions.observeActivityResult
+  );
   return stream;
 }
 export function initSubmitWorkflowJobStream(
@@ -677,9 +877,12 @@ export function initSubmitWorkflowJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.submitWorkflowJob, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.submitWorkflowJob,
+    source as never
+  );
   return stream;
 }
 export function initObserveWorkflowResultStream(
@@ -688,9 +891,13 @@ export function initObserveWorkflowResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.observeWorkflowResult, source as never, functions.observeWorkflowResult);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.observeWorkflowResult,
+    source as never,
+    functions.observeWorkflowResult
+  );
   return stream;
 }
 export function initSubmitFanOutWorkflowJobStream(
@@ -699,9 +906,12 @@ export function initSubmitFanOutWorkflowJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<string, Error>(config.named.streams.submitFanOutWorkflowJob, source as never);
+  const stream = makeSinkStream<string, Error>(
+    config.named.streams.submitFanOutWorkflowJob,
+    source as never
+  );
   return stream;
 }
 export function initConsumeWorkflowJobStream(
@@ -710,9 +920,12 @@ export function initConsumeWorkflowJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<string, string, Error>(config.named.streams.consumeWorkflowJob, environment);
+  const stream = makeInputStream<string, string, Error>(
+    config.named.streams.consumeWorkflowJob,
+    environment
+  );
   return stream;
 }
 export function initWorkflowPauseStream(
@@ -721,9 +934,13 @@ export function initWorkflowPauseStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeDelayStream<string>(config.named.streams.workflowPause, source as never, functions.workflowPause);
+  const stream = makeDelayStream<string>(
+    config.named.streams.workflowPause,
+    source as never,
+    functions.workflowPause
+  );
   return stream;
 }
 export function initCallSequentialActivityAStream(
@@ -732,9 +949,12 @@ export function initCallSequentialActivityAStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.callSequentialActivityA, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.callSequentialActivityA,
+    source as never
+  );
   return stream;
 }
 export function initCallSequentialActivityBStream(
@@ -743,9 +963,12 @@ export function initCallSequentialActivityBStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<string, string, Error>(config.named.streams.callSequentialActivityB, source as never);
+  const stream = makeSinkStreamWithResult<string, string, Error>(
+    config.named.streams.callSequentialActivityB,
+    source as never
+  );
   return stream;
 }
 export function initProcessWorkflowJobStream(
@@ -754,8 +977,12 @@ export function initProcessWorkflowJobStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<string, string>(config.named.streams.processWorkflowJob, source as never, functions.processWorkflowJob);
+  const stream = makeMapStream<string, string>(
+    config.named.streams.processWorkflowJob,
+    source as never,
+    functions.processWorkflowJob
+  );
   return stream;
 }

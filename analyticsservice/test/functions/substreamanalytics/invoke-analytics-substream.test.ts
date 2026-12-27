@@ -3,7 +3,10 @@ import test from "node:test";
 import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runtime";
 import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.generated.js";
 import type { SubStream } from "@gorundebug/tsservicelib/runtime/graph";
-import { InvokeAnalyticsSubstreamDependencies, makeInvokeAnalyticsSubstream } from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
+import {
+  InvokeAnalyticsSubstreamDependencies,
+  makeInvokeAnalyticsSubstream
+} from "#internal/functions/substreamanalytics/invoke-analytics-substream.js";
 
 void test("Invokes the typed dependency and forwards the returned result", async () => {
   const context = new MessageContext();
@@ -15,13 +18,26 @@ void test("Invokes the typed dependency and forwards the returned result", async
       assert.equal(actualContext, context);
       assert.equal(actualValue, value);
       assert.equal(await out.out(actualContext, result), true);
-    },
+    }
   };
-  await assert.rejects(makeInvokeAnalyticsSubstream(context, undefined!, undefined!, undefined), /required/);
-  const fn = await makeInvokeAnalyticsSubstream(context, undefined!, undefined!, new InvokeAnalyticsSubstreamDependencies(substream));
-  await fn.map(context, undefined!, value, new FunctionCollector((actualContext, actual) => {
-    assert.equal(actualContext, context);
-    collected.push(actual);
-  }));
+  await assert.rejects(
+    makeInvokeAnalyticsSubstream(context, undefined!, undefined!, undefined),
+    /required/
+  );
+  const fn = await makeInvokeAnalyticsSubstream(
+    context,
+    undefined!,
+    undefined!,
+    new InvokeAnalyticsSubstreamDependencies(substream)
+  );
+  await fn.map(
+    context,
+    undefined!,
+    value,
+    new FunctionCollector((actualContext, actual) => {
+      assert.equal(actualContext, context);
+      collected.push(actual);
+    })
+  );
   assert.deepEqual(collected, [result]);
 });

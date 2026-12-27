@@ -9,24 +9,43 @@ void test("Produces expected events and finishes after downstream delivery", asy
   const fn = new AnalyticsPaymentsSource();
   const context = new MessageContext();
   const produced: AnalyticsEvent[] = [];
-  await fn.start(context, { consume: async (_context, value) => { await Promise.resolve(); produced.push(value); } });
-  assert.deepEqual(produced, [{ key: "high-value", value: 20, kind: "payment" }, { key: "standard", value: 2, kind: "payment" }]);
+  await fn.start(context, {
+    consume: async (_context, value) => {
+      await Promise.resolve();
+      produced.push(value);
+    }
+  });
+  assert.deepEqual(produced, [
+    { key: "high-value", value: 20, kind: "payment" },
+    { key: "standard", value: 2, kind: "payment" }
+  ]);
   await fn.stop(context);
   const collected: AnalyticsEvent[] = [];
   let done = false;
-  const stream = new StreamContext<AnalyticsEvent, AnalyticsEvent, Error>(undefined!, undefined, undefined!,
+  const stream = new StreamContext<AnalyticsEvent, AnalyticsEvent, Error>(
+    undefined!,
+    undefined,
+    undefined!,
     new FunctionCollector(async (actualContext, value) => {
       assert.equal(actualContext, context);
       assert.equal(done, false);
       await Promise.resolve();
       collected.push(value);
-    }), new FunctionCollector((_context, error) => { throw error; }));
+    }),
+    new FunctionCollector((_context, error) => {
+      throw error;
+    })
+  );
   const begin = await fn.beginRequest(context, stream);
   assert.equal(begin.context, context);
   const value: AnalyticsEvent = { key: "sample", value: 42, kind: "event" };
   await fn.consumeMessage(begin.context, stream, begin.state, value, {
-    setResultCallback: () => { throw new Error("unexpected result callback"); },
-    done: () => { done = true; },
+    setResultCallback: () => {
+      throw new Error("unexpected result callback");
+    },
+    done: () => {
+      done = true;
+    }
   });
   assert.deepEqual(collected, [value]);
   assert.equal(done, true);

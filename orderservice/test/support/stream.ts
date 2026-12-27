@@ -13,7 +13,7 @@ import {
   type StreamConfig,
   type StreamSerde,
   type TypedStream,
-  type TypedStreamConsumer,
+  type TypedStreamConsumer
 } from "@gorundebug/tsservicelib/runtime";
 
 const defaultConfig: StreamConfig = {
@@ -26,7 +26,7 @@ const defaultConfig: StreamConfig = {
   idSource: 0,
   idSources: [],
   xPos: 0,
-  yPos: 0,
+  yPos: 0
 };
 
 export class TestStream implements Stream {
@@ -78,7 +78,7 @@ export class TestTypedStream<T> extends TestStream implements TypedStream<T> {
 
 export function makeTestSinkStreamContext<T, R, E>(
   values: R[],
-  errors: E[],
+  errors: E[]
 ): SinkStreamContext<T, R, E> {
   return new SinkStreamContext(
     new TestTypedStream<R>(),
@@ -88,14 +88,11 @@ export function makeTestSinkStreamContext<T, R, E>(
     }),
     new FunctionCollector((_: MessageContext, value: E) => {
       errors.push(value);
-    }),
+    })
   );
 }
 
-export function makeTestStreamContext<T, R, E>(
-  values: T[],
-  errors: E[],
-): StreamContext<T, R, E> {
+export function makeTestStreamContext<T, R, E>(values: T[], errors: E[]): StreamContext<T, R, E> {
   return new StreamContext(
     new TestTypedStream<T>(),
     undefined,
@@ -105,7 +102,7 @@ export function makeTestStreamContext<T, R, E>(
     }),
     new FunctionCollector((_: MessageContext, value: E) => {
       errors.push(value);
-    }),
+    })
   );
 }
 
@@ -113,7 +110,7 @@ export function delayStream(duration: number): TestStream {
   const config: DelayStreamConfig = {
     ...defaultConfig,
     type: "Delay",
-    duration,
+    duration
   };
   return new TestStream(config);
 }

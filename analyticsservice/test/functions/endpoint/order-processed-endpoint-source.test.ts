@@ -7,7 +7,7 @@ import {
   type KafkaConsumerControl,
   type KafkaRecord,
   type ResultCallback,
-  type ResultContext,
+  type ResultContext
 } from "@gorundebug/tsservicelib/datasource/kafka";
 
 import type { OrderProcessed } from "@gorundebug/model";
@@ -31,28 +31,33 @@ void test("OrderProcessedEndpointSource decodes an event and acknowledges it aft
   const errors: Error[] = [];
   const stream = makeTestStreamContext<OrderProcessed, OrderProcessed, Error>(values, errors);
   const control = new RecordingControl();
-  const message = new ConsumerMessage(record({
-    order_id: "order-1",
-    event_id: "event-1",
-    status: "CONFIRMED",
-    processed_at: "2026-08-18T00:00:00.000Z",
-    total_items: 2,
-    confirmed_items: 2,
-  }), control);
+  const message = new ConsumerMessage(
+    record({
+      order_id: "order-1",
+      event_id: "event-1",
+      status: "CONFIRMED",
+      processed_at: "2026-08-18T00:00:00.000Z",
+      total_items: 2,
+      confirmed_items: 2
+    }),
+    control
+  );
   const result = new RecordingResult();
   const context = new MessageContext();
 
   await function_.consumeMessage(context, stream, undefined, message, result);
 
-  assert.deepEqual(values, [{
-    orderId: "order-1",
-    eventId: "event-1",
-    status: "CONFIRMED",
-    processedAt: new Date("2026-08-18T00:00:00.000Z"),
-    totalItems: 2,
-    confirmedItems: 2,
-    failureReason: "",
-  }]);
+  assert.deepEqual(values, [
+    {
+      orderId: "order-1",
+      eventId: "event-1",
+      status: "CONFIRMED",
+      processedAt: new Date("2026-08-18T00:00:00.000Z"),
+      totalItems: 2,
+      confirmedItems: 2,
+      failureReason: ""
+    }
+  ]);
   assert.equal(result.messageId, "event-1");
   assert.deepEqual(control.marked, []);
   assert.ok(result.callback !== undefined);
@@ -70,9 +75,13 @@ void test("OrderProcessedEndpointSource rejects malformed wire data", async () =
   const message = new ConsumerMessage(record({ order_id: 42 }), new RecordingControl());
   await assert.rejects(
     new OrderProcessedEndpointSource().consumeMessage(
-      new MessageContext(), stream, undefined, message, new RecordingResult(),
+      new MessageContext(),
+      stream,
+      undefined,
+      message,
+      new RecordingResult()
     ),
-    /order_id must be a string/,
+    /order_id must be a string/
   );
 });
 
@@ -83,7 +92,7 @@ function record(value: unknown): KafkaRecord {
     offset: 1n,
     key: Buffer.from("order-1"),
     value: Buffer.from(JSON.stringify(value)),
-    headers: new Map(),
+    headers: new Map()
   };
 }
 
@@ -107,7 +116,7 @@ class RecordingResult implements ResultContext<undefined, OrderProcessed, OrderP
 
   public setResultCallback(
     messageId: string,
-    callback: ResultCallback<undefined, OrderProcessed, OrderProcessed, Error>,
+    callback: ResultCallback<undefined, OrderProcessed, OrderProcessed, Error>
   ): void {
     this.messageId = messageId;
     this.callback = callback;

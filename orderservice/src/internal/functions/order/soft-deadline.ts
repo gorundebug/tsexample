@@ -1,11 +1,14 @@
 import type { DelayStreamConfig } from "@gorundebug/tsservicelib/runtime/config/workflow";
 /** User-owned function implementation. The generator preserves this file. */
 
-import type { Collector, MessageContext, ServiceEnvironment, Stream } from "@gorundebug/tsservicelib/runtime";
-import { requireDelayStreamConfig } from "@gorundebug/tsservicelib/runtime";
 import type {
-  DelayFunction,
-} from "@gorundebug/tsservicelib/transformation";
+  Collector,
+  MessageContext,
+  ServiceEnvironment,
+  Stream
+} from "@gorundebug/tsservicelib/runtime";
+import { requireDelayStreamConfig } from "@gorundebug/tsservicelib/runtime";
+import type { DelayFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { Order } from "#internal/types/index.generated.js";
 
@@ -19,7 +22,13 @@ export class SoftDeadline implements DelayFunction<Order> {
     return remaining === undefined ? this.delayMs : Math.max(0, remaining - this.delayMs);
   }
 
-  public delayError(_context: MessageContext, _stream: Stream, _value: Readonly<Order>, _error: unknown, _out: Collector<Order>): void {}
+  public delayError(
+    _context: MessageContext,
+    _stream: Stream,
+    _value: Readonly<Order>,
+    _error: unknown,
+    _out: Collector<Order>
+  ): void {}
 }
 
 /** Construct SoftDeadline once while the service graph is initialized. */
@@ -27,9 +36,9 @@ export class SoftDeadlineDependencies {}
 
 export async function makeSoftDeadline(
   _context: MessageContext,
-    _config: DelayStreamConfig,
+  _config: DelayStreamConfig,
   _environment: ServiceEnvironment,
-  _dependencies: SoftDeadlineDependencies | undefined,
+  _dependencies: SoftDeadlineDependencies | undefined
 ): Promise<SoftDeadline> {
   const result = new SoftDeadline(_config.duration);
   const parse = (snapshot: import("@gorundebug/tsservicelib/runtime").RuntimeConfig) => {
@@ -39,10 +48,16 @@ export async function makeSoftDeadline(
   };
   _environment.registerConfigListener({
     verifyConfig(snapshot) {
-      try { parse(snapshot); return undefined; }
-      catch (error) { return error instanceof Error ? error : new Error(String(error)); }
+      try {
+        parse(snapshot);
+        return undefined;
+      } catch (error) {
+        return error instanceof Error ? error : new Error(String(error));
+      }
     },
-    applyConfig(snapshot) { result.delayMs = parse(snapshot); }
+    applyConfig(snapshot) {
+      result.delayMs = parse(snapshot);
+    }
   });
   return result;
 }

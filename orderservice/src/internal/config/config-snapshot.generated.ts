@@ -33,11 +33,11 @@ import {
   type SinkStreamConfig,
   requireSplitStreamConfig,
   type SplitStreamConfig,
-  type TypeConfig,
+  type TypeConfig
 } from "@gorundebug/tsservicelib/runtime/config/workflow";
 
 export const ServiceIds = {
-  ORDER_SERVICE: 1,
+  ORDER_SERVICE: 1
 } as const;
 
 export const StreamIds = {
@@ -52,19 +52,19 @@ export const StreamIds = {
   PUBLISH_ORDER_PROCESSED: 9,
   SOFT_DEADLINE: 10,
   SPLIT_ORDER_RESULT: 11,
-  SPLIT_PIPELINE: 12,
+  SPLIT_PIPELINE: 12
 } as const;
 
 export const DataConnectorIds = {
   INVENTORY_SERVICE_API: 1,
   ORDER_EVENTS: 2,
-  ORDER_SERVICE_API: 3,
+  ORDER_SERVICE_API: 3
 } as const;
 
 export const EndpointIds = {
   ORDER_PROCESSED: 2,
   PROCESS_ORDER: 3,
-  PROCESS_ORDER_ITEM: 1,
+  PROCESS_ORDER_ITEM: 1
 } as const;
 
 export interface NamedConfig {
@@ -120,47 +120,66 @@ function required<T>(value: T | undefined, description: string): T {
 function namedConfig(runtime: RuntimeConfig): NamedConfig {
   return {
     services: {
-      orderService: required(runtime.serviceById(ServiceIds.ORDER_SERVICE), "Order Service"),
+      orderService: required(runtime.serviceById(ServiceIds.ORDER_SERVICE), "Order Service")
     },
     streams: {
       convertOrder: requireConvertStreamConfig(runtime.streamById(StreamIds.CONVERT_ORDER)),
-      mapOrderItemResultToOrderState: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_ORDER_ITEM_RESULT_TO_ORDER_STATE)),
-      mapToOrderProcessed: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_TO_ORDER_PROCESSED)),
+      mapOrderItemResultToOrderState: requireMapStreamConfig(
+        runtime.streamById(StreamIds.MAP_ORDER_ITEM_RESULT_TO_ORDER_STATE)
+      ),
+      mapToOrderProcessed: requireMapStreamConfig(
+        runtime.streamById(StreamIds.MAP_TO_ORDER_PROCESSED)
+      ),
       mapToOrderState: requireMapStreamConfig(runtime.streamById(StreamIds.MAP_TO_ORDER_STATE)),
       mergeResults: requireMergeStreamConfig(runtime.streamById(StreamIds.MERGE_RESULTS)),
       processOrder: requireInputStreamConfig(runtime.streamById(StreamIds.PROCESS_ORDER)),
       processOrderItem: requireSinkStreamConfig(runtime.streamById(StreamIds.PROCESS_ORDER_ITEM)),
-      processOrderItems: requireFlatMapStreamConfig(runtime.streamById(StreamIds.PROCESS_ORDER_ITEMS)),
-      publishOrderProcessed: requireSinkStreamConfig(runtime.streamById(StreamIds.PUBLISH_ORDER_PROCESSED)),
+      processOrderItems: requireFlatMapStreamConfig(
+        runtime.streamById(StreamIds.PROCESS_ORDER_ITEMS)
+      ),
+      publishOrderProcessed: requireSinkStreamConfig(
+        runtime.streamById(StreamIds.PUBLISH_ORDER_PROCESSED)
+      ),
       softDeadline: requireDelayStreamConfig(runtime.streamById(StreamIds.SOFT_DEADLINE)),
       splitOrderResult: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_ORDER_RESULT)),
-      splitPipeline: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_PIPELINE)),
+      splitPipeline: requireSplitStreamConfig(runtime.streamById(StreamIds.SPLIT_PIPELINE))
     },
     dataConnectors: {
-      inventoryServiceApi: requireGrpcDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.INVENTORY_SERVICE_API)),
-      orderEvents: requireKafkaDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.ORDER_EVENTS)),
-      orderServiceApi: requireHttpDataConnectorConfig(runtime.dataConnectorById(DataConnectorIds.ORDER_SERVICE_API)),
+      inventoryServiceApi: requireGrpcDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.INVENTORY_SERVICE_API)
+      ),
+      orderEvents: requireKafkaDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.ORDER_EVENTS)
+      ),
+      orderServiceApi: requireHttpDataConnectorConfig(
+        runtime.dataConnectorById(DataConnectorIds.ORDER_SERVICE_API)
+      )
     },
     endpoints: {
       orderProcessed: requireKafkaEndpointConfig(runtime.endpointById(EndpointIds.ORDER_PROCESSED)),
       processOrder: requireHttpEndpointConfig(runtime.endpointById(EndpointIds.PROCESS_ORDER)),
-      processOrderItem: requireGrpcEndpointConfig(runtime.endpointById(EndpointIds.PROCESS_ORDER_ITEM)),
+      processOrderItem: requireGrpcEndpointConfig(
+        runtime.endpointById(EndpointIds.PROCESS_ORDER_ITEM)
+      )
     },
     pools: {
-      defaultPool: required(runtime.poolByName("Default Pool"), "Default Pool"),
+      defaultPool: required(runtime.poolByName("Default Pool"), "Default Pool")
     },
     modules: {
-      inventoryServiceApi: required(runtime.moduleByName("inventory_service_api"), "inventory_service_api"),
+      inventoryServiceApi: required(
+        runtime.moduleByName("inventory_service_api"),
+        "inventory_service_api"
+      ),
       model: required(runtime.moduleByName("model"), "model"),
-      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api"),
+      orderServiceApi: required(runtime.moduleByName("order_service_api"), "order_service_api")
     },
     types: {
       order: required(runtime.typeByName("Order"), "Order"),
       orderItem: required(runtime.typeByName("OrderItem"), "OrderItem"),
       orderItemResult: required(runtime.typeByName("OrderItemResult"), "OrderItemResult"),
       orderProcessed: required(runtime.typeByName("OrderProcessed"), "OrderProcessed"),
-      orderState: required(runtime.typeByName("OrderState"), "OrderState"),
-    },
+      orderState: required(runtime.typeByName("OrderState"), "OrderState")
+    }
   };
 }
 

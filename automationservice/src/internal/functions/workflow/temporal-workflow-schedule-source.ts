@@ -43,7 +43,7 @@ export class TemporalWorkflowScheduleSourceDependencies {}
 
 export async function makeTemporalWorkflowScheduleSource(
   _context: MessageContext,
-    _config: TemporalEndpointConfig,
+  _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: TemporalWorkflowScheduleSourceDependencies | undefined
 ): Promise<TemporalWorkflowScheduleSource> {

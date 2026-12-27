@@ -11,16 +11,21 @@ void test("MapToOrderState creates the timeout branch without inventing item res
   const function_ = new MapToOrderState();
   const states: OrderState[] = [];
 
-  await function_.map(new MessageContext(), new TestStream(), {
-    id: "order-789",
-    customerId: "customer-1",
-    items: [],
-    totalAmount: 150,
-    createdAt: new Date("2026-08-16T12:00:00.000Z"),
-    traceId: "trace-1",
-  }, new FunctionCollector((_context, value) => {
-    states.push(value);
-  }));
+  await function_.map(
+    new MessageContext(),
+    new TestStream(),
+    {
+      id: "order-789",
+      customerId: "customer-1",
+      items: [],
+      totalAmount: 150,
+      createdAt: new Date("2026-08-16T12:00:00.000Z"),
+      traceId: "trace-1"
+    },
+    new FunctionCollector((_context, value) => {
+      states.push(value);
+    })
+  );
 
   assert.equal(states.length, 1);
   const state = states.at(0);

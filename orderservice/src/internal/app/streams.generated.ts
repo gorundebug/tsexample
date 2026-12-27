@@ -2,11 +2,27 @@
 
 import type { RuntimeEnvironment } from "@gorundebug/tsservicelib/runtime/graph";
 import {
-  makeCaseStream, makeDelayStream, makeFilterStream, makeFlatMapIterableStream,
-  makeFlatMapStream, makeInputStream, makeJoinStream, makeKeyByStream,
-  makeLinkStream, makeConvertStream, makeMapStream, makeMergeStream, makeMultiJoinLink,
-  makeMultiJoinStream, makeProcessStream, makeQueryStream, makeSinkStream,
-  makeSinkStreamWithResult, makeSplitStream, makeSubStream, makeWhenStream,
+  makeCaseStream,
+  makeDelayStream,
+  makeFilterStream,
+  makeFlatMapIterableStream,
+  makeFlatMapStream,
+  makeInputStream,
+  makeJoinStream,
+  makeKeyByStream,
+  makeLinkStream,
+  makeConvertStream,
+  makeMapStream,
+  makeMergeStream,
+  makeMultiJoinLink,
+  makeMultiJoinStream,
+  makeProcessStream,
+  makeQueryStream,
+  makeSinkStream,
+  makeSinkStreamWithResult,
+  makeSplitStream,
+  makeSubStream,
+  makeWhenStream
 } from "@gorundebug/tsservicelib/operators";
 
 import type { Order, OrderState } from "../types/index.generated.js";
@@ -21,7 +37,9 @@ export class ServiceStreams {
   public processOrderItems!: ReturnType<typeof initProcessOrderItemsStream>;
   public processOrderItem!: ReturnType<typeof initProcessOrderItemStream>["stream"];
   public processOrderItemError!: ReturnType<typeof initProcessOrderItemStream>["errorStream"];
-  public mapOrderItemResultToOrderState!: ReturnType<typeof initMapOrderItemResultToOrderStateStream>;
+  public mapOrderItemResultToOrderState!: ReturnType<
+    typeof initMapOrderItemResultToOrderStateStream
+  >;
   public softDeadline!: ReturnType<typeof initSoftDeadlineStream>;
   public mapToOrderState!: ReturnType<typeof initMapToOrderStateStream>;
   public mergeResults!: ReturnType<typeof initMergeResultsStream>;
@@ -29,90 +47,118 @@ export class ServiceStreams {
   public mapToOrderProcessed!: ReturnType<typeof initMapToOrderProcessedStream>;
   public publishOrderProcessed!: ReturnType<typeof initPublishOrderProcessedStream>;
 
-  public initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): void {
+  public initStreams(
+    config: ConfigSnapshot,
+    environment: RuntimeEnvironment,
+    functions: ServiceFunctions
+  ): void {
     const initializedProcessOrder = initProcessOrderStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [],
+      []
     );
     this.processOrder = initializedProcessOrder;
     const initializedConvertOrder = initConvertOrderStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.processOrder,
       undefined,
-      [],
+      []
     );
     this.convertOrder = initializedConvertOrder;
     const initializedSplitPipeline = initSplitPipelineStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.convertOrder,
       undefined,
-      [],
+      []
     );
     this.splitPipeline = initializedSplitPipeline;
     const initializedProcessOrderItems = initProcessOrderItemsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitPipeline.addStream(),
       undefined,
-      [],
+      []
     );
     this.processOrderItems = initializedProcessOrderItems;
     const initializedProcessOrderItem = initProcessOrderItemStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.processOrderItems,
       undefined,
-      [],
+      []
     );
     this.processOrderItem = initializedProcessOrderItem.stream;
     this.processOrderItemError = initializedProcessOrderItem.errorStream;
     const initializedMapOrderItemResultToOrderState = initMapOrderItemResultToOrderStateStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.processOrderItem,
       undefined,
-      [],
+      []
     );
     this.mapOrderItemResultToOrderState = initializedMapOrderItemResultToOrderState;
     const initializedSoftDeadline = initSoftDeadlineStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitPipeline.addStream(),
       undefined,
-      [],
+      []
     );
     this.softDeadline = initializedSoftDeadline;
     const initializedMapToOrderState = initMapToOrderStateStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.softDeadline,
       undefined,
-      [],
+      []
     );
     this.mapToOrderState = initializedMapToOrderState;
     const initializedMergeResults = initMergeResultsStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       undefined,
       undefined,
-      [this.mapToOrderState, this.mapOrderItemResultToOrderState, this.processOrderItemError],
+      [this.mapToOrderState, this.mapOrderItemResultToOrderState, this.processOrderItemError]
     );
     this.mergeResults = initializedMergeResults;
     const initializedSplitOrderResult = initSplitOrderResultStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.mergeResults,
       undefined,
-      [],
+      []
     );
     this.splitOrderResult = initializedSplitOrderResult;
     const initializedMapToOrderProcessed = initMapToOrderProcessedStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.splitOrderResult.addStream(),
       undefined,
-      [],
+      []
     );
     this.mapToOrderProcessed = initializedMapToOrderProcessed;
     const initializedPublishOrderProcessed = initPublishOrderProcessedStream(
-      config, environment, functions,
+      config,
+      environment,
+      functions,
       this.mapToOrderProcessed,
       undefined,
-      [],
+      []
     );
     this.publishOrderProcessed = initializedPublishOrderProcessed;
   }
@@ -122,7 +168,11 @@ export class ServiceStreams {
   }
 }
 
-export function initStreams(config: ConfigSnapshot, environment: RuntimeEnvironment, functions: ServiceFunctions): ServiceStreams {
+export function initStreams(
+  config: ConfigSnapshot,
+  environment: RuntimeEnvironment,
+  functions: ServiceFunctions
+): ServiceStreams {
   const streams = new ServiceStreams();
   streams.initStreams(config, environment, functions);
   streams.build();
@@ -134,9 +184,12 @@ export function initProcessOrderStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeInputStream<Order, OrderState, Error>(config.named.streams.processOrder, environment);
+  const stream = makeInputStream<Order, OrderState, Error>(
+    config.named.streams.processOrder,
+    environment
+  );
   return stream;
 }
 export function initConvertOrderStream(
@@ -145,9 +198,13 @@ export function initConvertOrderStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeConvertStream<Order, Order>(config.named.streams.convertOrder, source as never, (value: Order): Order => value);
+  const stream = makeConvertStream<Order, Order>(
+    config.named.streams.convertOrder,
+    source as never,
+    (value: Order): Order => value
+  );
   return stream;
 }
 export function initSplitPipelineStream(
@@ -156,7 +213,7 @@ export function initSplitPipelineStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
   const stream = makeSplitStream<Order>(config.named.streams.splitPipeline, source as never);
   return stream;
@@ -167,9 +224,13 @@ export function initProcessOrderItemsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeFlatMapStream<Order, OrderItem>(config.named.streams.processOrderItems, source as never, functions.processOrderItems);
+  const stream = makeFlatMapStream<Order, OrderItem>(
+    config.named.streams.processOrderItems,
+    source as never,
+    functions.processOrderItems
+  );
   return stream;
 }
 export function initProcessOrderItemStream(
@@ -178,9 +239,12 @@ export function initProcessOrderItemStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStreamWithResult<OrderItem, OrderItemResult, OrderState>(config.named.streams.processOrderItem, source as never);
+  const stream = makeSinkStreamWithResult<OrderItem, OrderItemResult, OrderState>(
+    config.named.streams.processOrderItem,
+    source as never
+  );
   return { stream, errorStream: stream.errorStream() };
 }
 export function initMapOrderItemResultToOrderStateStream(
@@ -189,9 +253,13 @@ export function initMapOrderItemResultToOrderStateStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<OrderItemResult, OrderState>(config.named.streams.mapOrderItemResultToOrderState, source as never, functions.mapOrderItemResultToOrderState);
+  const stream = makeMapStream<OrderItemResult, OrderState>(
+    config.named.streams.mapOrderItemResultToOrderState,
+    source as never,
+    functions.mapOrderItemResultToOrderState
+  );
   return stream;
 }
 export function initSoftDeadlineStream(
@@ -200,9 +268,13 @@ export function initSoftDeadlineStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeDelayStream<Order>(config.named.streams.softDeadline, source as never, functions.softDeadline);
+  const stream = makeDelayStream<Order>(
+    config.named.streams.softDeadline,
+    source as never,
+    functions.softDeadline
+  );
   return stream;
 }
 export function initMapToOrderStateStream(
@@ -211,9 +283,13 @@ export function initMapToOrderStateStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<Order, OrderState>(config.named.streams.mapToOrderState, source as never, functions.mapToOrderState);
+  const stream = makeMapStream<Order, OrderState>(
+    config.named.streams.mapToOrderState,
+    source as never,
+    functions.mapToOrderState
+  );
   return stream;
 }
 export function initMergeResultsStream(
@@ -222,9 +298,14 @@ export function initMergeResultsStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMergeStream<OrderState>(config.named.streams.mergeResults, sources[0] as never, sources[1] as never, sources[2] as never);
+  const stream = makeMergeStream<OrderState>(
+    config.named.streams.mergeResults,
+    sources[0] as never,
+    sources[1] as never,
+    sources[2] as never
+  );
   return stream;
 }
 export function initSplitOrderResultStream(
@@ -233,9 +314,12 @@ export function initSplitOrderResultStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSplitStream<OrderState>(config.named.streams.splitOrderResult, source as never);
+  const stream = makeSplitStream<OrderState>(
+    config.named.streams.splitOrderResult,
+    source as never
+  );
   return stream;
 }
 export function initMapToOrderProcessedStream(
@@ -244,9 +328,13 @@ export function initMapToOrderProcessedStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeMapStream<OrderState, OrderProcessed>(config.named.streams.mapToOrderProcessed, source as never, functions.mapToOrderProcessed);
+  const stream = makeMapStream<OrderState, OrderProcessed>(
+    config.named.streams.mapToOrderProcessed,
+    source as never,
+    functions.mapToOrderProcessed
+  );
   return stream;
 }
 export function initPublishOrderProcessedStream(
@@ -255,8 +343,11 @@ export function initPublishOrderProcessedStream(
   functions: ServiceFunctions,
   source?: unknown,
   right?: unknown,
-  sources: readonly unknown[] = [],
+  sources: readonly unknown[] = []
 ) {
-  const stream = makeSinkStream<OrderProcessed, Error>(config.named.streams.publishOrderProcessed, source as never);
+  const stream = makeSinkStream<OrderProcessed, Error>(
+    config.named.streams.publishOrderProcessed,
+    source as never
+  );
   return stream;
 }

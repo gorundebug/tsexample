@@ -8,6 +8,14 @@ void test("Uses configured delay and discards failed work", async () => {
   const context = new MessageContext();
   assert.equal(fn.duration(context, undefined!, "job-1"), 250);
   const collected: string[] = [];
-  fn.delayError(context, undefined!, "job-1", new Error("failed"), new FunctionCollector((_context, value) => { collected.push(value); }));
+  fn.delayError(
+    context,
+    undefined!,
+    "job-1",
+    new Error("failed"),
+    new FunctionCollector((_context, value) => {
+      collected.push(value);
+    })
+  );
   assert.deepEqual(collected, []);
 });

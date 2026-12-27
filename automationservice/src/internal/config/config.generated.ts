@@ -19,7 +19,7 @@ import {
   type SplitStreamConfigDocument,
   type TemporalDataConnectorConfigDocument,
   type TemporalEndpointConfigDocument,
-  type TypeConfigDocument,
+  type TypeConfigDocument
 } from "@gorundebug/tsservicelib/runtime/config";
 
 import { ConfigSnapshot } from "./config-snapshot.generated.js";
@@ -29,1011 +29,1020 @@ export {
   EndpointIds,
   ServiceIds,
   StreamIds,
-  type NamedConfig,
+  type NamedConfig
 } from "./config-snapshot.generated.js";
 
 interface DefaultConfig {
   readonly services: {
-    readonly "automationService": ServiceConfigDocument;
+    readonly automationService: ServiceConfigDocument;
   };
   readonly streams: {
-    readonly "activityPause": DelayStreamConfigDocument;
-    readonly "callFanOutActivityA": SinkStreamConfigDocument;
-    readonly "callFanOutActivityB": SinkStreamConfigDocument;
-    readonly "callFanOutActivityC": SinkStreamConfigDocument;
-    readonly "callSequentialActivityA": SinkStreamConfigDocument;
-    readonly "callSequentialActivityB": SinkStreamConfigDocument;
-    readonly "consumeActivityJob": InputStreamConfigDocument;
-    readonly "consumeFanOutActivityA": InputStreamConfigDocument;
-    readonly "consumeFanOutActivityB": InputStreamConfigDocument;
-    readonly "consumeFanOutActivityC": InputStreamConfigDocument;
-    readonly "consumeFanOutWorkflowJob": InputStreamConfigDocument;
-    readonly "consumeSequentialActivityA": InputStreamConfigDocument;
-    readonly "consumeSequentialActivityB": InputStreamConfigDocument;
-    readonly "consumeWorkflowJob": InputStreamConfigDocument;
-    readonly "localSchedule": InputStreamConfigDocument;
-    readonly "observeActivityResult": MapStreamConfigDocument;
-    readonly "observeFanOutActivityB": MapStreamConfigDocument;
-    readonly "observeFanOutActivityC": MapStreamConfigDocument;
-    readonly "observeWorkflowResult": MapStreamConfigDocument;
-    readonly "processActivityJob": MapStreamConfigDocument;
-    readonly "processFanOutActivityA": MapStreamConfigDocument;
-    readonly "processFanOutActivityB": MapStreamConfigDocument;
-    readonly "processFanOutActivityC": MapStreamConfigDocument;
-    readonly "processScheduledActivity": MapStreamConfigDocument;
-    readonly "processScheduledWorkflow": MapStreamConfigDocument;
-    readonly "processSequentialActivityA": MapStreamConfigDocument;
-    readonly "processSequentialActivityB": MapStreamConfigDocument;
-    readonly "processWorkflowJob": MapStreamConfigDocument;
-    readonly "scheduledActivityPause": DelayStreamConfigDocument;
-    readonly "scheduledWorkflowPause": DelayStreamConfigDocument;
-    readonly "splitActivityAResult": SplitStreamConfigDocument;
-    readonly "splitOnDemandJobs": SplitStreamConfigDocument;
-    readonly "submitActivityJob": SinkStreamConfigDocument;
-    readonly "submitFanOutWorkflowJob": SinkStreamConfigDocument;
-    readonly "submitWorkflowJob": SinkStreamConfigDocument;
-    readonly "temporalActivitySchedule": InputStreamConfigDocument;
-    readonly "temporalWorkflowSchedule": InputStreamConfigDocument;
-    readonly "workflowPause": DelayStreamConfigDocument;
+    readonly activityPause: DelayStreamConfigDocument;
+    readonly callFanOutActivityA: SinkStreamConfigDocument;
+    readonly callFanOutActivityB: SinkStreamConfigDocument;
+    readonly callFanOutActivityC: SinkStreamConfigDocument;
+    readonly callSequentialActivityA: SinkStreamConfigDocument;
+    readonly callSequentialActivityB: SinkStreamConfigDocument;
+    readonly consumeActivityJob: InputStreamConfigDocument;
+    readonly consumeFanOutActivityA: InputStreamConfigDocument;
+    readonly consumeFanOutActivityB: InputStreamConfigDocument;
+    readonly consumeFanOutActivityC: InputStreamConfigDocument;
+    readonly consumeFanOutWorkflowJob: InputStreamConfigDocument;
+    readonly consumeSequentialActivityA: InputStreamConfigDocument;
+    readonly consumeSequentialActivityB: InputStreamConfigDocument;
+    readonly consumeWorkflowJob: InputStreamConfigDocument;
+    readonly localSchedule: InputStreamConfigDocument;
+    readonly observeActivityResult: MapStreamConfigDocument;
+    readonly observeFanOutActivityB: MapStreamConfigDocument;
+    readonly observeFanOutActivityC: MapStreamConfigDocument;
+    readonly observeWorkflowResult: MapStreamConfigDocument;
+    readonly processActivityJob: MapStreamConfigDocument;
+    readonly processFanOutActivityA: MapStreamConfigDocument;
+    readonly processFanOutActivityB: MapStreamConfigDocument;
+    readonly processFanOutActivityC: MapStreamConfigDocument;
+    readonly processScheduledActivity: MapStreamConfigDocument;
+    readonly processScheduledWorkflow: MapStreamConfigDocument;
+    readonly processSequentialActivityA: MapStreamConfigDocument;
+    readonly processSequentialActivityB: MapStreamConfigDocument;
+    readonly processWorkflowJob: MapStreamConfigDocument;
+    readonly scheduledActivityPause: DelayStreamConfigDocument;
+    readonly scheduledWorkflowPause: DelayStreamConfigDocument;
+    readonly splitActivityAResult: SplitStreamConfigDocument;
+    readonly splitOnDemandJobs: SplitStreamConfigDocument;
+    readonly submitActivityJob: SinkStreamConfigDocument;
+    readonly submitFanOutWorkflowJob: SinkStreamConfigDocument;
+    readonly submitWorkflowJob: SinkStreamConfigDocument;
+    readonly temporalActivitySchedule: InputStreamConfigDocument;
+    readonly temporalWorkflowSchedule: InputStreamConfigDocument;
+    readonly workflowPause: DelayStreamConfigDocument;
   };
   readonly dataConnectors: {
-    readonly "localCron": CronDataConnectorConfigDocument;
-    readonly "temporal": TemporalDataConnectorConfigDocument;
+    readonly localCron: CronDataConnectorConfigDocument;
+    readonly temporal: TemporalDataConnectorConfigDocument;
   };
   readonly endpoints: {
-    readonly "activityJob": TemporalEndpointConfigDocument;
-    readonly "fanOutActivityA": TemporalEndpointConfigDocument;
-    readonly "fanOutActivityB": TemporalEndpointConfigDocument;
-    readonly "fanOutActivityC": TemporalEndpointConfigDocument;
-    readonly "fanOutWorkflowJob": TemporalEndpointConfigDocument;
-    readonly "localSchedule": CronEndpointConfigDocument;
-    readonly "sequentialActivityA": TemporalEndpointConfigDocument;
-    readonly "sequentialActivityB": TemporalEndpointConfigDocument;
-    readonly "temporalActivitySchedule": TemporalEndpointConfigDocument;
-    readonly "temporalWorkflowSchedule": TemporalEndpointConfigDocument;
-    readonly "workflowJob": TemporalEndpointConfigDocument;
+    readonly activityJob: TemporalEndpointConfigDocument;
+    readonly fanOutActivityA: TemporalEndpointConfigDocument;
+    readonly fanOutActivityB: TemporalEndpointConfigDocument;
+    readonly fanOutActivityC: TemporalEndpointConfigDocument;
+    readonly fanOutWorkflowJob: TemporalEndpointConfigDocument;
+    readonly localSchedule: CronEndpointConfigDocument;
+    readonly sequentialActivityA: TemporalEndpointConfigDocument;
+    readonly sequentialActivityB: TemporalEndpointConfigDocument;
+    readonly temporalActivitySchedule: TemporalEndpointConfigDocument;
+    readonly temporalWorkflowSchedule: TemporalEndpointConfigDocument;
+    readonly workflowJob: TemporalEndpointConfigDocument;
   };
   readonly pools: {
-    readonly "defaultPool": PoolConfigDocument;
+    readonly defaultPool: PoolConfigDocument;
   };
   readonly links: {
-    readonly "callSequentialActivityAToCallSequentialActivityB": LinkConfigDocument;
-    readonly "callSequentialActivityBToProcessWorkflowJob": LinkConfigDocument;
-    readonly "consumeActivityJobToActivityPause": LinkConfigDocument;
-    readonly "consumeFanOutActivityAToProcessFanOutActivityA": LinkConfigDocument;
-    readonly "consumeFanOutActivityBToProcessFanOutActivityB": LinkConfigDocument;
-    readonly "consumeFanOutActivityCToProcessFanOutActivityC": LinkConfigDocument;
-    readonly "consumeFanOutWorkflowJobToCallFanOutActivityA": LinkConfigDocument;
-    readonly "consumeSequentialActivityAToProcessSequentialActivityA": LinkConfigDocument;
-    readonly "consumeSequentialActivityBToProcessSequentialActivityB": LinkConfigDocument;
-    readonly "consumeWorkflowJobToWorkflowPause": LinkConfigDocument;
-    readonly "splitActivityAResultToCallFanOutActivityB": LinkConfigDocument;
-    readonly "splitActivityAResultToCallFanOutActivityC": LinkConfigDocument;
-    readonly "workflowPauseToCallSequentialActivityA": LinkConfigDocument;
+    readonly callSequentialActivityAToCallSequentialActivityB: LinkConfigDocument;
+    readonly callSequentialActivityBToProcessWorkflowJob: LinkConfigDocument;
+    readonly consumeActivityJobToActivityPause: LinkConfigDocument;
+    readonly consumeFanOutActivityAToProcessFanOutActivityA: LinkConfigDocument;
+    readonly consumeFanOutActivityBToProcessFanOutActivityB: LinkConfigDocument;
+    readonly consumeFanOutActivityCToProcessFanOutActivityC: LinkConfigDocument;
+    readonly consumeFanOutWorkflowJobToCallFanOutActivityA: LinkConfigDocument;
+    readonly consumeSequentialActivityAToProcessSequentialActivityA: LinkConfigDocument;
+    readonly consumeSequentialActivityBToProcessSequentialActivityB: LinkConfigDocument;
+    readonly consumeWorkflowJobToWorkflowPause: LinkConfigDocument;
+    readonly splitActivityAResultToCallFanOutActivityB: LinkConfigDocument;
+    readonly splitActivityAResultToCallFanOutActivityC: LinkConfigDocument;
+    readonly workflowPauseToCallSequentialActivityA: LinkConfigDocument;
   };
   readonly modules: {
-    readonly "inventoryServiceApi": ModuleConfigDocument;
-    readonly "model": ModuleConfigDocument;
-    readonly "orderServiceApi": ModuleConfigDocument;
+    readonly inventoryServiceApi: ModuleConfigDocument;
+    readonly model: ModuleConfigDocument;
+    readonly orderServiceApi: ModuleConfigDocument;
   };
   readonly types: {
-    readonly "automationJob": TypeConfigDocument;
+    readonly automationJob: TypeConfigDocument;
   };
 }
 
 const DEFAULT_CONFIG = {
-  "services": {
-    "automationService": {
-      "color": "#00A86B",
-      "defaultCallSemantics": 2,
-      "defaultGrpcTimeout": 0,
-      "environment": "",
-      "golangVersion": "1.26.4",
-      "grpcHost": "0.0.0.0",
-      "grpcPort": 9204,
-      "httpHost": "0.0.0.0",
-      "httpPort": 9094,
-      "id": 1,
-      "metricsHandler": "metrics",
-      "startupHandler": "health/startup",
-      "readinessHandler": "health/ready",
-      "livenessHandler": "health/live",
-      "kubernetesWorkloadType": "Deployment",
-      "modulePath": "github.com/gorundebug/tsexample-automationservice",
-      "name": "Automation Service",
-      "shutdownTimeout": 30000,
-      "statusHandler": "status"
+  services: {
+    automationService: {
+      color: "#00A86B",
+      defaultCallSemantics: 2,
+      defaultGrpcTimeout: 0,
+      environment: "",
+      golangVersion: "1.26.4",
+      grpcHost: "0.0.0.0",
+      grpcPort: 9204,
+      httpHost: "0.0.0.0",
+      httpPort: 9094,
+      id: 1,
+      metricsHandler: "metrics",
+      startupHandler: "health/startup",
+      readinessHandler: "health/ready",
+      livenessHandler: "health/live",
+      kubernetesWorkloadType: "Deployment",
+      modulePath: "github.com/gorundebug/tsexample-automationservice",
+      name: "Automation Service",
+      shutdownTimeout: 30000,
+      statusHandler: "status"
     }
   },
-  "streams": {
-    "activityPause": {
-      "duration": 250,
-      "functionDescription": "Apply the ordinary local Delay while processing an on-demand Temporal Activity.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ActivityPause",
-      "functionPackage": "automation",
-      "id": 1,
-      "idService": 1,
-      "idSource": 2,
-      "name": "Activity Pause",
-      "pipeline": "activityJob",
-      "type": 16,
-      "xPos": -251,
-      "yPos": 219
+  streams: {
+    activityPause: {
+      duration: 250,
+      functionDescription:
+        "Apply the ordinary local Delay while processing an on-demand Temporal Activity.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ActivityPause",
+      functionPackage: "automation",
+      id: 1,
+      idService: 1,
+      idSource: 2,
+      name: "Activity Pause",
+      pipeline: "activityJob",
+      type: 16,
+      xPos: -251,
+      yPos: 219
     },
-    "callFanOutActivityA": {
-      "id": 10,
-      "idEndpoint": 3,
-      "idService": 1,
-      "idSource": 13,
-      "name": "Call Fan-Out Activity A",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": -271,
-      "yPos": 1284
+    callFanOutActivityA: {
+      id: 10,
+      idEndpoint: 3,
+      idService: 1,
+      idSource: 13,
+      name: "Call Fan-Out Activity A",
+      pipeline: "fanOutWorkflowJob",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: -271,
+      yPos: 1284
     },
-    "callFanOutActivityB": {
-      "id": 11,
-      "idEndpoint": 4,
-      "idService": 1,
-      "idSource": 16,
-      "name": "Call Fan-Out Activity B",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": 7,
-      "yPos": 990
+    callFanOutActivityB: {
+      id: 11,
+      idEndpoint: 4,
+      idService: 1,
+      idSource: 16,
+      name: "Call Fan-Out Activity B",
+      pipeline: "fanOutWorkflowJob",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: 7,
+      yPos: 990
     },
-    "callFanOutActivityC": {
-      "id": 12,
-      "idEndpoint": 5,
-      "idService": 1,
-      "idSource": 16,
-      "name": "Call Fan-Out Activity C",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": 317,
-      "yPos": 1313
+    callFanOutActivityC: {
+      id: 12,
+      idEndpoint: 5,
+      idService: 1,
+      idSource: 16,
+      name: "Call Fan-Out Activity C",
+      pipeline: "fanOutWorkflowJob",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: 317,
+      yPos: 1313
     },
-    "callSequentialActivityA": {
-      "id": 34,
-      "idEndpoint": 7,
-      "idService": 1,
-      "idSource": 38,
-      "name": "Call Sequential Activity A",
-      "pipeline": "workflowJob",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": 49,
-      "yPos": 473
+    callSequentialActivityA: {
+      id: 34,
+      idEndpoint: 7,
+      idService: 1,
+      idSource: 38,
+      name: "Call Sequential Activity A",
+      pipeline: "workflowJob",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: 49,
+      yPos: 473
     },
-    "callSequentialActivityB": {
-      "id": 35,
-      "idEndpoint": 8,
-      "idService": 1,
-      "idSource": 34,
-      "name": "Call Sequential Activity B",
-      "pipeline": "workflowJob",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": 270,
-      "yPos": 650
+    callSequentialActivityB: {
+      id: 35,
+      idEndpoint: 8,
+      idService: 1,
+      idSource: 34,
+      name: "Call Sequential Activity B",
+      pipeline: "workflowJob",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: 270,
+      yPos: 650
     },
-    "consumeActivityJob": {
-      "id": 2,
-      "idEndpoint": 2,
-      "idService": 1,
-      "idSource": 3,
-      "name": "Consume Activity Job",
-      "pipeline": "activityJob",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -500,
-      "yPos": 350
+    consumeActivityJob: {
+      id: 2,
+      idEndpoint: 2,
+      idService: 1,
+      idSource: 3,
+      name: "Consume Activity Job",
+      pipeline: "activityJob",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -500,
+      yPos: 350
     },
-    "consumeFanOutActivityA": {
-      "id": 4,
-      "idEndpoint": 3,
-      "idService": 1,
-      "idSource": 5,
-      "name": "Consume Fan-Out Activity A",
-      "pipeline": "fanOutActivityA",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -277,
-      "yPos": 1051
+    consumeFanOutActivityA: {
+      id: 4,
+      idEndpoint: 3,
+      idService: 1,
+      idSource: 5,
+      name: "Consume Fan-Out Activity A",
+      pipeline: "fanOutActivityA",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -277,
+      yPos: 1051
     },
-    "consumeFanOutActivityB": {
-      "id": 6,
-      "idEndpoint": 4,
-      "idService": 1,
-      "idSource": 7,
-      "name": "Consume Fan-Out Activity B",
-      "pipeline": "fanOutActivityB",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": 295,
-      "yPos": 996
+    consumeFanOutActivityB: {
+      id: 6,
+      idEndpoint: 4,
+      idService: 1,
+      idSource: 7,
+      name: "Consume Fan-Out Activity B",
+      pipeline: "fanOutActivityB",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: 295,
+      yPos: 996
     },
-    "consumeFanOutActivityC": {
-      "id": 8,
-      "idEndpoint": 5,
-      "idService": 1,
-      "idSource": 9,
-      "name": "Consume Fan-Out Activity C",
-      "pipeline": "fanOutActivityC",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": 553,
-      "yPos": 1503
+    consumeFanOutActivityC: {
+      id: 8,
+      idEndpoint: 5,
+      idService: 1,
+      idSource: 9,
+      name: "Consume Fan-Out Activity C",
+      pipeline: "fanOutActivityC",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: 553,
+      yPos: 1503
     },
-    "consumeFanOutWorkflowJob": {
-      "id": 13,
-      "idEndpoint": 6,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Consume Fan-Out Workflow Job",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -635,
-      "yPos": 1287
+    consumeFanOutWorkflowJob: {
+      id: 13,
+      idEndpoint: 6,
+      idService: 1,
+      idSource: 0,
+      name: "Consume Fan-Out Workflow Job",
+      pipeline: "fanOutWorkflowJob",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -635,
+      yPos: 1287
     },
-    "consumeSequentialActivityA": {
-      "id": 23,
-      "idEndpoint": 7,
-      "idService": 1,
-      "idSource": 24,
-      "name": "Consume Sequential Activity A",
-      "pipeline": "sequentialActivityA",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": 302,
-      "yPos": 489
+    consumeSequentialActivityA: {
+      id: 23,
+      idEndpoint: 7,
+      idService: 1,
+      idSource: 24,
+      name: "Consume Sequential Activity A",
+      pipeline: "sequentialActivityA",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: 302,
+      yPos: 489
     },
-    "consumeSequentialActivityB": {
-      "id": 25,
-      "idEndpoint": 8,
-      "idService": 1,
-      "idSource": 26,
-      "name": "Consume Sequential Activity B",
-      "pipeline": "sequentialActivityB",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": 503,
-      "yPos": 658
+    consumeSequentialActivityB: {
+      id: 25,
+      idEndpoint: 8,
+      idService: 1,
+      idSource: 26,
+      name: "Consume Sequential Activity B",
+      pipeline: "sequentialActivityB",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: 503,
+      yPos: 658
     },
-    "consumeWorkflowJob": {
-      "id": 36,
-      "idEndpoint": 11,
-      "idService": 1,
-      "idSource": 37,
-      "name": "Consume Workflow Job",
-      "pipeline": "workflowJob",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -515,
-      "yPos": 635
+    consumeWorkflowJob: {
+      id: 36,
+      idEndpoint: 11,
+      idService: 1,
+      idSource: 37,
+      name: "Consume Workflow Job",
+      pipeline: "workflowJob",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -515,
+      yPos: 635
     },
-    "localSchedule": {
-      "id": 27,
-      "idEndpoint": 1,
-      "idService": 1,
-      "idSource": 0,
-      "name": "Local Schedule",
-      "pipeline": "submitAutomationJobs",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -1250,
-      "yPos": 500
+    localSchedule: {
+      id: 27,
+      idEndpoint: 1,
+      idService: 1,
+      idSource: 0,
+      name: "Local Schedule",
+      pipeline: "submitAutomationJobs",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -1250,
+      yPos: 500
     },
-    "observeActivityResult": {
-      "functionDescription": "Preserve the result returned through the on-demand Activity endpoint.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ObserveActivityResult",
-      "functionPackage": "automation",
-      "id": 28,
-      "idService": 1,
-      "idSource": 31,
-      "name": "Observe Activity Result",
-      "pipeline": "submitAutomationJobs",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -500,
-      "yPos": 500
+    observeActivityResult: {
+      functionDescription:
+        "Preserve the result returned through the on-demand Activity endpoint.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ObserveActivityResult",
+      functionPackage: "automation",
+      id: 28,
+      idService: 1,
+      idSource: 31,
+      name: "Observe Activity Result",
+      pipeline: "submitAutomationJobs",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -500,
+      yPos: 500
     },
-    "observeFanOutActivityB": {
-      "functionDescription": "Observe the typed result returned by the Activity B fan-out branch.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ObserveFanoutActivityB",
-      "functionPackage": "automation",
-      "id": 14,
-      "idService": 1,
-      "idSource": 11,
-      "name": "Observe Fan-Out Activity B",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -11,
-      "yPos": 793
+    observeFanOutActivityB: {
+      functionDescription: "Observe the typed result returned by the Activity B fan-out branch.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ObserveFanoutActivityB",
+      functionPackage: "automation",
+      id: 14,
+      idService: 1,
+      idSource: 11,
+      name: "Observe Fan-Out Activity B",
+      pipeline: "fanOutWorkflowJob",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -11,
+      yPos: 793
     },
-    "observeFanOutActivityC": {
-      "functionDescription": "Observe the typed result returned by the Activity C fan-out branch.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ObserveFanoutActivityC",
-      "functionPackage": "automation",
-      "id": 15,
-      "idService": 1,
-      "idSource": 12,
-      "name": "Observe Fan-Out Activity C",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 587,
-      "yPos": 1121
+    observeFanOutActivityC: {
+      functionDescription: "Observe the typed result returned by the Activity C fan-out branch.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ObserveFanoutActivityC",
+      functionPackage: "automation",
+      id: 15,
+      idService: 1,
+      idSource: 12,
+      name: "Observe Fan-Out Activity C",
+      pipeline: "fanOutWorkflowJob",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 587,
+      yPos: 1121
     },
-    "observeWorkflowResult": {
-      "functionDescription": "Preserve the result returned through the on-demand Workflow endpoint.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ObserveWorkflowResult",
-      "functionPackage": "automation",
-      "id": 29,
-      "idService": 1,
-      "idSource": 33,
-      "name": "Observe Workflow Result",
-      "pipeline": "submitAutomationJobs",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -650,
-      "yPos": 788
+    observeWorkflowResult: {
+      functionDescription:
+        "Preserve the result returned through the on-demand Workflow endpoint.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ObserveWorkflowResult",
+      functionPackage: "automation",
+      id: 29,
+      idService: 1,
+      idSource: 33,
+      name: "Observe Workflow Result",
+      pipeline: "submitAutomationJobs",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -650,
+      yPos: 788
     },
-    "processActivityJob": {
-      "functionDescription": "Record Activity progress with DurableCallHeartbeat and return the processed job result.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessActivityJob",
-      "functionPackage": "automation",
-      "id": 3,
-      "idService": 1,
-      "idSource": 1,
-      "name": "Process Activity Job",
-      "pipeline": "activityJob",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 10,
-      "yPos": 350
+    processActivityJob: {
+      functionDescription:
+        "Record Activity progress with DurableCallHeartbeat and return the processed job result.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessActivityJob",
+      functionPackage: "automation",
+      id: 3,
+      idService: 1,
+      idSource: 1,
+      name: "Process Activity Job",
+      pipeline: "activityJob",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 10,
+      yPos: 350
     },
-    "processFanOutActivityA": {
-      "functionDescription": "Return Activity A's typed result before the Workflow Split.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessFanoutActivityA",
-      "functionPackage": "automation",
-      "id": 5,
-      "idService": 1,
-      "idSource": 4,
-      "name": "Process Fan-Out Activity A",
-      "pipeline": "fanOutActivityA",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -268,
-      "yPos": 819
+    processFanOutActivityA: {
+      functionDescription: "Return Activity A's typed result before the Workflow Split.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessFanoutActivityA",
+      functionPackage: "automation",
+      id: 5,
+      idService: 1,
+      idSource: 4,
+      name: "Process Fan-Out Activity A",
+      pipeline: "fanOutActivityA",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -268,
+      yPos: 819
     },
-    "processFanOutActivityB": {
-      "functionDescription": "Return Activity B's typed fan-out result.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessFanoutActivityB",
-      "functionPackage": "automation",
-      "id": 7,
-      "idService": 1,
-      "idSource": 6,
-      "name": "Process Fan-Out Activity B",
-      "pipeline": "fanOutActivityB",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 705,
-      "yPos": 1001
+    processFanOutActivityB: {
+      functionDescription: "Return Activity B's typed fan-out result.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessFanoutActivityB",
+      functionPackage: "automation",
+      id: 7,
+      idService: 1,
+      idSource: 6,
+      name: "Process Fan-Out Activity B",
+      pipeline: "fanOutActivityB",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 705,
+      yPos: 1001
     },
-    "processFanOutActivityC": {
-      "functionDescription": "Return Activity C's typed fan-out result.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessFanoutActivityC",
-      "functionPackage": "automation",
-      "id": 9,
-      "idService": 1,
-      "idSource": 8,
-      "name": "Process Fan-Out Activity C",
-      "pipeline": "fanOutActivityC",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 931,
-      "yPos": 1493
+    processFanOutActivityC: {
+      functionDescription: "Return Activity C's typed fan-out result.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessFanoutActivityC",
+      functionPackage: "automation",
+      id: 9,
+      idService: 1,
+      idSource: 8,
+      name: "Process Fan-Out Activity C",
+      pipeline: "fanOutActivityC",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 931,
+      yPos: 1493
     },
-    "processScheduledActivity": {
-      "functionDescription": "Return the visible result of one scheduled Activity execution.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessScheduledActivity",
-      "functionPackage": "automation",
-      "id": 17,
-      "idService": 1,
-      "idSource": 18,
-      "name": "Process Scheduled Activity",
-      "pipeline": "scheduledActivity",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -1442,
-      "yPos": 655
+    processScheduledActivity: {
+      functionDescription: "Return the visible result of one scheduled Activity execution.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessScheduledActivity",
+      functionPackage: "automation",
+      id: 17,
+      idService: 1,
+      idSource: 18,
+      name: "Process Scheduled Activity",
+      pipeline: "scheduledActivity",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -1442,
+      yPos: 655
     },
-    "processScheduledWorkflow": {
-      "functionDescription": "Return the visible result of one scheduled Workflow execution.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessScheduledWorkflow",
-      "functionPackage": "automation",
-      "id": 20,
-      "idService": 1,
-      "idSource": 21,
-      "name": "Process Scheduled Workflow",
-      "pipeline": "scheduledWorkflow",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -1411,
-      "yPos": 856
+    processScheduledWorkflow: {
+      functionDescription: "Return the visible result of one scheduled Workflow execution.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessScheduledWorkflow",
+      functionPackage: "automation",
+      id: 20,
+      idService: 1,
+      idSource: 21,
+      name: "Process Scheduled Workflow",
+      pipeline: "scheduledWorkflow",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -1411,
+      yPos: 856
     },
-    "processSequentialActivityA": {
-      "functionDescription": "Return sequential Activity A's typed result to its Temporal sink.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessSequentialActivityA",
-      "functionPackage": "automation",
-      "id": 24,
-      "idService": 1,
-      "idSource": 23,
-      "name": "Process Sequential Activity A",
-      "pipeline": "sequentialActivityA",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 568,
-      "yPos": 486
+    processSequentialActivityA: {
+      functionDescription: "Return sequential Activity A's typed result to its Temporal sink.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessSequentialActivityA",
+      functionPackage: "automation",
+      id: 24,
+      idService: 1,
+      idSource: 23,
+      name: "Process Sequential Activity A",
+      pipeline: "sequentialActivityA",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 568,
+      yPos: 486
     },
-    "processSequentialActivityB": {
-      "functionDescription": "Return sequential Activity B's typed result to its Temporal sink.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessSequentialActivityB",
-      "functionPackage": "automation",
-      "id": 26,
-      "idService": 1,
-      "idSource": 25,
-      "name": "Process Sequential Activity B",
-      "pipeline": "sequentialActivityB",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": 804,
-      "yPos": 660
+    processSequentialActivityB: {
+      functionDescription: "Return sequential Activity B's typed result to its Temporal sink.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessSequentialActivityB",
+      functionPackage: "automation",
+      id: 26,
+      idService: 1,
+      idSource: 25,
+      name: "Process Sequential Activity B",
+      pipeline: "sequentialActivityB",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: 804,
+      yPos: 660
     },
-    "processWorkflowJob": {
-      "functionDescription": "Continue the Workflow as new once, then return its final result.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ProcessWorkflowJob",
-      "functionPackage": "automation",
-      "id": 37,
-      "idService": 1,
-      "idSource": 35,
-      "name": "Process Workflow Job",
-      "pipeline": "workflowJob",
-      "type": 2,
-      "valueType": "AutomationJob",
-      "xPos": -59,
-      "yPos": 654
+    processWorkflowJob: {
+      functionDescription: "Continue the Workflow as new once, then return its final result.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ProcessWorkflowJob",
+      functionPackage: "automation",
+      id: 37,
+      idService: 1,
+      idSource: 35,
+      name: "Process Workflow Job",
+      pipeline: "workflowJob",
+      type: 2,
+      valueType: "AutomationJob",
+      xPos: -59,
+      yPos: 654
     },
-    "scheduledActivityPause": {
-      "duration": 250,
-      "functionDescription": "Apply the ordinary local Delay inside an Activity started by Temporal Schedule.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ScheduledActivityPause",
-      "functionPackage": "automation",
-      "id": 18,
-      "idService": 1,
-      "idSource": 19,
-      "name": "Scheduled Activity Pause",
-      "pipeline": "scheduledActivity",
-      "type": 16,
-      "xPos": -1661,
-      "yPos": 402
+    scheduledActivityPause: {
+      duration: 250,
+      functionDescription:
+        "Apply the ordinary local Delay inside an Activity started by Temporal Schedule.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ScheduledActivityPause",
+      functionPackage: "automation",
+      id: 18,
+      idService: 1,
+      idSource: 19,
+      name: "Scheduled Activity Pause",
+      pipeline: "scheduledActivity",
+      type: 16,
+      xPos: -1661,
+      yPos: 402
     },
-    "scheduledWorkflowPause": {
-      "duration": 250,
-      "functionDescription": "Use the official Temporal Workflow timer for a scheduled Workflow.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "ScheduledWorkflowPause",
-      "functionPackage": "automation",
-      "id": 21,
-      "idService": 1,
-      "idSource": 22,
-      "name": "Scheduled Workflow Pause",
-      "pipeline": "scheduledWorkflow",
-      "type": 16,
-      "xPos": -1684,
-      "yPos": 1167
+    scheduledWorkflowPause: {
+      duration: 250,
+      functionDescription: "Use the official Temporal Workflow timer for a scheduled Workflow.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "ScheduledWorkflowPause",
+      functionPackage: "automation",
+      id: 21,
+      idService: 1,
+      idSource: 22,
+      name: "Scheduled Workflow Pause",
+      pipeline: "scheduledWorkflow",
+      type: 16,
+      xPos: -1684,
+      yPos: 1167
     },
-    "splitActivityAResult": {
-      "id": 16,
-      "idService": 1,
-      "idSource": 10,
-      "name": "Split Activity A Result",
-      "pipeline": "fanOutWorkflowJob",
-      "type": 11,
-      "xPos": 40,
-      "yPos": 1312
+    splitActivityAResult: {
+      id: 16,
+      idService: 1,
+      idSource: 10,
+      name: "Split Activity A Result",
+      pipeline: "fanOutWorkflowJob",
+      type: 11,
+      xPos: 40,
+      yPos: 1312
     },
-    "splitOnDemandJobs": {
-      "id": 30,
-      "idService": 1,
-      "idSource": 27,
-      "name": "Split On-Demand Jobs",
-      "pipeline": "submitAutomationJobs",
-      "type": 11,
-      "xPos": -1010,
-      "yPos": 500
+    splitOnDemandJobs: {
+      id: 30,
+      idService: 1,
+      idSource: 27,
+      name: "Split On-Demand Jobs",
+      pipeline: "submitAutomationJobs",
+      type: 11,
+      xPos: -1010,
+      yPos: 500
     },
-    "submitActivityJob": {
-      "id": 31,
-      "idEndpoint": 2,
-      "idService": 1,
-      "idSource": 30,
-      "name": "Submit Activity Job",
-      "pipeline": "submitAutomationJobs",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": -760,
-      "yPos": 350
+    submitActivityJob: {
+      id: 31,
+      idEndpoint: 2,
+      idService: 1,
+      idSource: 30,
+      name: "Submit Activity Job",
+      pipeline: "submitAutomationJobs",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: -760,
+      yPos: 350
     },
-    "submitFanOutWorkflowJob": {
-      "id": 32,
-      "idEndpoint": 6,
-      "idService": 1,
-      "idSource": 30,
-      "name": "Submit Fan-Out Workflow Job",
-      "pipeline": "submitAutomationJobs",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": -967,
-      "yPos": 1034
+    submitFanOutWorkflowJob: {
+      id: 32,
+      idEndpoint: 6,
+      idService: 1,
+      idSource: 30,
+      name: "Submit Fan-Out Workflow Job",
+      pipeline: "submitAutomationJobs",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: -967,
+      yPos: 1034
     },
-    "submitWorkflowJob": {
-      "id": 33,
-      "idEndpoint": 11,
-      "idService": 1,
-      "idSource": 30,
-      "name": "Submit Workflow Job",
-      "pipeline": "submitAutomationJobs",
-      "type": 13,
-      "valueType": "AutomationJob",
-      "xPos": -807,
-      "yPos": 629
+    submitWorkflowJob: {
+      id: 33,
+      idEndpoint: 11,
+      idService: 1,
+      idSource: 30,
+      name: "Submit Workflow Job",
+      pipeline: "submitAutomationJobs",
+      type: 13,
+      valueType: "AutomationJob",
+      xPos: -807,
+      yPos: 629
     },
-    "temporalActivitySchedule": {
-      "id": 19,
-      "idEndpoint": 9,
-      "idService": 1,
-      "idSource": 17,
-      "name": "Temporal Activity Schedule",
-      "pipeline": "scheduledActivity",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -1917,
-      "yPos": 639
+    temporalActivitySchedule: {
+      id: 19,
+      idEndpoint: 9,
+      idService: 1,
+      idSource: 17,
+      name: "Temporal Activity Schedule",
+      pipeline: "scheduledActivity",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -1917,
+      yPos: 639
     },
-    "temporalWorkflowSchedule": {
-      "id": 22,
-      "idEndpoint": 10,
-      "idService": 1,
-      "idSource": 20,
-      "name": "Temporal Workflow Schedule",
-      "pipeline": "scheduledWorkflow",
-      "type": 1,
-      "valueType": "AutomationJob",
-      "xPos": -1906,
-      "yPos": 846
+    temporalWorkflowSchedule: {
+      id: 22,
+      idEndpoint: 10,
+      idService: 1,
+      idSource: 20,
+      name: "Temporal Workflow Schedule",
+      pipeline: "scheduledWorkflow",
+      type: 1,
+      valueType: "AutomationJob",
+      xPos: -1906,
+      yPos: 846
     },
-    "workflowPause": {
-      "duration": 250,
-      "functionDescription": "Use the same Delay contract backed by the Temporal Workflow timer.\n",
-      "functionInitializerGroup": "",
-      "functionModule": "",
-      "functionName": "WorkflowPause",
-      "functionPackage": "automation",
-      "id": 38,
-      "idService": 1,
-      "idSource": 36,
-      "name": "Workflow Pause",
-      "pipeline": "workflowJob",
-      "type": 16,
-      "xPos": -233,
-      "yPos": 504
+    workflowPause: {
+      duration: 250,
+      functionDescription: "Use the same Delay contract backed by the Temporal Workflow timer.\n",
+      functionInitializerGroup: "",
+      functionModule: "",
+      functionName: "WorkflowPause",
+      functionPackage: "automation",
+      id: 38,
+      idService: 1,
+      idSource: 36,
+      name: "Workflow Pause",
+      pipeline: "workflowJob",
+      type: 16,
+      xPos: -233,
+      yPos: 504
     }
   },
-  "dataConnectors": {
-    "localCron": {
-      "id": 1,
-      "implementation": "node/croner",
-      "name": "Local Cron",
-      "type": 5
+  dataConnectors: {
+    localCron: {
+      id: 1,
+      implementation: "node/croner",
+      name: "Local Cron",
+      type: 5
     },
-    "temporal": {
-      "address": "temporal:7233",
-      "apiKey": "",
-      "id": 2,
-      "identity": "example-automation",
-      "implementation": "temporal/typescript",
-      "name": "Temporal",
-      "namespace": "default",
-      "tlsEnabled": false,
-      "type": 6,
-      "workerStopTimeout": 5000
+    temporal: {
+      address: "temporal:7233",
+      apiKey: "",
+      id: 2,
+      identity: "example-automation",
+      implementation: "temporal/typescript",
+      name: "Temporal",
+      namespace: "default",
+      tlsEnabled: false,
+      type: 6,
+      workerStopTimeout: 5000
     }
   },
-  "endpoints": {
-    "activityJob": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "ActivityJobEndpoint",
-      "functionPackage": "activity",
-      "id": 2,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Activity Job",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-activity-jobs",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+  endpoints: {
+    activityJob: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "ActivityJobEndpoint",
+      functionPackage: "activity",
+      id: 2,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Activity Job",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-activity-jobs",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "fanOutActivityA": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "FanoutActivityAEndpoint",
-      "functionPackage": "activity",
-      "id": 3,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Fan-Out Activity A",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-activity-jobs",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    fanOutActivityA: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "FanoutActivityAEndpoint",
+      functionPackage: "activity",
+      id: 3,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Fan-Out Activity A",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-activity-jobs",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "fanOutActivityB": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "FanoutActivityBEndpoint",
-      "functionPackage": "activity",
-      "id": 4,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Fan-Out Activity B",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-activity-jobs",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    fanOutActivityB: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "FanoutActivityBEndpoint",
+      functionPackage: "activity",
+      id: 4,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Fan-Out Activity B",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-activity-jobs",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "fanOutActivityC": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "FanoutActivityCEndpoint",
-      "functionPackage": "activity",
-      "id": 5,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 1,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Fan-Out Activity C",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-heavy-activities",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    fanOutActivityC: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "FanoutActivityCEndpoint",
+      functionPackage: "activity",
+      id: 5,
+      idDataConnector: 2,
+      maxConcurrentActivities: 1,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Fan-Out Activity C",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-heavy-activities",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "fanOutWorkflowJob": {
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "FanoutWorkflowJobEndpoint",
-      "functionPackage": "workflow",
-      "id": 6,
-      "idDataConnector": 2,
-      "maxConcurrentWorkflowTasks": 4,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Fan-Out Workflow Job",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-workflow-jobs",
-      "temporalExecutionType": "Workflow",
-      "timezone": "UTC",
-      "tracingEnabled": false,
-      "workflowExecutionTimeout": 60000
+    fanOutWorkflowJob: {
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "FanoutWorkflowJobEndpoint",
+      functionPackage: "workflow",
+      id: 6,
+      idDataConnector: 2,
+      maxConcurrentWorkflowTasks: 4,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Fan-Out Workflow Job",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-workflow-jobs",
+      temporalExecutionType: "Workflow",
+      timezone: "UTC",
+      tracingEnabled: false,
+      workflowExecutionTimeout: 60000
     },
-    "localSchedule": {
-      "enabled": true,
-      "functionDescription": "Create a job message identifying the local scheduled firing.\n",
-      "functionInitializerGroup": "",
-      "functionName": "LocalSchedule",
-      "functionPackage": "cron",
-      "id": 1,
-      "idDataConnector": 1,
-      "missedRunPolicy": "FireOnce",
-      "name": "Local Schedule",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "*/5 * * * *",
-      "timezone": "UTC",
-      "tracingEnabled": false
+    localSchedule: {
+      enabled: true,
+      functionDescription: "Create a job message identifying the local scheduled firing.\n",
+      functionInitializerGroup: "",
+      functionName: "LocalSchedule",
+      functionPackage: "cron",
+      id: 1,
+      idDataConnector: 1,
+      missedRunPolicy: "FireOnce",
+      name: "Local Schedule",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "*/5 * * * *",
+      timezone: "UTC",
+      tracingEnabled: false
     },
-    "sequentialActivityA": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "SequentialActivityAEndpoint",
-      "functionPackage": "activity",
-      "id": 7,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Sequential Activity A",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-activity-jobs",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    sequentialActivityA: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "SequentialActivityAEndpoint",
+      functionPackage: "activity",
+      id: 7,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Sequential Activity A",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-activity-jobs",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "sequentialActivityB": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "SequentialActivityBEndpoint",
-      "functionPackage": "activity",
-      "id": 8,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Sequential Activity B",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-activity-jobs",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    sequentialActivityB: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "SequentialActivityBEndpoint",
+      functionPackage: "activity",
+      id: 8,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Sequential Activity B",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-activity-jobs",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "temporalActivitySchedule": {
-      "activityHeartbeatTimeout": 5000,
-      "activityStartToCloseTimeout": 30000,
-      "enabled": true,
-      "functionDescription": "Create an Activity job message identifying the durable scheduled firing.\n",
-      "functionInitializerGroup": "",
-      "functionName": "TemporalActivitySchedule",
-      "functionPackage": "activity",
-      "id": 9,
-      "idDataConnector": 2,
-      "maxConcurrentActivities": 2,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Temporal Activity Schedule",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "*/10 * * * *",
-      "scheduleId": "example-automation-activity-schedule",
-      "taskQueue": "automation-activity-schedules",
-      "temporalExecutionType": "Activity",
-      "timezone": "UTC",
-      "workflowExecutionTimeout": 60000
+    temporalActivitySchedule: {
+      activityHeartbeatTimeout: 5000,
+      activityStartToCloseTimeout: 30000,
+      enabled: true,
+      functionDescription:
+        "Create an Activity job message identifying the durable scheduled firing.\n",
+      functionInitializerGroup: "",
+      functionName: "TemporalActivitySchedule",
+      functionPackage: "activity",
+      id: 9,
+      idDataConnector: 2,
+      maxConcurrentActivities: 2,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Temporal Activity Schedule",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "*/10 * * * *",
+      scheduleId: "example-automation-activity-schedule",
+      taskQueue: "automation-activity-schedules",
+      temporalExecutionType: "Activity",
+      timezone: "UTC",
+      workflowExecutionTimeout: 60000
     },
-    "temporalWorkflowSchedule": {
-      "enabled": true,
-      "functionDescription": "Create a Workflow job message identifying the durable scheduled firing.\n",
-      "functionInitializerGroup": "",
-      "functionName": "TemporalWorkflowSchedule",
-      "functionPackage": "workflow",
-      "id": 10,
-      "idDataConnector": 2,
-      "maxConcurrentWorkflowTasks": 4,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Temporal Workflow Schedule",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "*/10 * * * *",
-      "scheduleId": "example-automation-workflow-schedule",
-      "taskQueue": "automation-workflow-schedules",
-      "temporalExecutionType": "Workflow",
-      "timezone": "UTC",
-      "tracingEnabled": false,
-      "workflowExecutionTimeout": 60000
+    temporalWorkflowSchedule: {
+      enabled: true,
+      functionDescription:
+        "Create a Workflow job message identifying the durable scheduled firing.\n",
+      functionInitializerGroup: "",
+      functionName: "TemporalWorkflowSchedule",
+      functionPackage: "workflow",
+      id: 10,
+      idDataConnector: 2,
+      maxConcurrentWorkflowTasks: 4,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Temporal Workflow Schedule",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "*/10 * * * *",
+      scheduleId: "example-automation-workflow-schedule",
+      taskQueue: "automation-workflow-schedules",
+      temporalExecutionType: "Workflow",
+      timezone: "UTC",
+      tracingEnabled: false,
+      workflowExecutionTimeout: 60000
     },
-    "workflowJob": {
-      "enabled": true,
-      "functionDescription": "",
-      "functionInitializerGroup": "",
-      "functionName": "WorkflowJobEndpoint",
-      "functionPackage": "workflow",
-      "id": 11,
-      "idDataConnector": 2,
-      "maxConcurrentWorkflowTasks": 4,
-      "maximumAttempts": 3,
-      "missedRunPolicy": "FireOnce",
-      "name": "Workflow Job",
-      "overlapPolicy": "Skip",
-      "publicFunction": false,
-      "schedule": "",
-      "scheduleId": "",
-      "taskQueue": "automation-workflow-jobs",
-      "temporalExecutionType": "Workflow",
-      "timezone": "UTC",
-      "tracingEnabled": false,
-      "workflowExecutionTimeout": 60000
+    workflowJob: {
+      enabled: true,
+      functionDescription: "",
+      functionInitializerGroup: "",
+      functionName: "WorkflowJobEndpoint",
+      functionPackage: "workflow",
+      id: 11,
+      idDataConnector: 2,
+      maxConcurrentWorkflowTasks: 4,
+      maximumAttempts: 3,
+      missedRunPolicy: "FireOnce",
+      name: "Workflow Job",
+      overlapPolicy: "Skip",
+      publicFunction: false,
+      schedule: "",
+      scheduleId: "",
+      taskQueue: "automation-workflow-jobs",
+      temporalExecutionType: "Workflow",
+      timezone: "UTC",
+      tracingEnabled: false,
+      workflowExecutionTimeout: 60000
     }
   },
-  "pools": {
-    "defaultPool": {
-      "executorsCount": 2,
-      "name": "Default Pool"
+  pools: {
+    defaultPool: {
+      executorsCount: 2,
+      name: "Default Pool"
     }
   },
-  "links": {
-    "callSequentialActivityAToCallSequentialActivityB": {
-      "callSemantics": 2,
-      "from": 34,
-      "to": 35
+  links: {
+    callSequentialActivityAToCallSequentialActivityB: {
+      callSemantics: 2,
+      from: 34,
+      to: 35
     },
-    "callSequentialActivityBToProcessWorkflowJob": {
-      "callSemantics": 2,
-      "from": 35,
-      "to": 37
+    callSequentialActivityBToProcessWorkflowJob: {
+      callSemantics: 2,
+      from: 35,
+      to: 37
     },
-    "consumeActivityJobToActivityPause": {
-      "callSemantics": 2,
-      "from": 2,
-      "to": 1
+    consumeActivityJobToActivityPause: {
+      callSemantics: 2,
+      from: 2,
+      to: 1
     },
-    "consumeFanOutActivityAToProcessFanOutActivityA": {
-      "callSemantics": 2,
-      "from": 4,
-      "to": 5
+    consumeFanOutActivityAToProcessFanOutActivityA: {
+      callSemantics: 2,
+      from: 4,
+      to: 5
     },
-    "consumeFanOutActivityBToProcessFanOutActivityB": {
-      "callSemantics": 2,
-      "from": 6,
-      "to": 7
+    consumeFanOutActivityBToProcessFanOutActivityB: {
+      callSemantics: 2,
+      from: 6,
+      to: 7
     },
-    "consumeFanOutActivityCToProcessFanOutActivityC": {
-      "callSemantics": 2,
-      "from": 8,
-      "to": 9
+    consumeFanOutActivityCToProcessFanOutActivityC: {
+      callSemantics: 2,
+      from: 8,
+      to: 9
     },
-    "consumeFanOutWorkflowJobToCallFanOutActivityA": {
-      "callSemantics": 2,
-      "from": 13,
-      "to": 10
+    consumeFanOutWorkflowJobToCallFanOutActivityA: {
+      callSemantics: 2,
+      from: 13,
+      to: 10
     },
-    "consumeSequentialActivityAToProcessSequentialActivityA": {
-      "callSemantics": 2,
-      "from": 23,
-      "to": 24
+    consumeSequentialActivityAToProcessSequentialActivityA: {
+      callSemantics: 2,
+      from: 23,
+      to: 24
     },
-    "consumeSequentialActivityBToProcessSequentialActivityB": {
-      "callSemantics": 2,
-      "from": 25,
-      "to": 26
+    consumeSequentialActivityBToProcessSequentialActivityB: {
+      callSemantics: 2,
+      from: 25,
+      to: 26
     },
-    "consumeWorkflowJobToWorkflowPause": {
-      "callSemantics": 2,
-      "from": 36,
-      "to": 38
+    consumeWorkflowJobToWorkflowPause: {
+      callSemantics: 2,
+      from: 36,
+      to: 38
     },
-    "splitActivityAResultToCallFanOutActivityB": {
-      "callSemantics": 2,
-      "from": 16,
-      "order": 1,
-      "to": 11
+    splitActivityAResultToCallFanOutActivityB: {
+      callSemantics: 2,
+      from: 16,
+      order: 1,
+      to: 11
     },
-    "splitActivityAResultToCallFanOutActivityC": {
-      "callSemantics": 2,
-      "from": 16,
-      "order": 2,
-      "to": 12
+    splitActivityAResultToCallFanOutActivityC: {
+      callSemantics: 2,
+      from: 16,
+      order: 2,
+      to: 12
     },
-    "workflowPauseToCallSequentialActivityA": {
-      "callSemantics": 2,
-      "from": 38,
-      "to": 34
+    workflowPauseToCallSequentialActivityA: {
+      callSemantics: 2,
+      from: 38,
+      to: 34
     }
   },
-  "modules": {
-    "inventoryServiceApi": {
-      "name": "inventory_service_api",
-      "path": "github.com/gorundebug/tsexample-inventory-service-api"
+  modules: {
+    inventoryServiceApi: {
+      name: "inventory_service_api",
+      path: "github.com/gorundebug/tsexample-inventory-service-api"
     },
-    "model": {
-      "name": "model",
-      "path": "github.com/gorundebug/tsexample-model"
+    model: {
+      name: "model",
+      path: "github.com/gorundebug/tsexample-model"
     },
-    "orderServiceApi": {
-      "name": "order_service_api",
-      "path": "github.com/gorundebug/tsexample-order-service-api"
+    orderServiceApi: {
+      name: "order_service_api",
+      path: "github.com/gorundebug/tsexample-order-service-api"
     }
   },
-  "types": {
-    "automationJob": {
-      "name": "AutomationJob",
-      "type": "string",
-      "typeDefinition": "string",
-      "typeImport": "@gorundebug/model/types/automation-job.js",
-      "module": "model",
-      "publicType": true
+  types: {
+    automationJob: {
+      name: "AutomationJob",
+      type: "string",
+      typeDefinition: "string",
+      typeImport: "@gorundebug/model/types/automation-job.js",
+      module: "model",
+      publicType: true
     }
   }
 } as const satisfies DefaultConfig;
 
-export function parseStringEnvironment(value: string): string { return value; }
+export function parseStringEnvironment(value: string): string {
+  return value;
+}
 
 export function parseIntegerEnvironment(value: string): number {
   const parsed = Number(value);
@@ -1049,14 +1058,26 @@ export function parseNumberEnvironment(value: string): number {
 
 export function parseBooleanEnvironment(value: string): boolean {
   switch (value.trim().toLowerCase()) {
-    case "1": case "true": case "yes": case "on": return true;
-    case "0": case "false": case "no": case "off": return false;
-    default: throw new Error(`expected a boolean, got ${value}`);
+    case "1":
+    case "true":
+    case "yes":
+    case "on":
+      return true;
+    case "0":
+    case "false":
+    case "no":
+    case "off":
+      return false;
+    default:
+      throw new Error(`expected a boolean, got ${value}`);
   }
 }
 
 export function parseStringListEnvironment(value: string): readonly string[] {
-  return value.split(",").map((item) => item.trim()).filter((item) => item.length > 0);
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
 }
 
 export function parseIntegerListEnvironment(value: string): readonly number[] {
@@ -1064,140 +1085,659 @@ export function parseIntegerListEnvironment(value: string): readonly number[] {
 }
 
 const ENVIRONMENT_PATCHES: readonly EnvironmentPatch[] = [
-  { environment: "ACTIVITY_JOB_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "activityJob", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "ACTIVITY_JOB_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "activityJob", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "ACTIVITY_JOB_ENABLED", path: ["endpoints", "activityJob", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "ACTIVITY_JOB_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "activityJob", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "ACTIVITY_JOB_MAXIMUM_ATTEMPTS", path: ["endpoints", "activityJob", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "ACTIVITY_JOB_MISSED_RUN_POLICY", path: ["endpoints", "activityJob", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_OVERLAP_POLICY", path: ["endpoints", "activityJob", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_SCHEDULE", path: ["endpoints", "activityJob", "schedule", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_TASK_QUEUE", path: ["endpoints", "activityJob", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_TIMEZONE", path: ["endpoints", "activityJob", "timezone", ], parse: parseStringEnvironment },
-  { environment: "ACTIVITY_JOB_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "activityJob", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "ACTIVITY_PAUSE_DURATION", path: ["streams", "activityPause", "duration", ], parse: parseIntegerEnvironment },
-  { environment: "AUTOMATION_SERVICE_DEFAULT_GRPC_TIMEOUT", path: ["services", "automationService", "defaultGrpcTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "AUTOMATION_SERVICE_ENVIRONMENT", path: ["services", "automationService", "environment", ], parse: parseStringEnvironment },
-  { environment: "AUTOMATION_SERVICE_GRPC_HOST", path: ["services", "automationService", "grpcHost", ], parse: parseStringEnvironment },
-  { environment: "AUTOMATION_SERVICE_GRPC_PORT", path: ["services", "automationService", "grpcPort", ], parse: parseIntegerEnvironment },
-  { environment: "AUTOMATION_SERVICE_HTTP_HOST", path: ["services", "automationService", "httpHost", ], parse: parseStringEnvironment },
-  { environment: "AUTOMATION_SERVICE_HTTP_PORT", path: ["services", "automationService", "httpPort", ], parse: parseIntegerEnvironment },
-  { environment: "DEFAULT_POOL_EXECUTORS_COUNT", path: ["pools", "defaultPool", "executorsCount", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "fanOutActivityA", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "fanOutActivityA", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_ENABLED", path: ["endpoints", "fanOutActivityA", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "fanOutActivityA", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_MAXIMUM_ATTEMPTS", path: ["endpoints", "fanOutActivityA", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_MISSED_RUN_POLICY", path: ["endpoints", "fanOutActivityA", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_OVERLAP_POLICY", path: ["endpoints", "fanOutActivityA", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_SCHEDULE", path: ["endpoints", "fanOutActivityA", "schedule", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_TASK_QUEUE", path: ["endpoints", "fanOutActivityA", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_TIMEZONE", path: ["endpoints", "fanOutActivityA", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityA", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "fanOutActivityB", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "fanOutActivityB", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_ENABLED", path: ["endpoints", "fanOutActivityB", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "fanOutActivityB", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_MAXIMUM_ATTEMPTS", path: ["endpoints", "fanOutActivityB", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_MISSED_RUN_POLICY", path: ["endpoints", "fanOutActivityB", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_OVERLAP_POLICY", path: ["endpoints", "fanOutActivityB", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_SCHEDULE", path: ["endpoints", "fanOutActivityB", "schedule", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_TASK_QUEUE", path: ["endpoints", "fanOutActivityB", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_TIMEZONE", path: ["endpoints", "fanOutActivityB", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityB", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "fanOutActivityC", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "fanOutActivityC", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_ENABLED", path: ["endpoints", "fanOutActivityC", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "fanOutActivityC", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_MAXIMUM_ATTEMPTS", path: ["endpoints", "fanOutActivityC", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_MISSED_RUN_POLICY", path: ["endpoints", "fanOutActivityC", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_OVERLAP_POLICY", path: ["endpoints", "fanOutActivityC", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_SCHEDULE", path: ["endpoints", "fanOutActivityC", "schedule", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_TASK_QUEUE", path: ["endpoints", "fanOutActivityC", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_TIMEZONE", path: ["endpoints", "fanOutActivityC", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_ACTIVITY_C_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutActivityC", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_ENABLED", path: ["endpoints", "fanOutWorkflowJob", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_MAX_CONCURRENT_WORKFLOW_TASKS", path: ["endpoints", "fanOutWorkflowJob", "maxConcurrentWorkflowTasks", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_MAXIMUM_ATTEMPTS", path: ["endpoints", "fanOutWorkflowJob", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_MISSED_RUN_POLICY", path: ["endpoints", "fanOutWorkflowJob", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_OVERLAP_POLICY", path: ["endpoints", "fanOutWorkflowJob", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_SCHEDULE", path: ["endpoints", "fanOutWorkflowJob", "schedule", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_TASK_QUEUE", path: ["endpoints", "fanOutWorkflowJob", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_TIMEZONE", path: ["endpoints", "fanOutWorkflowJob", "timezone", ], parse: parseStringEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_TRACING_ENABLED", path: ["endpoints", "fanOutWorkflowJob", "tracingEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "FAN_OUT_WORKFLOW_JOB_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "fanOutWorkflowJob", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "LOCAL_SCHEDULE_ENABLED", path: ["endpoints", "localSchedule", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "LOCAL_SCHEDULE_MISSED_RUN_POLICY", path: ["endpoints", "localSchedule", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "LOCAL_SCHEDULE_OVERLAP_POLICY", path: ["endpoints", "localSchedule", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "LOCAL_SCHEDULE_SCHEDULE", path: ["endpoints", "localSchedule", "schedule", ], parse: parseStringEnvironment },
-  { environment: "LOCAL_SCHEDULE_TIMEZONE", path: ["endpoints", "localSchedule", "timezone", ], parse: parseStringEnvironment },
-  { environment: "LOCAL_SCHEDULE_TRACING_ENABLED", path: ["endpoints", "localSchedule", "tracingEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "SCHEDULED_ACTIVITY_PAUSE_DURATION", path: ["streams", "scheduledActivityPause", "duration", ], parse: parseIntegerEnvironment },
-  { environment: "SCHEDULED_WORKFLOW_PAUSE_DURATION", path: ["streams", "scheduledWorkflowPause", "duration", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "sequentialActivityA", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "sequentialActivityA", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_ENABLED", path: ["endpoints", "sequentialActivityA", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "sequentialActivityA", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_MAXIMUM_ATTEMPTS", path: ["endpoints", "sequentialActivityA", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_MISSED_RUN_POLICY", path: ["endpoints", "sequentialActivityA", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_OVERLAP_POLICY", path: ["endpoints", "sequentialActivityA", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_SCHEDULE", path: ["endpoints", "sequentialActivityA", "schedule", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_TASK_QUEUE", path: ["endpoints", "sequentialActivityA", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_TIMEZONE", path: ["endpoints", "sequentialActivityA", "timezone", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "sequentialActivityA", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "sequentialActivityB", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "sequentialActivityB", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_ENABLED", path: ["endpoints", "sequentialActivityB", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "sequentialActivityB", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_MAXIMUM_ATTEMPTS", path: ["endpoints", "sequentialActivityB", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_MISSED_RUN_POLICY", path: ["endpoints", "sequentialActivityB", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_OVERLAP_POLICY", path: ["endpoints", "sequentialActivityB", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_SCHEDULE", path: ["endpoints", "sequentialActivityB", "schedule", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_TASK_QUEUE", path: ["endpoints", "sequentialActivityB", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_TIMEZONE", path: ["endpoints", "sequentialActivityB", "timezone", ], parse: parseStringEnvironment },
-  { environment: "SEQUENTIAL_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "sequentialActivityB", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_API_KEY", path: ["dataConnectors", "temporal", "apiKey", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_ACTIVITY_HEARTBEAT_TIMEOUT", path: ["endpoints", "temporalActivitySchedule", "activityHeartbeatTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_ACTIVITY_START_TO_CLOSE_TIMEOUT", path: ["endpoints", "temporalActivitySchedule", "activityStartToCloseTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_ENABLED", path: ["endpoints", "temporalActivitySchedule", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_MAX_CONCURRENT_ACTIVITIES", path: ["endpoints", "temporalActivitySchedule", "maxConcurrentActivities", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_MAXIMUM_ATTEMPTS", path: ["endpoints", "temporalActivitySchedule", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_MISSED_RUN_POLICY", path: ["endpoints", "temporalActivitySchedule", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_OVERLAP_POLICY", path: ["endpoints", "temporalActivitySchedule", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_SCHEDULE", path: ["endpoints", "temporalActivitySchedule", "schedule", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_TASK_QUEUE", path: ["endpoints", "temporalActivitySchedule", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_TIMEZONE", path: ["endpoints", "temporalActivitySchedule", "timezone", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_ACTIVITY_SCHEDULE_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "temporalActivitySchedule", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_ADDRESS", path: ["dataConnectors", "temporal", "address", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_IDENTITY", path: ["dataConnectors", "temporal", "identity", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_NAMESPACE", path: ["dataConnectors", "temporal", "namespace", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_TLS_ENABLED", path: ["dataConnectors", "temporal", "tlsEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "TEMPORAL_WORKER_STOP_TIMEOUT", path: ["dataConnectors", "temporal", "workerStopTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_ENABLED", path: ["endpoints", "temporalWorkflowSchedule", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_MAX_CONCURRENT_WORKFLOW_TASKS", path: ["endpoints", "temporalWorkflowSchedule", "maxConcurrentWorkflowTasks", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_MAXIMUM_ATTEMPTS", path: ["endpoints", "temporalWorkflowSchedule", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_MISSED_RUN_POLICY", path: ["endpoints", "temporalWorkflowSchedule", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_OVERLAP_POLICY", path: ["endpoints", "temporalWorkflowSchedule", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_SCHEDULE", path: ["endpoints", "temporalWorkflowSchedule", "schedule", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_TASK_QUEUE", path: ["endpoints", "temporalWorkflowSchedule", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_TIMEZONE", path: ["endpoints", "temporalWorkflowSchedule", "timezone", ], parse: parseStringEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_TRACING_ENABLED", path: ["endpoints", "temporalWorkflowSchedule", "tracingEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "TEMPORAL_WORKFLOW_SCHEDULE_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "temporalWorkflowSchedule", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "WORKFLOW_JOB_ENABLED", path: ["endpoints", "workflowJob", "enabled", ], parse: parseBooleanEnvironment },
-  { environment: "WORKFLOW_JOB_MAX_CONCURRENT_WORKFLOW_TASKS", path: ["endpoints", "workflowJob", "maxConcurrentWorkflowTasks", ], parse: parseIntegerEnvironment },
-  { environment: "WORKFLOW_JOB_MAXIMUM_ATTEMPTS", path: ["endpoints", "workflowJob", "maximumAttempts", ], parse: parseIntegerEnvironment },
-  { environment: "WORKFLOW_JOB_MISSED_RUN_POLICY", path: ["endpoints", "workflowJob", "missedRunPolicy", ], parse: parseStringEnvironment },
-  { environment: "WORKFLOW_JOB_OVERLAP_POLICY", path: ["endpoints", "workflowJob", "overlapPolicy", ], parse: parseStringEnvironment },
-  { environment: "WORKFLOW_JOB_SCHEDULE", path: ["endpoints", "workflowJob", "schedule", ], parse: parseStringEnvironment },
-  { environment: "WORKFLOW_JOB_TASK_QUEUE", path: ["endpoints", "workflowJob", "taskQueue", ], parse: parseStringEnvironment },
-  { environment: "WORKFLOW_JOB_TIMEZONE", path: ["endpoints", "workflowJob", "timezone", ], parse: parseStringEnvironment },
-  { environment: "WORKFLOW_JOB_TRACING_ENABLED", path: ["endpoints", "workflowJob", "tracingEnabled", ], parse: parseBooleanEnvironment },
-  { environment: "WORKFLOW_JOB_WORKFLOW_EXECUTION_TIMEOUT", path: ["endpoints", "workflowJob", "workflowExecutionTimeout", ], parse: parseIntegerEnvironment },
-  { environment: "WORKFLOW_PAUSE_DURATION", path: ["streams", "workflowPause", "duration", ], parse: parseIntegerEnvironment },
+  {
+    environment: "ACTIVITY_JOB_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "activityJob", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "activityJob", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_ENABLED",
+    path: ["endpoints", "activityJob", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "activityJob", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "activityJob", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_MISSED_RUN_POLICY",
+    path: ["endpoints", "activityJob", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_OVERLAP_POLICY",
+    path: ["endpoints", "activityJob", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_SCHEDULE",
+    path: ["endpoints", "activityJob", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_TASK_QUEUE",
+    path: ["endpoints", "activityJob", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_TIMEZONE",
+    path: ["endpoints", "activityJob", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "ACTIVITY_JOB_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "activityJob", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "ACTIVITY_PAUSE_DURATION",
+    path: ["streams", "activityPause", "duration"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_DEFAULT_GRPC_TIMEOUT",
+    path: ["services", "automationService", "defaultGrpcTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_ENVIRONMENT",
+    path: ["services", "automationService", "environment"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_GRPC_HOST",
+    path: ["services", "automationService", "grpcHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_GRPC_PORT",
+    path: ["services", "automationService", "grpcPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_HTTP_HOST",
+    path: ["services", "automationService", "httpHost"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "AUTOMATION_SERVICE_HTTP_PORT",
+    path: ["services", "automationService", "httpPort"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "DEFAULT_POOL_EXECUTORS_COUNT",
+    path: ["pools", "defaultPool", "executorsCount"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "fanOutActivityA", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "fanOutActivityA", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_ENABLED",
+    path: ["endpoints", "fanOutActivityA", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "fanOutActivityA", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "fanOutActivityA", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_MISSED_RUN_POLICY",
+    path: ["endpoints", "fanOutActivityA", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_OVERLAP_POLICY",
+    path: ["endpoints", "fanOutActivityA", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_SCHEDULE",
+    path: ["endpoints", "fanOutActivityA", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_TASK_QUEUE",
+    path: ["endpoints", "fanOutActivityA", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_TIMEZONE",
+    path: ["endpoints", "fanOutActivityA", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "fanOutActivityA", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "fanOutActivityB", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "fanOutActivityB", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_ENABLED",
+    path: ["endpoints", "fanOutActivityB", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "fanOutActivityB", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "fanOutActivityB", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_MISSED_RUN_POLICY",
+    path: ["endpoints", "fanOutActivityB", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_OVERLAP_POLICY",
+    path: ["endpoints", "fanOutActivityB", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_SCHEDULE",
+    path: ["endpoints", "fanOutActivityB", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_TASK_QUEUE",
+    path: ["endpoints", "fanOutActivityB", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_TIMEZONE",
+    path: ["endpoints", "fanOutActivityB", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "fanOutActivityB", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "fanOutActivityC", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "fanOutActivityC", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_ENABLED",
+    path: ["endpoints", "fanOutActivityC", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "fanOutActivityC", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "fanOutActivityC", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_MISSED_RUN_POLICY",
+    path: ["endpoints", "fanOutActivityC", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_OVERLAP_POLICY",
+    path: ["endpoints", "fanOutActivityC", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_SCHEDULE",
+    path: ["endpoints", "fanOutActivityC", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_TASK_QUEUE",
+    path: ["endpoints", "fanOutActivityC", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_TIMEZONE",
+    path: ["endpoints", "fanOutActivityC", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_ACTIVITY_C_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "fanOutActivityC", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_ENABLED",
+    path: ["endpoints", "fanOutWorkflowJob", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_MAX_CONCURRENT_WORKFLOW_TASKS",
+    path: ["endpoints", "fanOutWorkflowJob", "maxConcurrentWorkflowTasks"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "fanOutWorkflowJob", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_MISSED_RUN_POLICY",
+    path: ["endpoints", "fanOutWorkflowJob", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_OVERLAP_POLICY",
+    path: ["endpoints", "fanOutWorkflowJob", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_SCHEDULE",
+    path: ["endpoints", "fanOutWorkflowJob", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_TASK_QUEUE",
+    path: ["endpoints", "fanOutWorkflowJob", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_TIMEZONE",
+    path: ["endpoints", "fanOutWorkflowJob", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_TRACING_ENABLED",
+    path: ["endpoints", "fanOutWorkflowJob", "tracingEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "FAN_OUT_WORKFLOW_JOB_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "fanOutWorkflowJob", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_ENABLED",
+    path: ["endpoints", "localSchedule", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_MISSED_RUN_POLICY",
+    path: ["endpoints", "localSchedule", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_OVERLAP_POLICY",
+    path: ["endpoints", "localSchedule", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_SCHEDULE",
+    path: ["endpoints", "localSchedule", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_TIMEZONE",
+    path: ["endpoints", "localSchedule", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "LOCAL_SCHEDULE_TRACING_ENABLED",
+    path: ["endpoints", "localSchedule", "tracingEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "SCHEDULED_ACTIVITY_PAUSE_DURATION",
+    path: ["streams", "scheduledActivityPause", "duration"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SCHEDULED_WORKFLOW_PAUSE_DURATION",
+    path: ["streams", "scheduledWorkflowPause", "duration"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "sequentialActivityA", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "sequentialActivityA", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_ENABLED",
+    path: ["endpoints", "sequentialActivityA", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "sequentialActivityA", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "sequentialActivityA", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_MISSED_RUN_POLICY",
+    path: ["endpoints", "sequentialActivityA", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_OVERLAP_POLICY",
+    path: ["endpoints", "sequentialActivityA", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_SCHEDULE",
+    path: ["endpoints", "sequentialActivityA", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_TASK_QUEUE",
+    path: ["endpoints", "sequentialActivityA", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_TIMEZONE",
+    path: ["endpoints", "sequentialActivityA", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_A_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "sequentialActivityA", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "sequentialActivityB", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "sequentialActivityB", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_ENABLED",
+    path: ["endpoints", "sequentialActivityB", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "sequentialActivityB", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "sequentialActivityB", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_MISSED_RUN_POLICY",
+    path: ["endpoints", "sequentialActivityB", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_OVERLAP_POLICY",
+    path: ["endpoints", "sequentialActivityB", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_SCHEDULE",
+    path: ["endpoints", "sequentialActivityB", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_TASK_QUEUE",
+    path: ["endpoints", "sequentialActivityB", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_TIMEZONE",
+    path: ["endpoints", "sequentialActivityB", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "SEQUENTIAL_ACTIVITY_B_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "sequentialActivityB", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_API_KEY",
+    path: ["dataConnectors", "temporal", "apiKey"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_ACTIVITY_HEARTBEAT_TIMEOUT",
+    path: ["endpoints", "temporalActivitySchedule", "activityHeartbeatTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_ACTIVITY_START_TO_CLOSE_TIMEOUT",
+    path: ["endpoints", "temporalActivitySchedule", "activityStartToCloseTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_ENABLED",
+    path: ["endpoints", "temporalActivitySchedule", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_MAX_CONCURRENT_ACTIVITIES",
+    path: ["endpoints", "temporalActivitySchedule", "maxConcurrentActivities"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "temporalActivitySchedule", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_MISSED_RUN_POLICY",
+    path: ["endpoints", "temporalActivitySchedule", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_OVERLAP_POLICY",
+    path: ["endpoints", "temporalActivitySchedule", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_SCHEDULE",
+    path: ["endpoints", "temporalActivitySchedule", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_TASK_QUEUE",
+    path: ["endpoints", "temporalActivitySchedule", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_TIMEZONE",
+    path: ["endpoints", "temporalActivitySchedule", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_ACTIVITY_SCHEDULE_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "temporalActivitySchedule", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_ADDRESS",
+    path: ["dataConnectors", "temporal", "address"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_IDENTITY",
+    path: ["dataConnectors", "temporal", "identity"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_NAMESPACE",
+    path: ["dataConnectors", "temporal", "namespace"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_TLS_ENABLED",
+    path: ["dataConnectors", "temporal", "tlsEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKER_STOP_TIMEOUT",
+    path: ["dataConnectors", "temporal", "workerStopTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_ENABLED",
+    path: ["endpoints", "temporalWorkflowSchedule", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_MAX_CONCURRENT_WORKFLOW_TASKS",
+    path: ["endpoints", "temporalWorkflowSchedule", "maxConcurrentWorkflowTasks"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "temporalWorkflowSchedule", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_MISSED_RUN_POLICY",
+    path: ["endpoints", "temporalWorkflowSchedule", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_OVERLAP_POLICY",
+    path: ["endpoints", "temporalWorkflowSchedule", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_SCHEDULE",
+    path: ["endpoints", "temporalWorkflowSchedule", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_TASK_QUEUE",
+    path: ["endpoints", "temporalWorkflowSchedule", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_TIMEZONE",
+    path: ["endpoints", "temporalWorkflowSchedule", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_TRACING_ENABLED",
+    path: ["endpoints", "temporalWorkflowSchedule", "tracingEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "TEMPORAL_WORKFLOW_SCHEDULE_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "temporalWorkflowSchedule", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_ENABLED",
+    path: ["endpoints", "workflowJob", "enabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_MAX_CONCURRENT_WORKFLOW_TASKS",
+    path: ["endpoints", "workflowJob", "maxConcurrentWorkflowTasks"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_MAXIMUM_ATTEMPTS",
+    path: ["endpoints", "workflowJob", "maximumAttempts"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_MISSED_RUN_POLICY",
+    path: ["endpoints", "workflowJob", "missedRunPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_OVERLAP_POLICY",
+    path: ["endpoints", "workflowJob", "overlapPolicy"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_SCHEDULE",
+    path: ["endpoints", "workflowJob", "schedule"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_TASK_QUEUE",
+    path: ["endpoints", "workflowJob", "taskQueue"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_TIMEZONE",
+    path: ["endpoints", "workflowJob", "timezone"],
+    parse: parseStringEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_TRACING_ENABLED",
+    path: ["endpoints", "workflowJob", "tracingEnabled"],
+    parse: parseBooleanEnvironment
+  },
+  {
+    environment: "WORKFLOW_JOB_WORKFLOW_EXECUTION_TIMEOUT",
+    path: ["endpoints", "workflowJob", "workflowExecutionTimeout"],
+    parse: parseIntegerEnvironment
+  },
+  {
+    environment: "WORKFLOW_PAUSE_DURATION",
+    path: ["streams", "workflowPause", "duration"],
+    parse: parseIntegerEnvironment
+  }
 ];
 
 export class ConfigGenerated extends ConfigSnapshot {
-
   public static configPaths(arguments_: readonly string[]) {
     return parseConfigArguments(arguments_);
   }

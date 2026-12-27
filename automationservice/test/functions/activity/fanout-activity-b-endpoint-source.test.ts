@@ -8,9 +8,18 @@ void test("Preserves the request context and payload", async () => {
   const fn = new FanoutActivityBEndpointSource();
   const context = new MessageContext();
   const collected: string[] = [];
-  const stream = new StreamContext<string, string, Error>(undefined!, undefined, undefined!,
-    new FunctionCollector((actualContext, value) => { assert.equal(actualContext, context); collected.push(value); }),
-    new FunctionCollector((_context, error) => { throw error; }));
+  const stream = new StreamContext<string, string, Error>(
+    undefined!,
+    undefined,
+    undefined!,
+    new FunctionCollector((actualContext, value) => {
+      assert.equal(actualContext, context);
+      collected.push(value);
+    }),
+    new FunctionCollector((_context, error) => {
+      throw error;
+    })
+  );
   const begin = await fn.beginRequest(context, stream);
   assert.equal(begin.context, context);
   await fn.consumeMessage(begin.context, stream, begin.state, "job-1");

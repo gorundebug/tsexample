@@ -2,62 +2,116 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { MessageContext, RuntimeConfigStore, ServiceRuntimeEnvironment } from "@gorundebug/tsservicelib/runtime";
+import {
+  MessageContext,
+  RuntimeConfigStore,
+  ServiceRuntimeEnvironment
+} from "@gorundebug/tsservicelib/runtime";
 
 import { Config } from "#internal/config/config.js";
 import { ServiceIds } from "#internal/config/config.generated.js";
-import { defaultMakers, initFunctions, type ServiceFunctions } from "#internal/app/graph.generated.js";
+import {
+  defaultMakers,
+  initFunctions,
+  type ServiceFunctions
+} from "#internal/app/graph.generated.js";
 
 const groups: readonly (readonly (keyof ServiceFunctions)[])[] = [
-  ["consumeOrderProcessed", "countOrderProcessed", "analyticsSchedule", "analyticsOrders", "analyticsPayments", "analyticsShipments", "advanceCycleAnalytics", "completeCycleAnalytics", "continueCycleAnalytics", "cycleAnalyticsInput", "writeCycleAnalytics", "invokeAnalyticsSubstream", "substreamAnalyticsInput", "writeSubstreamAnalytics", "joinOrderPaymentAnalytics", "keyOrdersForJoin", "keyPaymentsForJoin", "writeJoinedAnalytics", "keyOrdersForMultiJoin", "keyPaymentsForMultiJoin", "keyShipmentsForMultiJoin", "multiJoinAnalyticsEvents", "routeAnalyticsResult", "writeHighValueAnalytics", "writeStandardAnalytics", "buildSubstreamAnalyticsResult"],
+  [
+    "consumeOrderProcessed",
+    "countOrderProcessed",
+    "analyticsSchedule",
+    "analyticsOrders",
+    "analyticsPayments",
+    "analyticsShipments",
+    "advanceCycleAnalytics",
+    "completeCycleAnalytics",
+    "continueCycleAnalytics",
+    "cycleAnalyticsInput",
+    "writeCycleAnalytics",
+    "invokeAnalyticsSubstream",
+    "substreamAnalyticsInput",
+    "writeSubstreamAnalytics",
+    "joinOrderPaymentAnalytics",
+    "keyOrdersForJoin",
+    "keyPaymentsForJoin",
+    "writeJoinedAnalytics",
+    "keyOrdersForMultiJoin",
+    "keyPaymentsForMultiJoin",
+    "keyShipmentsForMultiJoin",
+    "multiJoinAnalyticsEvents",
+    "routeAnalyticsResult",
+    "writeHighValueAnalytics",
+    "writeStandardAnalytics",
+    "buildSubstreamAnalyticsResult"
+  ]
 ];
 
 async function setup() {
   const config = await Config.load([]);
-  const environment = new ServiceRuntimeEnvironment(new RuntimeConfigStore(config.runtime), ServiceIds.ANALYTICS_SERVICE);
+  const environment = new ServiceRuntimeEnvironment(
+    new RuntimeConfigStore(config.runtime),
+    ServiceIds.ANALYTICS_SERVICE
+  );
   return { config, environment, makers: defaultMakers(), context: new MessageContext() };
 }
 
-await test("function groups run all peers concurrently and initialize every node independently", { timeout: 10000 }, async () => {
-  const { config, environment, makers, context } = await setup();
-  const entered = new Set<keyof ServiceFunctions>();
-  const completed = new Set<keyof ServiceFunctions>();
-  const tokens = new Map<keyof ServiceFunctions, object>();
-  for (const [index, group] of groups.entries()) {
-    const gate = Promise.withResolvers<undefined>();
-    for (const field of group) {
-      const token = {};
-      tokens.set(field, token);
-      Object.defineProperty(makers, field, { value: async () => {
-        assert.equal(entered.has(field), false);
-        for (const previous of groups.slice(0, index).flat()) assert.ok(completed.has(previous));
-        entered.add(field);
-        if (group.every((name) => entered.has(name))) gate.resolve(undefined);
-        await gate.promise;
-        completed.add(field);
-        return token;
-      } });
+await test(
+  "function groups run all peers concurrently and initialize every node independently",
+  { timeout: 10000 },
+  async () => {
+    const { config, environment, makers, context } = await setup();
+    const entered = new Set<keyof ServiceFunctions>();
+    const completed = new Set<keyof ServiceFunctions>();
+    const tokens = new Map<keyof ServiceFunctions, object>();
+    for (const [index, group] of groups.entries()) {
+      const gate = Promise.withResolvers<undefined>();
+      for (const field of group) {
+        const token = {};
+        tokens.set(field, token);
+        Object.defineProperty(makers, field, {
+          value: async () => {
+            assert.equal(entered.has(field), false);
+            for (const previous of groups.slice(0, index).flat())
+              assert.ok(completed.has(previous));
+            entered.add(field);
+            if (group.every((name) => entered.has(name))) gate.resolve(undefined);
+            await gate.promise;
+            completed.add(field);
+            return token;
+          }
+        });
+      }
     }
+    const functions = await initFunctions(context, config, environment, makers);
+    assert.equal(completed.size, groups.flat().length);
+    for (const field of groups.flat()) assert.equal(functions[field], tokens.get(field));
   }
-  const functions = await initFunctions(context, config, environment, makers);
-  assert.equal(completed.size, groups.flat().length);
-  for (const field of groups.flat()) assert.equal(functions[field], tokens.get(field));
-});
+);
 
-await test("failed function group settles its peers and never starts the next group", { timeout: 10000 }, async () => {
-  const { config, environment, makers, context } = await setup();
-  const first = groups[0];
-  if (first === undefined || first.length === 0) return;
-  const error = new Error("test maker failure");
-  const settled = new Set<keyof ServiceFunctions>();
-  for (const field of groups.flat()) {
-    Object.defineProperty(makers, field, { value: async () => {
-      await Promise.resolve();
-      settled.add(field);
-      if (field === first[0]) throw error;
-      return {};
-    } });
+await test(
+  "failed function group settles its peers and never starts the next group",
+  { timeout: 10000 },
+  async () => {
+    const { config, environment, makers, context } = await setup();
+    const first = groups[0];
+    if (first === undefined || first.length === 0) return;
+    const error = new Error("test maker failure");
+    const settled = new Set<keyof ServiceFunctions>();
+    for (const field of groups.flat()) {
+      Object.defineProperty(makers, field, {
+        value: async () => {
+          await Promise.resolve();
+          settled.add(field);
+          if (field === first[0]) throw error;
+          return {};
+        }
+      });
+    }
+    await assert.rejects(
+      initFunctions(context, config, environment, makers),
+      (actual) => actual === error
+    );
+    assert.deepEqual([...settled].sort(), [...first].sort());
   }
-  await assert.rejects(initFunctions(context, config, environment, makers), (actual) => actual === error);
-  assert.deepEqual([...settled].sort(), [...first].sort());
-});
+);

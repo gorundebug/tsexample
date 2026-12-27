@@ -17,6 +17,9 @@ void test("Waits for both sides and combines matching events", async () => {
   assert.equal(await fn.join(context, undefined!, "order-1", orders, [], out, undefined), false);
   assert.equal(await fn.join(context, undefined!, "order-1", [], payments, out, undefined), false);
   assert.deepEqual(collected, []);
-  assert.equal(await fn.join(context, undefined!, "order-1", orders, payments, out, undefined), true);
+  assert.equal(
+    await fn.join(context, undefined!, "order-1", orders, payments, out, undefined),
+    true
+  );
   assert.deepEqual(collected, [{ key: "order-1", total: 30, kind: "join" }]);
 });
