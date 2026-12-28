@@ -34,4 +34,5 @@ void test("MapToOrderState creates the timeout branch without inventing item res
   assert.equal(state.status, "TIMED_OUT");
   assert.equal(state.totalAmount, 150);
   assert.deepEqual(state.confirmedItems, []);
+  assert.ok(Math.abs(Date.now() - state.processedAt.getTime()) < 60_000);
 });

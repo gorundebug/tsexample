@@ -71,7 +71,7 @@ void test("ProcessOrderItemSource maps a request and sends the correlated result
   function_.eof(context, stream, begin.state);
   function_.endRequest(context, stream, undefined, begin.state);
   assert.throws(
-    () => function_.endRequest(context, stream, new Error("request failed"), begin.state),
+    () => { function_.endRequest(context, stream, new Error("request failed"), begin.state); },
     /request failed/u
   );
   assert.equal(sender.values.length, 1);

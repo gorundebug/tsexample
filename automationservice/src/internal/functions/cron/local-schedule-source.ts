@@ -11,7 +11,10 @@ import type {
 
 export type LocalScheduleSourceHandlerState = undefined;
 
-/** Create a job message identifying the local scheduled firing. */
+/**
+ * Create a job message for the local scheduled firing: the word local, the schedule ID and the
+ * trigger ID, joined by colons.
+ */
 export class LocalScheduleSource implements ScheduleEndpointFunction<
   LocalScheduleSourceHandlerState,
   string,
@@ -34,18 +37,20 @@ export class LocalScheduleSource implements ScheduleEndpointFunction<
     _context: MessageContext,
     _stream: StreamContext<string, string, Error>,
     _error: Error | undefined,
-    _state: LocalScheduleSourceHandlerState | undefined
+    _state?: LocalScheduleSourceHandlerState
   ): void {}
 }
 
-/** Construct LocalScheduleSource once while the service graph is initialized. */
 export class LocalScheduleSourceDependencies {}
 
-export async function makeLocalScheduleSource(
+/** Construct LocalScheduleSource once while the service graph is initialized. */
+export function makeLocalScheduleSource(
   _context: MessageContext,
   _config: CronEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: LocalScheduleSourceDependencies | undefined
 ): Promise<LocalScheduleSource> {
-  return new LocalScheduleSource();
+  return new Promise((resolve) => {
+    resolve(new LocalScheduleSource());
+  });
 }

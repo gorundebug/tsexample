@@ -21,10 +21,10 @@ export class ObserveWorkflowResult implements MapFunction<string, string> {
   }
 }
 
-/** Construct ObserveWorkflowResult once while the service graph is initialized. */
 export class ObserveWorkflowResultDependencies {}
 
-export async function makeObserveWorkflowResult(
+/** Construct ObserveWorkflowResult once while the service graph is initialized. */
+export function makeObserveWorkflowResult(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeObserveWorkflowResult(
 ): Promise<ObserveWorkflowResult> {
   void context;
   void environment;
-
-  return new ObserveWorkflowResult();
+  return new Promise((resolve) => {
+    resolve(new ObserveWorkflowResult());
+  });
 }

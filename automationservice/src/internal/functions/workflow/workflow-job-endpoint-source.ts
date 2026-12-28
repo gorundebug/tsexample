@@ -10,7 +10,10 @@ import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasourc
 
 export type WorkflowJobEndpointSourceHandlerState = undefined;
 
-/** Implement WorkflowJobEndpointSource. */
+/**
+ * Run one automation job as an on-demand Temporal Workflow and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class WorkflowJobEndpointSource implements TemporalEndpointHandler<
   WorkflowJobEndpointSourceHandlerState,
   string,
@@ -42,14 +45,16 @@ export class WorkflowJobEndpointSource implements TemporalEndpointHandler<
   ): void {}
 }
 
-/** Construct WorkflowJobEndpointSource once while the service graph is initialized. */
 export class WorkflowJobEndpointSourceDependencies {}
 
-export async function makeWorkflowJobEndpointSource(
+/** Construct WorkflowJobEndpointSource once while the service graph is initialized. */
+export function makeWorkflowJobEndpointSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: WorkflowJobEndpointSourceDependencies | undefined
 ): Promise<WorkflowJobEndpointSource> {
-  return new WorkflowJobEndpointSource();
+  return new Promise((resolve) => {
+    resolve(new WorkflowJobEndpointSource());
+  });
 }

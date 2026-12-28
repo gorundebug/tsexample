@@ -19,7 +19,10 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type SubstreamAnalyticsInputSourceHandlerState = undefined;
 
-/** Produce one deterministic analytics event that invokes the service-local SubStream example. */
+/**
+ * Produce one analytics event with key substream and value 7 for the service-local SubStream
+ * example.
+ */
 export class SubstreamAnalyticsInputSource
   implements
     DataProducer<AnalyticsEvent>,
@@ -92,11 +95,13 @@ export class SubstreamAnalyticsInputSource
 /** Construct SubstreamAnalyticsInputSource asynchronously while the service graph is initialized. */
 export class SubstreamAnalyticsInputSourceDependencies {}
 
-export async function makeSubstreamAnalyticsInputSource(
+export function makeSubstreamAnalyticsInputSource(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: SubstreamAnalyticsInputSourceDependencies | undefined
 ): Promise<SubstreamAnalyticsInputSource> {
-  return new SubstreamAnalyticsInputSource();
+  return new Promise((resolve) => {
+    resolve(new SubstreamAnalyticsInputSource());
+  });
 }

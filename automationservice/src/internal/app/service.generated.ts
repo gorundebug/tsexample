@@ -149,6 +149,8 @@ export abstract class ServiceGenerated {
       try {
         await stop();
       } catch (shutdownError) {
+        // The first failure wins; a shutdown failure is thrown only without one.
+        // eslint-disable-next-line no-unsafe-finally
         if (failure === undefined) throw shutdownError;
         console.error("service shutdown failed", shutdownError);
       }

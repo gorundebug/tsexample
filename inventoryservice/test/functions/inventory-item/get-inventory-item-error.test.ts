@@ -13,7 +13,7 @@ void test("Preserves request identity and reports inventory shortage", async () 
   };
   await new GetInventoryItemError().map(
     context,
-    undefined!,
+    undefined as never,
     failure,
     new FunctionCollector((actualContext, value) => {
       assert.equal(actualContext, context);

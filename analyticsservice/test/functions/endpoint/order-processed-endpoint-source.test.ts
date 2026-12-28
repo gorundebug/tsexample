@@ -85,6 +85,33 @@ void test("OrderProcessedEndpointSource rejects malformed wire data", async () =
   );
 });
 
+void test("OrderProcessedEndpointSource rejects an event without an ID and does not acknowledge it", async () => {
+  const values: OrderProcessed[] = [];
+  const control = new RecordingControl();
+  await assert.rejects(
+    new OrderProcessedEndpointSource().consumeMessage(
+      new MessageContext(),
+      makeTestStreamContext<OrderProcessed, OrderProcessed, Error>(values, []),
+      undefined,
+      new ConsumerMessage(
+        record({
+          order_id: "order-1",
+          event_id: "",
+          status: "CONFIRMED",
+          processed_at: "2026-08-18T00:00:00.000Z",
+          total_items: 1,
+          confirmed_items: 1
+        }),
+        control
+      ),
+      new RecordingResult()
+    ),
+    /event ID is required/
+  );
+  assert.deepEqual(values, []);
+  assert.deepEqual(control.marked, []);
+});
+
 function record(value: unknown): KafkaRecord {
   return {
     topic: "order-processed",

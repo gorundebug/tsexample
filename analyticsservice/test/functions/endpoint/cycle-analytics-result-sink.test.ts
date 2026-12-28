@@ -4,7 +4,7 @@ import { FunctionCollector, MessageContext } from "@gorundebug/tsservicelib/runt
 import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 import { CycleAnalyticsResultSink } from "#internal/functions/endpoint/cycle-analytics-result-sink.js";
 
-void test("Accepts correct business results and rejects a wrong result", async () => {
+void test("Accepts correct business results and rejects a wrong result", () => {
   const fn = new CycleAnalyticsResultSink();
   const context = new MessageContext();
   const good: AnalyticsEvent = { key: "cycle", value: 3, kind: "cycle" };
@@ -12,14 +12,14 @@ void test("Accepts correct business results and rejects a wrong result", async (
   const result = new FunctionCollector<Error>((_context, error) => {
     throw error;
   });
-  const begin = await fn.beginRequest(context, undefined!);
+  const begin = fn.beginRequest(context, undefined as never);
   assert.equal(begin.context, context);
   assert.doesNotThrow(() =>
-    fn.consumeMessage(begin.context, undefined!, begin.state, good, result)
+    { fn.consumeMessage(begin.context, undefined as never, begin.state, good, result); }
   );
   assert.throws(
-    () => fn.consumeMessage(begin.context, undefined!, begin.state, bad, result),
+    () => { fn.consumeMessage(begin.context, undefined as never, begin.state, bad, result); },
     /unexpected/
   );
-  fn.endRequest(begin.context, undefined!, undefined, begin.state);
+  fn.endRequest(begin.context, undefined as never, undefined, begin.state);
 });

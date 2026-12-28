@@ -6,6 +6,7 @@ import {
   StubSerde,
   makeStreamSerde,
   noopLogger,
+  type Logger,
   type MessageContext,
   type DelayStreamConfig,
   type RuntimeEnvironment,
@@ -78,11 +79,12 @@ export class TestTypedStream<T> extends TestStream implements TypedStream<T> {
 
 export function makeTestSinkStreamContext<T, R, E>(
   values: R[],
-  errors: E[]
+  errors: E[],
+  logger: Logger = noopLogger
 ): SinkStreamContext<T, R, E> {
   return new SinkStreamContext(
     new TestTypedStream<R>(),
-    noopLogger,
+    logger,
     new FunctionCollector((_: MessageContext, value: R) => {
       values.push(value);
     }),
@@ -92,11 +94,15 @@ export function makeTestSinkStreamContext<T, R, E>(
   );
 }
 
-export function makeTestStreamContext<T, R, E>(values: T[], errors: E[]): StreamContext<T, R, E> {
+export function makeTestStreamContext<T, R, E>(
+  values: T[],
+  errors: E[],
+  logger: Logger = noopLogger
+): StreamContext<T, R, E> {
   return new StreamContext(
     new TestTypedStream<T>(),
     undefined,
-    noopLogger,
+    logger,
     new FunctionCollector((_: MessageContext, value: T) => {
       values.push(value);
     }),

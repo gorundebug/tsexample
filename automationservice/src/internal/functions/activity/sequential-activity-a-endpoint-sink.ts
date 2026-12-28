@@ -4,14 +4,16 @@ import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/co
 import type {
   MessageContext,
   ServiceEnvironment,
-  Stream,
-  StreamContext
+  Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasink/temporal";
 
 export type SequentialActivityAEndpointSinkHandlerState = undefined;
 
-/** Implement SequentialActivityAEndpointSink. */
+/**
+ * Run sequential Activity A for one Workflow job and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class SequentialActivityAEndpointSink implements TemporalEndpointHandler<
   SequentialActivityAEndpointSinkHandlerState,
   string
@@ -42,14 +44,16 @@ export class SequentialActivityAEndpointSink implements TemporalEndpointHandler<
   }
 }
 
-/** Construct SequentialActivityAEndpointSink once while the service graph is initialized. */
 export class SequentialActivityAEndpointSinkDependencies {}
 
-export async function makeSequentialActivityAEndpointSink(
+/** Construct SequentialActivityAEndpointSink once while the service graph is initialized. */
+export function makeSequentialActivityAEndpointSink(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: SequentialActivityAEndpointSinkDependencies | undefined
 ): Promise<SequentialActivityAEndpointSink> {
-  return new SequentialActivityAEndpointSink();
+  return new Promise((resolve) => {
+    resolve(new SequentialActivityAEndpointSink());
+  });
 }

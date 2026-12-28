@@ -13,7 +13,10 @@ import type { AnalyticsResult } from "#internal/types/index.generated.js";
 
 export type JoinedAnalyticsSinkHandlerState = undefined;
 
-/** Validate and record the result of the two-way analytics join. */
+/**
+ * Accept only the two-way join results with key high-value and total 30 or key standard and
+ * total 3; return an error for any other result.
+ */
 export class JoinedAnalyticsSink implements CustomSinkEndpointHandler<
   JoinedAnalyticsSinkHandlerState,
   AnalyticsResult,
@@ -50,11 +53,13 @@ export class JoinedAnalyticsSink implements CustomSinkEndpointHandler<
 /** Construct JoinedAnalyticsSink asynchronously while the service graph is initialized. */
 export class JoinedAnalyticsSinkDependencies {}
 
-export async function makeJoinedAnalyticsSink(
+export function makeJoinedAnalyticsSink(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: JoinedAnalyticsSinkDependencies | undefined
 ): Promise<JoinedAnalyticsSink> {
-  return new JoinedAnalyticsSink();
+  return new Promise((resolve) => {
+    resolve(new JoinedAnalyticsSink());
+  });
 }

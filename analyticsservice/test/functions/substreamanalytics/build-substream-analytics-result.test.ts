@@ -10,7 +10,7 @@ void test("Doubles the value and preserves identity", async () => {
   const collected: AnalyticsResult[] = [];
   await new BuildSubstreamAnalyticsResult().map(
     context,
-    undefined!,
+    undefined as never,
     value,
     new FunctionCollector((actualContext, result) => {
       assert.equal(actualContext, context);

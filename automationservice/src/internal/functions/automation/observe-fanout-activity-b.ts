@@ -9,7 +9,7 @@ import type {
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
-/** Observe the typed result returned by the Activity B fan-out branch. */
+/** Pass the result of the Activity B fan-out branch through unchanged. */
 export class ObserveFanoutActivityB implements MapFunction<string, string> {
   public map(
     context: MessageContext,
@@ -21,10 +21,10 @@ export class ObserveFanoutActivityB implements MapFunction<string, string> {
   }
 }
 
-/** Construct ObserveFanoutActivityB once while the service graph is initialized. */
 export class ObserveFanoutActivityBDependencies {}
 
-export async function makeObserveFanoutActivityB(
+/** Construct ObserveFanoutActivityB once while the service graph is initialized. */
+export function makeObserveFanoutActivityB(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeObserveFanoutActivityB(
 ): Promise<ObserveFanoutActivityB> {
   void context;
   void environment;
-
-  return new ObserveFanoutActivityB();
+  return new Promise((resolve) => {
+    resolve(new ObserveFanoutActivityB());
+  });
 }

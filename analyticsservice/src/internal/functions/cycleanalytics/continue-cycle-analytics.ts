@@ -2,7 +2,6 @@ import type { FilterStreamConfig } from "@gorundebug/tsservicelib/runtime/config
 /** User-owned function implementation. The generator preserves this file. */
 
 import type {
-  Collector,
   MessageContext,
   ServiceEnvironment,
   Stream
@@ -23,7 +22,7 @@ export class ContinueCycleAnalytics implements FilterFunction<AnalyticsEvent> {
 /** Construct ContinueCycleAnalytics asynchronously while the service graph is initialized. */
 export class ContinueCycleAnalyticsDependencies {}
 
-export async function makeContinueCycleAnalytics(
+export function makeContinueCycleAnalytics(
   context: MessageContext,
   _config: FilterStreamConfig,
   environment: ServiceEnvironment,
@@ -31,5 +30,7 @@ export async function makeContinueCycleAnalytics(
 ): Promise<ContinueCycleAnalytics> {
   void context;
   void environment;
-  return new ContinueCycleAnalytics();
+  return new Promise((resolve) => {
+    resolve(new ContinueCycleAnalytics());
+  });
 }

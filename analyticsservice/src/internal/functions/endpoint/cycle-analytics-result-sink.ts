@@ -13,7 +13,10 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type CycleAnalyticsResultSinkHandlerState = undefined;
 
-/** Validate the terminal event emitted after three passes through the feedback cycle. */
+/**
+ * Accept only the terminal event of the feedback cycle, with key cycle and value 3; return an
+ * error for any other event.
+ */
 export class CycleAnalyticsResultSink implements CustomSinkEndpointHandler<
   CycleAnalyticsResultSinkHandlerState,
   AnalyticsEvent,
@@ -49,11 +52,13 @@ export class CycleAnalyticsResultSink implements CustomSinkEndpointHandler<
 /** Construct CycleAnalyticsResultSink asynchronously while the service graph is initialized. */
 export class CycleAnalyticsResultSinkDependencies {}
 
-export async function makeCycleAnalyticsResultSink(
+export function makeCycleAnalyticsResultSink(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: CycleAnalyticsResultSinkDependencies | undefined
 ): Promise<CycleAnalyticsResultSink> {
-  return new CycleAnalyticsResultSink();
+  return new Promise((resolve) => {
+    resolve(new CycleAnalyticsResultSink());
+  });
 }

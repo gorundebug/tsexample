@@ -13,7 +13,10 @@ import type { AnalyticsResult } from "#internal/types/index.generated.js";
 
 export type HighValueAnalyticsSinkHandlerState = undefined;
 
-/** Validate and record analytics results routed to the high-value Case branch. */
+/**
+ * Accept only the multi-way join result with key high-value and total 60; return an error for
+ * any other result.
+ */
 export class HighValueAnalyticsSink implements CustomSinkEndpointHandler<
   HighValueAnalyticsSinkHandlerState,
   AnalyticsResult,
@@ -49,11 +52,13 @@ export class HighValueAnalyticsSink implements CustomSinkEndpointHandler<
 /** Construct HighValueAnalyticsSink asynchronously while the service graph is initialized. */
 export class HighValueAnalyticsSinkDependencies {}
 
-export async function makeHighValueAnalyticsSink(
+export function makeHighValueAnalyticsSink(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: HighValueAnalyticsSinkDependencies | undefined
 ): Promise<HighValueAnalyticsSink> {
-  return new HighValueAnalyticsSink();
+  return new Promise((resolve) => {
+    resolve(new HighValueAnalyticsSink());
+  });
 }

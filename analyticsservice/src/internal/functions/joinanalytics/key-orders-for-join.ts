@@ -27,7 +27,7 @@ export class KeyOrdersForJoin implements KeyByFunction<AnalyticsEvent, string, A
 /** Construct KeyOrdersForJoin asynchronously while the service graph is initialized. */
 export class KeyOrdersForJoinDependencies {}
 
-export async function makeKeyOrdersForJoin(
+export function makeKeyOrdersForJoin(
   context: MessageContext,
   _config: KeyByStreamConfig,
   environment: ServiceEnvironment,
@@ -35,5 +35,7 @@ export async function makeKeyOrdersForJoin(
 ): Promise<KeyOrdersForJoin> {
   void context;
   void environment;
-  return new KeyOrdersForJoin();
+  return new Promise((resolve) => {
+    resolve(new KeyOrdersForJoin());
+  });
 }

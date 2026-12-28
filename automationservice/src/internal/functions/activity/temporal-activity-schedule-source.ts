@@ -12,7 +12,11 @@ import { durableCallHeartbeat } from "@gorundebug/tsservicelib/runtime/graph";
 
 export type TemporalActivityScheduleSourceHandlerState = undefined;
 
-/** Create an Activity job message identifying the durable scheduled firing. */
+/**
+ * Record a heartbeat with the value scheduled: followed by the trigger ID, then create a job
+ * message for the durable scheduled firing: scheduled-activity, the schedule ID and the trigger
+ * ID, joined by colons.
+ */
 export class TemporalActivityScheduleSource implements ScheduleEndpointFunction<
   TemporalActivityScheduleSourceHandlerState,
   string,
@@ -36,18 +40,20 @@ export class TemporalActivityScheduleSource implements ScheduleEndpointFunction<
     _context: MessageContext,
     _stream: StreamContext<string, string, Error>,
     _error: Error | undefined,
-    _state: TemporalActivityScheduleSourceHandlerState | undefined
+    _state?: TemporalActivityScheduleSourceHandlerState
   ): void {}
 }
 
-/** Construct TemporalActivityScheduleSource once while the service graph is initialized. */
 export class TemporalActivityScheduleSourceDependencies {}
 
-export async function makeTemporalActivityScheduleSource(
+/** Construct TemporalActivityScheduleSource once while the service graph is initialized. */
+export function makeTemporalActivityScheduleSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: TemporalActivityScheduleSourceDependencies | undefined
 ): Promise<TemporalActivityScheduleSource> {
-  return new TemporalActivityScheduleSource();
+  return new Promise((resolve) => {
+    resolve(new TemporalActivityScheduleSource());
+  });
 }

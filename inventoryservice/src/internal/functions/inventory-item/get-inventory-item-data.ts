@@ -17,6 +17,13 @@ On success, return CONFIRMED with the requested quantity available. Otherwise re
 Preserve the order and item identity, requested quantity, and unit price.
 The example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25. */
 
+/**
+ * Reserve the requested quantity without allowing concurrent orders to overdraw stock.
+ * On success, return CONFIRMED with the requested quantity available. Otherwise return
+ * OUT_OF_STOCK with the current available quantity.
+ * Preserve the order and item identity, requested quantity, and unit price.
+ * The example starts with SKU-001: 100, SKU-002: 50, and SKU-003: 25.
+ */
 export class GetInventoryItemData implements ProcessFunction<
   OrderItem,
   OrderItemResult,
@@ -63,14 +70,16 @@ export class GetInventoryItemData implements ProcessFunction<
   }
 }
 
-/** Construct GetInventoryItemData once while the service graph is initialized. */
 export class GetInventoryItemDataDependencies {}
 
-export async function makeGetInventoryItemData(
+/** Construct GetInventoryItemData once while the service graph is initialized. */
+export function makeGetInventoryItemData(
   _context: MessageContext,
   _config: ProcessStreamConfig,
   _environment: ServiceEnvironment,
   _dependencies: GetInventoryItemDataDependencies | undefined
 ): Promise<GetInventoryItemData> {
-  return new GetInventoryItemData();
+  return new Promise((resolve) => {
+    resolve(new GetInventoryItemData());
+  });
 }

@@ -11,7 +11,10 @@ import type {
 
 export type AnalyticsScheduleSourceHandlerState = undefined;
 
-/** Create an analytics job message identifying the local scheduled firing. */
+/**
+ * Create an analytics job message for the local scheduled firing: the word analytics, the
+ * schedule ID and the trigger ID, joined by colons.
+ */
 export class AnalyticsScheduleSource implements ScheduleEndpointFunction<
   AnalyticsScheduleSourceHandlerState,
   string,
@@ -34,18 +37,20 @@ export class AnalyticsScheduleSource implements ScheduleEndpointFunction<
     _context: MessageContext,
     _stream: StreamContext<string, string, Error>,
     _error: Error | undefined,
-    _state: AnalyticsScheduleSourceHandlerState | undefined
+    _state?: AnalyticsScheduleSourceHandlerState
   ): void {}
 }
 
-/** Construct AnalyticsScheduleSource once while the service graph is initialized. */
 export class AnalyticsScheduleSourceDependencies {}
 
-export async function makeAnalyticsScheduleSource(
+/** Construct AnalyticsScheduleSource once while the service graph is initialized. */
+export function makeAnalyticsScheduleSource(
   _context: MessageContext,
   _config: CronEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: AnalyticsScheduleSourceDependencies | undefined
 ): Promise<AnalyticsScheduleSource> {
-  return new AnalyticsScheduleSource();
+  return new Promise((resolve) => {
+    resolve(new AnalyticsScheduleSource());
+  });
 }

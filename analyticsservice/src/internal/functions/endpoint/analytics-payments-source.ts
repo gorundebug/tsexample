@@ -18,7 +18,10 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type AnalyticsPaymentsSourceHandlerState = undefined;
 
-/** Produce a deterministic payment analytics event for the canonical join examples. */
+/**
+ * Produce two payment analytics events for the join examples: key high-value with value 20 and
+ * key standard with value 2.
+ */
 export class AnalyticsPaymentsSource
   implements
     DataProducer<AnalyticsEvent>,
@@ -86,11 +89,13 @@ export class AnalyticsPaymentsSource
 /** Construct AnalyticsPaymentsSource asynchronously while the service graph is initialized. */
 export class AnalyticsPaymentsSourceDependencies {}
 
-export async function makeAnalyticsPaymentsSource(
+export function makeAnalyticsPaymentsSource(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: AnalyticsPaymentsSourceDependencies | undefined
 ): Promise<AnalyticsPaymentsSource> {
-  return new AnalyticsPaymentsSource();
+  return new Promise((resolve) => {
+    resolve(new AnalyticsPaymentsSource());
+  });
 }

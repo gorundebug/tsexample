@@ -20,9 +20,9 @@ void test("Produces expected events and finishes after downstream delivery", asy
   const collected: AnalyticsEvent[] = [];
   let done = false;
   const stream = new StreamContext<AnalyticsEvent, AnalyticsEvent, Error>(
-    undefined!,
+    undefined as never,
     undefined,
-    undefined!,
+    undefined as never,
     new FunctionCollector(async (actualContext, value) => {
       assert.equal(actualContext, context);
       assert.equal(done, false);
@@ -33,7 +33,7 @@ void test("Produces expected events and finishes after downstream delivery", asy
       throw error;
     })
   );
-  const begin = await fn.beginRequest(context, stream);
+  const begin = fn.beginRequest(context, stream);
   assert.equal(begin.context, context);
   const value: AnalyticsEvent = { key: "sample", value: 42, kind: "event" };
   await fn.consumeMessage(begin.context, stream, begin.state, value, {

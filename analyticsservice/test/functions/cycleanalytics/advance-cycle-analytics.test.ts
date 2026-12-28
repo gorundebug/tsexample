@@ -10,7 +10,7 @@ void test("Increments without mutating input", async () => {
   const collected: AnalyticsEvent[] = [];
   await new AdvanceCycleAnalytics().map(
     context,
-    undefined!,
+    undefined as never,
     value,
     new FunctionCollector((actualContext, result) => {
       assert.equal(actualContext, context);

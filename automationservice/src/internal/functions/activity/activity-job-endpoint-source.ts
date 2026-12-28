@@ -10,7 +10,10 @@ import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasourc
 
 export type ActivityJobEndpointSourceHandlerState = undefined;
 
-/** Implement ActivityJobEndpointSource. */
+/**
+ * Run one automation job as an on-demand Temporal Activity and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class ActivityJobEndpointSource implements TemporalEndpointHandler<
   ActivityJobEndpointSourceHandlerState,
   string,
@@ -42,14 +45,16 @@ export class ActivityJobEndpointSource implements TemporalEndpointHandler<
   ): void {}
 }
 
-/** Construct ActivityJobEndpointSource once while the service graph is initialized. */
 export class ActivityJobEndpointSourceDependencies {}
 
-export async function makeActivityJobEndpointSource(
+/** Construct ActivityJobEndpointSource once while the service graph is initialized. */
+export function makeActivityJobEndpointSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: ActivityJobEndpointSourceDependencies | undefined
 ): Promise<ActivityJobEndpointSource> {
-  return new ActivityJobEndpointSource();
+  return new Promise((resolve) => {
+    resolve(new ActivityJobEndpointSource());
+  });
 }

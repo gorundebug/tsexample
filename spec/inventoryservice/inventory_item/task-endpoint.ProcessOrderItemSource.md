@@ -40,14 +40,18 @@ replace `TODO_RESPONSE` with the response you received.
 ```bash
 grpcurl -plaintext \
   -import-path 'inventory_service_api' -proto 'proto/inventoryserviceapi/inventoryserviceapi.generated.proto' \
-  -d 'TODO_REQUEST' \
+  -d '{"order_id":"order-1","item_id":"item-1","sku":"SKU-001","quantity":2}' \
   'localhost:9202' 'inventoryserviceapi.InventoryServiceApi/ProcessOrderItem'
 ```
 
 Response:
 
 ```text
-TODO_RESPONSE
+{
+  "availableQty": 2,
+  "reserved": true,
+  "status": "CONFIRMED"
+}
 ```
 
 ## Stream types
@@ -64,9 +68,11 @@ TODO_RESPONSE
 - [x] Implement the TypeScript function preserving its generated interface and maker contract
 - [x] Preserve the supplied context and test the implementation
 - [x] Run `make test`
-- [x] Implement meaningful assertions in `inventoryservice/test/functions/endpoint/process-order-item-source.test.ts`
+- [x] Find the existing tests of this function and of the code you change; update those whose behaviour changed and delete those of removed behaviour
+- [x] Implement meaningful assertions in `inventoryservice/test/functions/endpoint/process-order-item-source.test.ts`; create another test file only when no existing one fits
+- [x] If the function works with a database, broker, storage or another service, cover that with an integration test and run `make integration-test`
 - [x] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Start the project, run the command from `Call example` and record the response there
+- [x] Start the project, run the command from `Call example` and record the response there
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task inventoryservice/typescript/endpoint/ProcessOrderItemSource/source"` and record answers through the checker (task ledger `review-endpoint.ProcessOrderItemSource.md`, model ledgers per subject)
 - [x] Append to `spec/progress.md`: `- [x] inventoryservice/inventory_item/task-endpoint.ProcessOrderItemSource.md — ProcessOrderItemSource — TypeScript — done`

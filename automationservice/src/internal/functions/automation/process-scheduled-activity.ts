@@ -10,7 +10,10 @@ import type {
 import { durableCallHeartbeat } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
-/** Return the visible result of one scheduled Activity execution. */
+/**
+ * Record Activity progress with DurableCallHeartbeat, using the value processing: followed by
+ * the job. Return the job prefixed with activity:processed:
+ */
 export class ProcessScheduledActivity implements MapFunction<string, string> {
   public async map(
     context: MessageContext,
@@ -23,10 +26,10 @@ export class ProcessScheduledActivity implements MapFunction<string, string> {
   }
 }
 
-/** Construct ProcessScheduledActivity once while the service graph is initialized. */
 export class ProcessScheduledActivityDependencies {}
 
-export async function makeProcessScheduledActivity(
+/** Construct ProcessScheduledActivity once while the service graph is initialized. */
+export function makeProcessScheduledActivity(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -34,6 +37,7 @@ export async function makeProcessScheduledActivity(
 ): Promise<ProcessScheduledActivity> {
   void context;
   void environment;
-
-  return new ProcessScheduledActivity();
+  return new Promise((resolve) => {
+    resolve(new ProcessScheduledActivity());
+  });
 }

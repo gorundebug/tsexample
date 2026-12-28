@@ -8,6 +8,7 @@ import type {
   ServiceEnvironment,
   StreamContext
 } from "@gorundebug/tsservicelib/runtime";
+import { err } from "@gorundebug/tsservicelib/runtime";
 import type {
   EndpointHandler as HttpSourceEndpointHandler,
   HandlerData,
@@ -31,10 +32,18 @@ export interface ProcessOrderSourceHandlerState {
   readonly request: ProcessOrderRequest;
 }
 
-/** Accept orders with at least one item and positive quantities; reject malformed or invalid requests as client errors.
-Reuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item, price, and X-Trace data, and apply the configured timeout of five seconds by default.
-Return one response per order. When all items finish, use CONFIRMED only if every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the item results received so far.
-Calculate the total from processed item prices, falling back to the submitted total when no item result arrived, and include individual item failures in the response. */
+/**
+ * Accept orders with at least one item, unique nonempty item IDs and positive quantities; reject
+ * malformed or invalid requests as client errors.
+ * Redact internal failure details in public item responses.
+ * Reuse X-Request-ID when supplied, otherwise generate an order ID. Preserve customer, item,
+ * price, and X-Trace data, and limit processing to five seconds.
+ * Return one response per order. When all items finish, use CONFIRMED only if every item was
+ * reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline wins, return TIMED_OUT with the
+ * item results received so far.
+ * Calculate the total from processed item prices, falling back to the submitted total when no
+ * item result arrived, and include individual item failures in the response.
+ */
 export class ProcessOrderSource implements HttpSourceEndpointHandler<
   ProcessOrderSourceHandlerState,
   ProcessOrderRequest,
@@ -147,13 +156,15 @@ export class ProcessOrderSource implements HttpSourceEndpointHandler<
   }
 
   public endRequest(
-    _context: MessageContext,
-    _stream: StreamContext<Order, OrderState, Error>,
+    context: MessageContext,
+    stream: StreamContext<Order, OrderState, Error>,
     error: Error | undefined,
     _state: ProcessOrderSourceHandlerState,
     data: HandlerData
   ): void {
-    if (error !== undefined && !data.response.writableEnded) {
+    if (error === undefined) return;
+    stream.logger.error(context, "order request failed", err(error));
+    if (!data.response.writableEnded) {
       data.response.statusCode = 500;
       data.response.setHeader("content-type", "text/plain; charset=utf-8");
       data.response.end("internal server error\n");
@@ -194,14 +205,16 @@ function requestHeader(data: HandlerData, name: string): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-/** Construct ProcessOrderSource once while the service graph is initialized. */
 export class ProcessOrderSourceDependencies {}
 
-export async function makeProcessOrderSource(
+/** Construct ProcessOrderSource once while the service graph is initialized. */
+export function makeProcessOrderSource(
   _context: MessageContext,
   _config: HttpEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: ProcessOrderSourceDependencies | undefined
 ): Promise<ProcessOrderSource> {
-  return new ProcessOrderSource(5_000);
+  return new Promise((resolve) => {
+    resolve(new ProcessOrderSource(5_000));
+  });
 }

@@ -12,8 +12,13 @@ import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 import type { OrderState } from "#internal/types/index.generated.js";
 import type { OrderProcessed } from "@gorundebug/model";
 
-/** Create an OrderProcessed event from the final order state.
-Preserve the order ID, status, and processing time. Count all item results and reserved items; for unsuccessful orders use the final status as the failure reason. */
+/**
+ * Create an OrderProcessed event from each order result or timeout.
+ * Give each result a deterministic event ID derived from the order ID, result kind and sorted
+ * item IDs. The same logical result retains its identity on replay.
+ * Preserve the order ID, status, and processing time. Count all item results and reserved items;
+ * for unsuccessful orders use the final status as the failure reason.
+ */
 export class MapToOrderProcessed implements MapFunction<OrderState, OrderProcessed> {
   public map(
     context: MessageContext,
@@ -30,7 +35,7 @@ export class MapToOrderProcessed implements MapFunction<OrderState, OrderProcess
       .map((item) => item.itemId)
       .sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
     const eventId = [value.orderId, kind, ...itemIds]
-      .map((part) => `${Buffer.byteLength(part)}:${part}`)
+      .map((part) => `${String(Buffer.byteLength(part))}:${part}`)
       .join("");
     return out.out(context, {
       eventId,
@@ -44,14 +49,16 @@ export class MapToOrderProcessed implements MapFunction<OrderState, OrderProcess
   }
 }
 
-/** Construct MapToOrderProcessed once while the service graph is initialized. */
 export class MapToOrderProcessedDependencies {}
 
-export async function makeMapToOrderProcessed(
+/** Construct MapToOrderProcessed once while the service graph is initialized. */
+export function makeMapToOrderProcessed(
   _context: MessageContext,
   _config: MapStreamConfig,
   _environment: ServiceEnvironment,
   _dependencies: MapToOrderProcessedDependencies | undefined
 ): Promise<MapToOrderProcessed> {
-  return new MapToOrderProcessed();
+  return new Promise((resolve) => {
+    resolve(new MapToOrderProcessed());
+  });
 }

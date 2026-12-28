@@ -31,7 +31,7 @@ export class KeyShipmentsForMultiJoin implements KeyByFunction<
 /** Construct KeyShipmentsForMultiJoin asynchronously while the service graph is initialized. */
 export class KeyShipmentsForMultiJoinDependencies {}
 
-export async function makeKeyShipmentsForMultiJoin(
+export function makeKeyShipmentsForMultiJoin(
   context: MessageContext,
   _config: KeyByStreamConfig,
   environment: ServiceEnvironment,
@@ -39,5 +39,7 @@ export async function makeKeyShipmentsForMultiJoin(
 ): Promise<KeyShipmentsForMultiJoin> {
   void context;
   void environment;
-  return new KeyShipmentsForMultiJoin();
+  return new Promise((resolve) => {
+    resolve(new KeyShipmentsForMultiJoin());
+  });
 }

@@ -2,7 +2,6 @@ import type { CaseStreamConfig } from "@gorundebug/tsservicelib/runtime/config/w
 /** User-owned function implementation. The generator preserves this file. */
 
 import type {
-  Collector,
   MessageContext,
   ServiceEnvironment,
   Stream
@@ -11,7 +10,10 @@ import { type BuildSwitchFunction, type When } from "@gorundebug/tsservicelib/tr
 
 import type { AnalyticsResult } from "#internal/types/index.generated.js";
 
-/** Route high-value analytics results to the first branch and all others to the second branch. */
+/**
+ * Route analytics results with a total of at least 50 to the first branch and all others to the
+ * second branch.
+ */
 export class RouteAnalyticsResult implements BuildSwitchFunction<AnalyticsResult> {
   public buildSwitch(
     stream: Stream,
@@ -19,7 +21,7 @@ export class RouteAnalyticsResult implements BuildSwitchFunction<AnalyticsResult
   ): (value: Readonly<AnalyticsResult>) => number {
     void stream;
     if (whenItems.length !== 2) {
-      throw new Error(`analytics result case requires exactly 2 branches, got ${whenItems.length}`);
+      throw new Error(`analytics result case requires exactly 2 branches, got ${String(whenItems.length)}`);
     }
     return (value) => (value.total >= 50 ? 0 : 1);
   }
@@ -28,7 +30,7 @@ export class RouteAnalyticsResult implements BuildSwitchFunction<AnalyticsResult
 /** Construct RouteAnalyticsResult asynchronously while the service graph is initialized. */
 export class RouteAnalyticsResultDependencies {}
 
-export async function makeRouteAnalyticsResult(
+export function makeRouteAnalyticsResult(
   context: MessageContext,
   _config: CaseStreamConfig,
   environment: ServiceEnvironment,
@@ -36,5 +38,7 @@ export async function makeRouteAnalyticsResult(
 ): Promise<RouteAnalyticsResult> {
   void context;
   void environment;
-  return new RouteAnalyticsResult();
+  return new Promise((resolve) => {
+    resolve(new RouteAnalyticsResult());
+  });
 }

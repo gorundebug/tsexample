@@ -18,7 +18,7 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type CycleAnalyticsInputSourceHandlerState = undefined;
 
-/** Produce one deterministic analytics event that exercises the finite feedback cycle. */
+/** Produce one analytics event with key cycle and value 0 that starts the finite feedback cycle. */
 export class CycleAnalyticsInputSource
   implements
     DataProducer<AnalyticsEvent>,
@@ -88,11 +88,13 @@ export class CycleAnalyticsInputSource
 /** Construct CycleAnalyticsInputSource asynchronously while the service graph is initialized. */
 export class CycleAnalyticsInputSourceDependencies {}
 
-export async function makeCycleAnalyticsInputSource(
+export function makeCycleAnalyticsInputSource(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: CycleAnalyticsInputSourceDependencies | undefined
 ): Promise<CycleAnalyticsInputSource> {
-  return new CycleAnalyticsInputSource();
+  return new Promise((resolve) => {
+    resolve(new CycleAnalyticsInputSource());
+  });
 }

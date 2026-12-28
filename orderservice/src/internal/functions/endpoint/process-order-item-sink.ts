@@ -7,6 +7,7 @@ import type {
   ServiceEnvironment,
   SinkStreamContext
 } from "@gorundebug/tsservicelib/runtime";
+import { err } from "@gorundebug/tsservicelib/runtime";
 import type {
   EndpointHandler as GrpcSinkEndpointHandler,
   ResultContext as GrpcSinkResultContext,
@@ -29,9 +30,13 @@ export interface ProcessOrderItemSinkHandlerState {
   unitPrice: number;
 }
 
-/** Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
-Return the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.
-If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message. */
+/**
+ * Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
+ * Return the available quantity, reservation outcome, and status. The caller combines this
+ * response with the original identity, requested quantity, and unit price.
+ * If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with
+ * the failure message.
+ */
 export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<
   ProcessOrderItemSinkHandlerState,
   ProcessOrderItemRequest,
@@ -100,6 +105,7 @@ export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<
     state: ProcessOrderItemSinkHandlerState
   ): void | Promise<void> {
     if (error === undefined) return;
+    stream.logger.error(context, "order item request failed", err(error));
     return stream.collect(context, {
       orderId: state.orderId,
       itemId: state.itemId,
@@ -114,14 +120,16 @@ export class ProcessOrderItemSink implements GrpcSinkEndpointHandler<
   }
 }
 
-/** Construct ProcessOrderItemSink once while the service graph is initialized. */
 export class ProcessOrderItemSinkDependencies {}
 
-export async function makeProcessOrderItemSink(
+/** Construct ProcessOrderItemSink once while the service graph is initialized. */
+export function makeProcessOrderItemSink(
   _context: MessageContext,
   _config: GrpcEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: ProcessOrderItemSinkDependencies | undefined
 ): Promise<ProcessOrderItemSink> {
-  return new ProcessOrderItemSink();
+  return new Promise((resolve) => {
+    resolve(new ProcessOrderItemSink());
+  });
 }

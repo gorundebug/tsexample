@@ -38,6 +38,9 @@ export default tseslint.config(
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
+      // The service checks the Dependencies class of a function at startup, also
+      // when the function declares no dependencies.
+      "@typescript-eslint/no-extraneous-class": ["error", { allowEmpty: true }],
       "@typescript-eslint/no-non-null-assertion": "error",
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-misused-promises": "error",

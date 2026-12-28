@@ -8,7 +8,7 @@ void test("Returns expected typed job result", async () => {
   const collected: string[] = [];
   await new ProcessFanoutActivityB().map(
     context,
-    undefined!,
+    undefined as never,
     "job-1",
     new FunctionCollector((actualContext, value) => {
       assert.equal(actualContext, context);

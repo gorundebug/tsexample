@@ -11,9 +11,14 @@ import type { OrderProcessed } from "@gorundebug/model";
 
 export type OrderProcessedEndpointSinkHandlerState = undefined;
 
-/** Exchange OrderProcessed events keyed by order ID.
-Producers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.
-Consumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully. */
+/**
+ * Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a
+ * stable event ID so consumers can recognize redelivery of the same result.
+ * Producers include the final status, processing time, total and confirmed item counts, and a
+ * failure reason for unsuccessful orders.
+ * Consumers decode the event and mark its Kafka message processed only after the pipeline
+ * handles it successfully.
+ */
 export class OrderProcessedEndpointSink implements KafkaSinkEndpointHandler<
   OrderProcessedEndpointSinkHandlerState,
   OrderProcessed,
@@ -56,14 +61,16 @@ export class OrderProcessedEndpointSink implements KafkaSinkEndpointHandler<
   ): void {}
 }
 
-/** Construct OrderProcessedEndpointSink once while the service graph is initialized. */
 export class OrderProcessedEndpointSinkDependencies {}
 
-export async function makeOrderProcessedEndpointSink(
+/** Construct OrderProcessedEndpointSink once while the service graph is initialized. */
+export function makeOrderProcessedEndpointSink(
   _context: MessageContext,
   _config: KafkaEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: OrderProcessedEndpointSinkDependencies | undefined
 ): Promise<OrderProcessedEndpointSink> {
-  return new OrderProcessedEndpointSink();
+  return new Promise((resolve) => {
+    resolve(new OrderProcessedEndpointSink());
+  });
 }

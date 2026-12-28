@@ -3,10 +3,12 @@ import type { JoinStreamConfig } from "@gorundebug/tsservicelib/runtime/config/w
 
 import type {
   Collector,
+  Logger,
   MessageContext,
   ServiceEnvironment,
   Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
+import { err } from "@gorundebug/tsservicelib/runtime/graph";
 import type { JoinFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.generated.js";
@@ -18,6 +20,12 @@ export class JoinOrderPaymentAnalytics implements JoinFunction<
   AnalyticsEvent,
   AnalyticsResult
 > {
+  readonly #logger: Logger;
+
+  public constructor(logger: Logger) {
+    this.#logger = logger;
+  }
+
   public async join(
     context: MessageContext,
     _stream: Stream,
@@ -27,9 +35,14 @@ export class JoinOrderPaymentAnalytics implements JoinFunction<
     out: Collector<AnalyticsResult>,
     error: Error | undefined
   ): Promise<boolean> {
-    if (error !== undefined) return false;
-    if (left.length === 0 || right.length === 0) return false;
-    await out.out(context, { key, total: left[0]!.value + right[0]!.value, kind: "join" });
+    if (error !== undefined) {
+      this.#logger.error(context, "join of order and payment failed", err(error));
+      return false;
+    }
+    const [order] = left;
+    const [payment] = right;
+    if (order === undefined || payment === undefined) return false;
+    await out.out(context, { key, total: order.value + payment.value, kind: "join" });
     return true;
   }
 }
@@ -37,13 +50,14 @@ export class JoinOrderPaymentAnalytics implements JoinFunction<
 /** Construct JoinOrderPaymentAnalytics asynchronously while the service graph is initialized. */
 export class JoinOrderPaymentAnalyticsDependencies {}
 
-export async function makeJoinOrderPaymentAnalytics(
+export function makeJoinOrderPaymentAnalytics(
   context: MessageContext,
   _config: JoinStreamConfig,
   environment: ServiceEnvironment,
   _dependencies: JoinOrderPaymentAnalyticsDependencies | undefined
 ): Promise<JoinOrderPaymentAnalytics> {
   void context;
-  void environment;
-  return new JoinOrderPaymentAnalytics();
+  return new Promise((resolve) => {
+    resolve(new JoinOrderPaymentAnalytics(environment.log()));
+  });
 }

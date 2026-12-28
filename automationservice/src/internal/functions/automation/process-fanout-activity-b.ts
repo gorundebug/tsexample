@@ -9,7 +9,7 @@ import type {
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
-/** Return Activity B's typed fan-out result. */
+/** Return the job prefixed with fanout:b: as the result of Activity B. */
 export class ProcessFanoutActivityB implements MapFunction<string, string> {
   public map(
     context: MessageContext,
@@ -21,10 +21,10 @@ export class ProcessFanoutActivityB implements MapFunction<string, string> {
   }
 }
 
-/** Construct ProcessFanoutActivityB once while the service graph is initialized. */
 export class ProcessFanoutActivityBDependencies {}
 
-export async function makeProcessFanoutActivityB(
+/** Construct ProcessFanoutActivityB once while the service graph is initialized. */
+export function makeProcessFanoutActivityB(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeProcessFanoutActivityB(
 ): Promise<ProcessFanoutActivityB> {
   void context;
   void environment;
-
-  return new ProcessFanoutActivityB();
+  return new Promise((resolve) => {
+    resolve(new ProcessFanoutActivityB());
+  });
 }

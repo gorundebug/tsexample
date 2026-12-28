@@ -21,18 +21,18 @@ void test("Invokes the typed dependency and forwards the returned result", async
     }
   };
   await assert.rejects(
-    makeInvokeAnalyticsSubstream(context, undefined!, undefined!, undefined),
+    makeInvokeAnalyticsSubstream(context, undefined as never, undefined as never, undefined),
     /required/
   );
   const fn = await makeInvokeAnalyticsSubstream(
     context,
-    undefined!,
-    undefined!,
+    undefined as never,
+    undefined as never,
     new InvokeAnalyticsSubstreamDependencies(substream)
   );
   await fn.map(
     context,
-    undefined!,
+    undefined as never,
     value,
     new FunctionCollector((actualContext, actual) => {
       assert.equal(actualContext, context);
@@ -40,4 +40,29 @@ void test("Invokes the typed dependency and forwards the returned result", async
     })
   );
   assert.deepEqual(collected, [result]);
+});
+
+void test("A SubStream failure reaches the caller", async () => {
+  const context = new MessageContext();
+  const failure = new Error("substream unavailable");
+  const fn = await makeInvokeAnalyticsSubstream(
+    context,
+    undefined as never,
+    undefined as never,
+    new InvokeAnalyticsSubstreamDependencies({ consume: () => Promise.reject(failure) })
+  );
+  const collected: AnalyticsResult[] = [];
+  await assert.rejects(
+    async () =>
+      fn.map(
+        context,
+        undefined as never,
+        { key: "substream", value: 7, kind: "input" },
+        new FunctionCollector((_context, actual) => {
+          collected.push(actual);
+        })
+      ),
+    (error: unknown) => error === failure
+  );
+  assert.deepEqual(collected, []);
 });

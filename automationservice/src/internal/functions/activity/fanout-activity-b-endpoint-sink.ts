@@ -4,14 +4,16 @@ import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/co
 import type {
   MessageContext,
   ServiceEnvironment,
-  Stream,
-  StreamContext
+  Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasink/temporal";
 
 export type FanoutActivityBEndpointSinkHandlerState = undefined;
 
-/** Implement FanoutActivityBEndpointSink. */
+/**
+ * Run Activity B for its fan-out branch and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class FanoutActivityBEndpointSink implements TemporalEndpointHandler<
   FanoutActivityBEndpointSinkHandlerState,
   string
@@ -42,14 +44,16 @@ export class FanoutActivityBEndpointSink implements TemporalEndpointHandler<
   }
 }
 
-/** Construct FanoutActivityBEndpointSink once while the service graph is initialized. */
 export class FanoutActivityBEndpointSinkDependencies {}
 
-export async function makeFanoutActivityBEndpointSink(
+/** Construct FanoutActivityBEndpointSink once while the service graph is initialized. */
+export function makeFanoutActivityBEndpointSink(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: FanoutActivityBEndpointSinkDependencies | undefined
 ): Promise<FanoutActivityBEndpointSink> {
-  return new FanoutActivityBEndpointSink();
+  return new Promise((resolve) => {
+    resolve(new FanoutActivityBEndpointSink());
+  });
 }

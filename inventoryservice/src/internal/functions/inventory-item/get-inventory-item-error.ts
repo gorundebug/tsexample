@@ -12,8 +12,12 @@ import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 import type { OrderItemResult } from "@gorundebug/model";
 import type { InventoryFailure } from "../../types/inventory-failure.js";
 
-/** When inventory processing fails, return an OUT_OF_STOCK result with no available quantity.
-Preserve the order and item identity and requested quantity, and record the failure. */
+/**
+ * When inventory processing fails, return an OUT_OF_STOCK result with the available quantity
+ * reported by the inventory check.
+ * Preserve the order and item identity, requested quantity and unit price, and add the message
+ * that inventory is out of stock.
+ */
 export class GetInventoryItemError implements MapFunction<InventoryFailure, OrderItemResult> {
   public map(
     context: MessageContext,
@@ -39,7 +43,7 @@ export class GetInventoryItemError implements MapFunction<InventoryFailure, Orde
 /** Construct GetInventoryItemError asynchronously while the service graph is initialized. */
 export class GetInventoryItemErrorDependencies {}
 
-export async function makeGetInventoryItemError(
+export function makeGetInventoryItemError(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -47,5 +51,7 @@ export async function makeGetInventoryItemError(
 ): Promise<GetInventoryItemError> {
   void context;
   void environment;
-  return new GetInventoryItemError();
+  return new Promise((resolve) => {
+    resolve(new GetInventoryItemError());
+  });
 }

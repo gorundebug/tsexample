@@ -11,7 +11,7 @@ void test("Preserves the input and projects its correlation key", async () => {
   const collected: KeyValue<string, AnalyticsEvent>[] = [];
   await new KeyPaymentsForMultiJoin().keyBy(
     context,
-    undefined!,
+    undefined as never,
     value,
     new FunctionCollector((actualContext, result) => {
       assert.equal(actualContext, context);

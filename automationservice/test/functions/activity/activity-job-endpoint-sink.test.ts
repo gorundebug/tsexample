@@ -6,8 +6,8 @@ import { ActivityJobEndpointSink } from "#internal/functions/activity/activity-j
 void test("Correlates durable invocation with stream identity", async () => {
   const fn = new ActivityJobEndpointSink();
   const context = new MessageContext().withStreamId("job-1");
-  const state = await fn.beginRequest(context, undefined!);
-  assert.equal(fn.getMessageId(context, undefined!, state, "payload"), "job-1");
-  assert.equal(fn.getMessageId(new MessageContext(), undefined!, state, "payload"), "");
-  await fn.endRequest(context, undefined!, undefined, state);
+  await fn.beginRequest(context, undefined as never);
+  assert.equal(fn.getMessageId(context, undefined as never, undefined, "payload"), "job-1");
+  assert.equal(fn.getMessageId(new MessageContext(), undefined as never, undefined, "payload"), "");
+  await fn.endRequest(context, undefined as never, undefined, undefined);
 });

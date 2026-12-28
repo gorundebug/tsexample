@@ -18,7 +18,10 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type AnalyticsShipmentsSourceHandlerState = undefined;
 
-/** Produce a deterministic shipment analytics event for the canonical multi-way join example. */
+/**
+ * Produce two shipment analytics events for the multi-way join example: key high-value with
+ * value 30 and key standard with value 3.
+ */
 export class AnalyticsShipmentsSource
   implements
     DataProducer<AnalyticsEvent>,
@@ -86,11 +89,13 @@ export class AnalyticsShipmentsSource
 /** Construct AnalyticsShipmentsSource asynchronously while the service graph is initialized. */
 export class AnalyticsShipmentsSourceDependencies {}
 
-export async function makeAnalyticsShipmentsSource(
+export function makeAnalyticsShipmentsSource(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: AnalyticsShipmentsSourceDependencies | undefined
 ): Promise<AnalyticsShipmentsSource> {
-  return new AnalyticsShipmentsSource();
+  return new Promise((resolve) => {
+    resolve(new AnalyticsShipmentsSource());
+  });
 }

@@ -349,7 +349,7 @@ const DEFAULT_CONFIG = {
       yPos: 500
     },
     observeFanOutActivityB: {
-      functionDescription: "Observe the typed result returned by the Activity B fan-out branch.\n",
+      functionDescription: "Pass the result of the Activity B fan-out branch through unchanged.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ObserveFanoutActivityB",
@@ -365,7 +365,7 @@ const DEFAULT_CONFIG = {
       yPos: 793
     },
     observeFanOutActivityC: {
-      functionDescription: "Observe the typed result returned by the Activity C fan-out branch.\n",
+      functionDescription: "Pass the result of the Activity C fan-out branch through unchanged.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ObserveFanoutActivityC",
@@ -399,7 +399,7 @@ const DEFAULT_CONFIG = {
     },
     processActivityJob: {
       functionDescription:
-        "Record Activity progress with DurableCallHeartbeat and return the processed job result.\n",
+        "Record Activity progress with DurableCallHeartbeat, using the value processing: followed by the job. Return the job prefixed with activity:processed:\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessActivityJob",
@@ -415,7 +415,8 @@ const DEFAULT_CONFIG = {
       yPos: 350
     },
     processFanOutActivityA: {
-      functionDescription: "Return Activity A's typed result before the Workflow Split.\n",
+      functionDescription:
+        "Return the job prefixed with fanout:a: before the Workflow splits into two branches.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessFanoutActivityA",
@@ -431,7 +432,7 @@ const DEFAULT_CONFIG = {
       yPos: 819
     },
     processFanOutActivityB: {
-      functionDescription: "Return Activity B's typed fan-out result.\n",
+      functionDescription: "Return the job prefixed with fanout:b: as the result of Activity B.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessFanoutActivityB",
@@ -447,7 +448,7 @@ const DEFAULT_CONFIG = {
       yPos: 1001
     },
     processFanOutActivityC: {
-      functionDescription: "Return Activity C's typed fan-out result.\n",
+      functionDescription: "Return the job prefixed with fanout:c: as the result of Activity C.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessFanoutActivityC",
@@ -463,7 +464,8 @@ const DEFAULT_CONFIG = {
       yPos: 1493
     },
     processScheduledActivity: {
-      functionDescription: "Return the visible result of one scheduled Activity execution.\n",
+      functionDescription:
+        "Record Activity progress with DurableCallHeartbeat, using the value processing: followed by the job. Return the job prefixed with activity:processed:\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessScheduledActivity",
@@ -479,7 +481,7 @@ const DEFAULT_CONFIG = {
       yPos: 655
     },
     processScheduledWorkflow: {
-      functionDescription: "Return the visible result of one scheduled Workflow execution.\n",
+      functionDescription: "Return the scheduled Workflow job prefixed with workflow:processed:\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessScheduledWorkflow",
@@ -495,7 +497,8 @@ const DEFAULT_CONFIG = {
       yPos: 856
     },
     processSequentialActivityA: {
-      functionDescription: "Return sequential Activity A's typed result to its Temporal sink.\n",
+      functionDescription:
+        "Return the job prefixed with sequential:a: as the result of Activity A.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessSequentialActivityA",
@@ -511,7 +514,8 @@ const DEFAULT_CONFIG = {
       yPos: 486
     },
     processSequentialActivityB: {
-      functionDescription: "Return sequential Activity B's typed result to its Temporal sink.\n",
+      functionDescription:
+        "Return the job prefixed with sequential:b: as the result of Activity B.\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessSequentialActivityB",
@@ -527,7 +531,8 @@ const DEFAULT_CONFIG = {
       yPos: 660
     },
     processWorkflowJob: {
-      functionDescription: "Continue the Workflow as new once, then return its final result.\n",
+      functionDescription:
+        "Continue the Workflow as new once with the job prefixed with continued: and then return the job without this prefix, prefixed with workflow:processed:\n",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "ProcessWorkflowJob",
@@ -697,7 +702,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run one automation job as an on-demand Temporal Activity and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "ActivityJobEndpoint",
       functionPackage: "activity",
@@ -720,7 +726,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run Activity A before the Workflow splits into two branches and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "FanoutActivityAEndpoint",
       functionPackage: "activity",
@@ -743,7 +750,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run Activity B for its fan-out branch and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "FanoutActivityBEndpoint",
       functionPackage: "activity",
@@ -766,7 +774,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run Activity C for its fan-out branch and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "FanoutActivityCEndpoint",
       functionPackage: "activity",
@@ -787,7 +796,8 @@ const DEFAULT_CONFIG = {
     },
     fanOutWorkflowJob: {
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Start one automation job as a fan-out Temporal Workflow, which returns no result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "FanoutWorkflowJobEndpoint",
       functionPackage: "workflow",
@@ -809,7 +819,8 @@ const DEFAULT_CONFIG = {
     },
     localSchedule: {
       enabled: true,
-      functionDescription: "Create a job message identifying the local scheduled firing.\n",
+      functionDescription:
+        "Create a job message for the local scheduled firing: the word local, the schedule ID and the trigger ID, joined by colons.\n",
       functionInitializerGroup: "",
       functionName: "LocalSchedule",
       functionPackage: "cron",
@@ -827,7 +838,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run sequential Activity A for one Workflow job and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "SequentialActivityAEndpoint",
       functionPackage: "activity",
@@ -850,7 +862,8 @@ const DEFAULT_CONFIG = {
       activityHeartbeatTimeout: 5000,
       activityStartToCloseTimeout: 30000,
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run sequential Activity B on the result of Activity A and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "SequentialActivityBEndpoint",
       functionPackage: "activity",
@@ -874,7 +887,7 @@ const DEFAULT_CONFIG = {
       activityStartToCloseTimeout: 30000,
       enabled: true,
       functionDescription:
-        "Create an Activity job message identifying the durable scheduled firing.\n",
+        "Record a heartbeat with the value scheduled: followed by the trigger ID, then create a job message for the durable scheduled firing: scheduled-activity, the schedule ID and the trigger ID, joined by colons.\n",
       functionInitializerGroup: "",
       functionName: "TemporalActivitySchedule",
       functionPackage: "activity",
@@ -896,7 +909,7 @@ const DEFAULT_CONFIG = {
     temporalWorkflowSchedule: {
       enabled: true,
       functionDescription:
-        "Create a Workflow job message identifying the durable scheduled firing.\n",
+        "Create a job message for the durable scheduled firing: scheduled-workflow, the schedule ID and the trigger ID, joined by colons.\n",
       functionInitializerGroup: "",
       functionName: "TemporalWorkflowSchedule",
       functionPackage: "workflow",
@@ -918,7 +931,8 @@ const DEFAULT_CONFIG = {
     },
     workflowJob: {
       enabled: true,
-      functionDescription: "",
+      functionDescription:
+        "Run one automation job as an on-demand Temporal Workflow and return its result.\nUse the stream ID as the job identity and pass the job through unchanged.\n",
       functionInitializerGroup: "",
       functionName: "WorkflowJobEndpoint",
       functionPackage: "workflow",

@@ -12,8 +12,10 @@ import type { FlatMapFunction } from "@gorundebug/tsservicelib/transformation";
 import type { Order } from "#internal/types/index.generated.js";
 import type { OrderItem } from "@gorundebug/model";
 
-/** Emit every order item independently for inventory processing.
-Preserve each item's data and assign the parent order ID. */
+/**
+ * Emit every order item independently for inventory processing.
+ * Preserve each item's data and assign the parent order ID.
+ */
 export class ProcessOrderItems implements FlatMapFunction<Order, OrderItem> {
   public async flatMap(
     context: MessageContext,
@@ -27,14 +29,16 @@ export class ProcessOrderItems implements FlatMapFunction<Order, OrderItem> {
   }
 }
 
-/** Construct ProcessOrderItems once while the service graph is initialized. */
 export class ProcessOrderItemsDependencies {}
 
-export async function makeProcessOrderItems(
+/** Construct ProcessOrderItems once while the service graph is initialized. */
+export function makeProcessOrderItems(
   _context: MessageContext,
   _config: FlatMapStreamConfig,
   _environment: ServiceEnvironment,
   _dependencies: ProcessOrderItemsDependencies | undefined
 ): Promise<ProcessOrderItems> {
-  return new ProcessOrderItems();
+  return new Promise((resolve) => {
+    resolve(new ProcessOrderItems());
+  });
 }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  DurableCallContext,
   MessageContext,
   ScheduleBackend,
   makeScheduleTrigger
@@ -21,11 +22,17 @@ void test("TemporalActivityScheduleSource converts the trigger to an Activity in
     ScheduleBackend.Temporal
   );
 
-  const context = new MessageContext(t.signal);
+  const heartbeats: unknown[] = [];
+  const context = new MessageContext(t.signal).withDurableCallContext(
+    new DurableCallContext("activity-1", "Activity", {
+      heartbeat: (value) => heartbeats.push(value)
+    })
+  );
   const sc = makeTestStreamContext<string, string, Error>(collected, []);
   const begun = function_.beginRequest(context, sc);
   await function_.consumeMessage(begun.context, sc, begun.state, trigger);
   function_.endRequest(begun.context, sc, undefined, begun.state);
 
+  assert.deepEqual(heartbeats, [`scheduled:${trigger.triggerId}`]);
   assert.deepEqual(collected, [`scheduled-activity:activity-schedule:${trigger.triggerId}`]);
 });

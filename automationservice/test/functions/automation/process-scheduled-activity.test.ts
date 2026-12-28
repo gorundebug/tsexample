@@ -17,7 +17,7 @@ void test("Records heartbeat and emits processed result", async () => {
   );
   await new ProcessScheduledActivity().map(
     context,
-    undefined!,
+    undefined as never,
     "job-1",
     new FunctionCollector((actualContext, value) => {
       assert.equal(actualContext, context);

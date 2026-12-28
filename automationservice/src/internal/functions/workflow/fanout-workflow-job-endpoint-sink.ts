@@ -4,14 +4,16 @@ import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/co
 import type {
   MessageContext,
   ServiceEnvironment,
-  Stream,
-  StreamContext
+  Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasink/temporal";
 
 export type FanoutWorkflowJobEndpointSinkHandlerState = undefined;
 
-/** Implement FanoutWorkflowJobEndpointSink. */
+/**
+ * Start one automation job as a fan-out Temporal Workflow, which returns no result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class FanoutWorkflowJobEndpointSink implements TemporalEndpointHandler<
   FanoutWorkflowJobEndpointSinkHandlerState,
   string
@@ -42,14 +44,16 @@ export class FanoutWorkflowJobEndpointSink implements TemporalEndpointHandler<
   }
 }
 
-/** Construct FanoutWorkflowJobEndpointSink once while the service graph is initialized. */
 export class FanoutWorkflowJobEndpointSinkDependencies {}
 
-export async function makeFanoutWorkflowJobEndpointSink(
+/** Construct FanoutWorkflowJobEndpointSink once while the service graph is initialized. */
+export function makeFanoutWorkflowJobEndpointSink(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: FanoutWorkflowJobEndpointSinkDependencies | undefined
 ): Promise<FanoutWorkflowJobEndpointSink> {
-  return new FanoutWorkflowJobEndpointSink();
+  return new Promise((resolve) => {
+    resolve(new FanoutWorkflowJobEndpointSink());
+  });
 }

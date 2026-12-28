@@ -10,7 +10,10 @@ import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasourc
 
 export type SequentialActivityBEndpointSourceHandlerState = undefined;
 
-/** Implement SequentialActivityBEndpointSource. */
+/**
+ * Run sequential Activity B on the result of Activity A and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class SequentialActivityBEndpointSource implements TemporalEndpointHandler<
   SequentialActivityBEndpointSourceHandlerState,
   string,
@@ -45,14 +48,16 @@ export class SequentialActivityBEndpointSource implements TemporalEndpointHandle
   ): void {}
 }
 
-/** Construct SequentialActivityBEndpointSource once while the service graph is initialized. */
 export class SequentialActivityBEndpointSourceDependencies {}
 
-export async function makeSequentialActivityBEndpointSource(
+/** Construct SequentialActivityBEndpointSource once while the service graph is initialized. */
+export function makeSequentialActivityBEndpointSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: SequentialActivityBEndpointSourceDependencies | undefined
 ): Promise<SequentialActivityBEndpointSource> {
-  return new SequentialActivityBEndpointSource();
+  return new Promise((resolve) => {
+    resolve(new SequentialActivityBEndpointSource());
+  });
 }

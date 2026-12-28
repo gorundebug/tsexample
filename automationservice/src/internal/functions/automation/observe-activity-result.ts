@@ -21,10 +21,10 @@ export class ObserveActivityResult implements MapFunction<string, string> {
   }
 }
 
-/** Construct ObserveActivityResult once while the service graph is initialized. */
 export class ObserveActivityResultDependencies {}
 
-export async function makeObserveActivityResult(
+/** Construct ObserveActivityResult once while the service graph is initialized. */
+export function makeObserveActivityResult(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeObserveActivityResult(
 ): Promise<ObserveActivityResult> {
   void context;
   void environment;
-
-  return new ObserveActivityResult();
+  return new Promise((resolve) => {
+    resolve(new ObserveActivityResult());
+  });
 }

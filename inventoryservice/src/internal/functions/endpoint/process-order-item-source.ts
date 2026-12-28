@@ -22,9 +22,13 @@ import { create } from "@bufbuild/protobuf";
 
 export type ProcessOrderItemSourceHandlerState = undefined;
 
-/** Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
-Return the available quantity, reservation outcome, and status. The caller combines this response with the original identity, requested quantity, and unit price.
-If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with the failure message. */
+/**
+ * Reserve inventory for one order item using its order ID, item ID, SKU, and quantity.
+ * Return the available quantity, reservation outcome, and status. The caller combines this
+ * response with the original identity, requested quantity, and unit price.
+ * If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR result with
+ * the failure message.
+ */
 export class ProcessOrderItemSource implements GrpcSourceEndpointHandler<
   ProcessOrderItemSourceHandlerState,
   ProcessOrderItemRequest,
@@ -101,14 +105,16 @@ export class ProcessOrderItemSource implements GrpcSourceEndpointHandler<
   }
 }
 
-/** Construct ProcessOrderItemSource once while the service graph is initialized. */
 export class ProcessOrderItemSourceDependencies {}
 
-export async function makeProcessOrderItemSource(
+/** Construct ProcessOrderItemSource once while the service graph is initialized. */
+export function makeProcessOrderItemSource(
   _context: MessageContext,
   _config: GrpcEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: ProcessOrderItemSourceDependencies | undefined
 ): Promise<ProcessOrderItemSource> {
-  return new ProcessOrderItemSource();
+  return new Promise((resolve) => {
+    resolve(new ProcessOrderItemSource());
+  });
 }

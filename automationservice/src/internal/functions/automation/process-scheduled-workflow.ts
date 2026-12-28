@@ -9,7 +9,7 @@ import type {
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
-/** Return the visible result of one scheduled Workflow execution. */
+/** Return the scheduled Workflow job prefixed with workflow:processed: */
 export class ProcessScheduledWorkflow implements MapFunction<string, string> {
   public map(
     context: MessageContext,
@@ -21,10 +21,10 @@ export class ProcessScheduledWorkflow implements MapFunction<string, string> {
   }
 }
 
-/** Construct ProcessScheduledWorkflow once while the service graph is initialized. */
 export class ProcessScheduledWorkflowDependencies {}
 
-export async function makeProcessScheduledWorkflow(
+/** Construct ProcessScheduledWorkflow once while the service graph is initialized. */
+export function makeProcessScheduledWorkflow(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeProcessScheduledWorkflow(
 ): Promise<ProcessScheduledWorkflow> {
   void context;
   void environment;
-
-  return new ProcessScheduledWorkflow();
+  return new Promise((resolve) => {
+    resolve(new ProcessScheduledWorkflow());
+  });
 }

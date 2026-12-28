@@ -42,7 +42,7 @@ export class InvokeAnalyticsSubstreamDependencies {
   ) {}
 }
 
-export async function makeInvokeAnalyticsSubstream(
+export function makeInvokeAnalyticsSubstream(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -50,8 +50,10 @@ export async function makeInvokeAnalyticsSubstream(
 ): Promise<InvokeAnalyticsSubstream> {
   void context;
   void environment;
-  if (dependencies?.analyzeAnalyticsSubstream === undefined) {
-    throw new Error("analytics SubStream is required");
-  }
-  return new InvokeAnalyticsSubstream(dependencies.analyzeAnalyticsSubstream);
+  return new Promise((resolve) => {
+    if (dependencies?.analyzeAnalyticsSubstream === undefined) {
+      throw new Error("analytics SubStream is required");
+    }
+    resolve(new InvokeAnalyticsSubstream(dependencies.analyzeAnalyticsSubstream));
+  });
 }

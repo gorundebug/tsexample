@@ -10,7 +10,10 @@ import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasourc
 
 export type FanoutActivityAEndpointSourceHandlerState = undefined;
 
-/** Implement FanoutActivityAEndpointSource. */
+/**
+ * Run Activity A before the Workflow splits into two branches and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class FanoutActivityAEndpointSource implements TemporalEndpointHandler<
   FanoutActivityAEndpointSourceHandlerState,
   string,
@@ -45,14 +48,16 @@ export class FanoutActivityAEndpointSource implements TemporalEndpointHandler<
   ): void {}
 }
 
-/** Construct FanoutActivityAEndpointSource once while the service graph is initialized. */
 export class FanoutActivityAEndpointSourceDependencies {}
 
-export async function makeFanoutActivityAEndpointSource(
+/** Construct FanoutActivityAEndpointSource once while the service graph is initialized. */
+export function makeFanoutActivityAEndpointSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: FanoutActivityAEndpointSourceDependencies | undefined
 ): Promise<FanoutActivityAEndpointSource> {
-  return new FanoutActivityAEndpointSource();
+  return new Promise((resolve) => {
+    resolve(new FanoutActivityAEndpointSource());
+  });
 }

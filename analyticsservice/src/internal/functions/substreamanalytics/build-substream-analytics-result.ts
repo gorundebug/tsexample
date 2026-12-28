@@ -11,7 +11,10 @@ import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.generated.js";
 
-/** Transform one callable SubStream input into its analytics result. */
+/**
+ * Return a substream analytics result that keeps the event key and has twice the event value as
+ * its total.
+ */
 export class BuildSubstreamAnalyticsResult implements MapFunction<AnalyticsEvent, AnalyticsResult> {
   public map(
     context: MessageContext,
@@ -31,7 +34,7 @@ export class BuildSubstreamAnalyticsResult implements MapFunction<AnalyticsEvent
 /** Construct BuildSubstreamAnalyticsResult asynchronously while the service graph is initialized. */
 export class BuildSubstreamAnalyticsResultDependencies {}
 
-export async function makeBuildSubstreamAnalyticsResult(
+export function makeBuildSubstreamAnalyticsResult(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -39,5 +42,7 @@ export async function makeBuildSubstreamAnalyticsResult(
 ): Promise<BuildSubstreamAnalyticsResult> {
   void context;
   void environment;
-  return new BuildSubstreamAnalyticsResult();
+  return new Promise((resolve) => {
+    resolve(new BuildSubstreamAnalyticsResult());
+  });
 }

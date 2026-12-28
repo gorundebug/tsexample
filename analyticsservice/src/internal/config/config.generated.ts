@@ -218,7 +218,8 @@ const DEFAULT_CONFIG = {
       yPos: -2860
     },
     buildSubstreamAnalyticsResult: {
-      functionDescription: "Transform one callable SubStream input into its analytics result.",
+      functionDescription:
+        "Return a substream analytics result that keeps the event key and has twice the event value as its total.",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "BuildSubstreamAnalyticsResult",
@@ -487,7 +488,7 @@ const DEFAULT_CONFIG = {
     },
     routeAnalyticsResult: {
       functionDescription:
-        "Route high-value analytics results to the first branch and all others to the second branch.",
+        "Route analytics results with a total of at least 50 to the first branch and all others to the second branch.",
       functionInitializerGroup: "",
       functionModule: "",
       functionName: "RouteAnalyticsResult",
@@ -646,7 +647,7 @@ const DEFAULT_CONFIG = {
     analyticsOrders: {
       enabled: true,
       functionDescription:
-        "Produce a deterministic order analytics event for the canonical join examples.",
+        "Produce two order analytics events for the join examples: key high-value with value 10 and key standard with value 1.",
       functionInitializerGroup: "",
       functionName: "AnalyticsOrders",
       functionPackage: "endpoint",
@@ -658,7 +659,7 @@ const DEFAULT_CONFIG = {
     analyticsPayments: {
       enabled: true,
       functionDescription:
-        "Produce a deterministic payment analytics event for the canonical join examples.",
+        "Produce two payment analytics events for the join examples: key high-value with value 20 and key standard with value 2.",
       functionInitializerGroup: "",
       functionName: "AnalyticsPayments",
       functionPackage: "endpoint",
@@ -670,7 +671,7 @@ const DEFAULT_CONFIG = {
     analyticsSchedule: {
       enabled: true,
       functionDescription:
-        "Create an analytics job message identifying the local scheduled firing.\n",
+        "Create an analytics job message for the local scheduled firing: the word analytics, the schedule ID and the trigger ID, joined by colons.\n",
       functionInitializerGroup: "",
       functionName: "AnalyticsSchedule",
       functionPackage: "cron",
@@ -687,7 +688,7 @@ const DEFAULT_CONFIG = {
     analyticsShipments: {
       enabled: true,
       functionDescription:
-        "Produce a deterministic shipment analytics event for the canonical multi-way join example.",
+        "Produce two shipment analytics events for the multi-way join example: key high-value with value 30 and key standard with value 3.",
       functionInitializerGroup: "",
       functionName: "AnalyticsShipments",
       functionPackage: "endpoint",
@@ -699,7 +700,7 @@ const DEFAULT_CONFIG = {
     cycleAnalyticsInput: {
       enabled: true,
       functionDescription:
-        "Produce one deterministic analytics event that exercises the finite feedback cycle.",
+        "Produce one analytics event with key cycle and value 0 that starts the finite feedback cycle.",
       functionInitializerGroup: "",
       functionName: "CycleAnalyticsInput",
       functionPackage: "endpoint",
@@ -711,7 +712,7 @@ const DEFAULT_CONFIG = {
     cycleAnalyticsResult: {
       enabled: true,
       functionDescription:
-        "Validate the terminal event emitted after three passes through the feedback cycle.",
+        "Accept only the terminal event of the feedback cycle, with key cycle and value 3; return an error for any other event.",
       functionInitializerGroup: "",
       functionName: "CycleAnalyticsResult",
       functionPackage: "endpoint",
@@ -722,7 +723,8 @@ const DEFAULT_CONFIG = {
     },
     highValueAnalytics: {
       enabled: true,
-      functionDescription: "Validate analytics results routed to the high-value Case branch.",
+      functionDescription:
+        "Accept only the multi-way join result with key high-value and total 60; return an error for any other result.",
       functionInitializerGroup: "",
       functionName: "HighValueAnalytics",
       functionPackage: "endpoint",
@@ -733,7 +735,8 @@ const DEFAULT_CONFIG = {
     },
     joinedAnalytics: {
       enabled: true,
-      functionDescription: "Validate the result of the two-way analytics join.",
+      functionDescription:
+        "Accept only the two-way join results with key high-value and total 30 or key standard and total 3; return an error for any other result.",
       functionInitializerGroup: "",
       functionName: "JoinedAnalytics",
       functionPackage: "endpoint",
@@ -761,7 +764,8 @@ const DEFAULT_CONFIG = {
     },
     standardAnalytics: {
       enabled: true,
-      functionDescription: "Validate analytics results routed to the standard Case branch.",
+      functionDescription:
+        "Accept only the multi-way join result with key standard and total 6; return an error for any other result.",
       functionInitializerGroup: "",
       functionName: "StandardAnalytics",
       functionPackage: "endpoint",
@@ -773,7 +777,7 @@ const DEFAULT_CONFIG = {
     substreamAnalyticsInput: {
       enabled: true,
       functionDescription:
-        "Produce one deterministic analytics event that invokes the service-local SubStream example.",
+        "Produce one analytics event with key substream and value 7 for the service-local SubStream example.",
       functionInitializerGroup: "",
       functionName: "SubstreamAnalyticsInput",
       functionPackage: "endpoint",
@@ -784,7 +788,8 @@ const DEFAULT_CONFIG = {
     },
     substreamAnalyticsResult: {
       enabled: true,
-      functionDescription: "Validate the result returned by the service-local SubStream example.",
+      functionDescription:
+        "Accept only the SubStream result with key substream and total 14; return an error for any other result.",
       functionInitializerGroup: "",
       functionName: "SubstreamAnalyticsResult",
       functionPackage: "endpoint",

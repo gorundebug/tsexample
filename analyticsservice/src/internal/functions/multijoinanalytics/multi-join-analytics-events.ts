@@ -3,10 +3,12 @@ import type { MultiJoinStreamConfig } from "@gorundebug/tsservicelib/runtime/con
 
 import type {
   Collector,
+  Logger,
   MessageContext,
   ServiceEnvironment,
   Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
+import { err } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MultiJoinFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { AnalyticsEvent, AnalyticsResult } from "#internal/types/index.generated.js";
@@ -17,6 +19,12 @@ export class MultiJoinAnalyticsEvents implements MultiJoinFunction<
   AnalyticsEvent,
   AnalyticsResult
 > {
+  readonly #logger: Logger;
+
+  public constructor(logger: Logger) {
+    this.#logger = logger;
+  }
+
   public async multiJoin(
     context: MessageContext,
     _stream: Stream,
@@ -25,11 +33,15 @@ export class MultiJoinAnalyticsEvents implements MultiJoinFunction<
     out: Collector<AnalyticsResult>,
     error: Error | undefined
   ): Promise<boolean> {
-    if (error !== undefined) return false;
-    if (values.length !== 3 || values.some((group) => group.length === 0)) return false;
-    const order = values[0]![0] as Readonly<AnalyticsEvent>;
-    const payment = values[1]![0] as Readonly<AnalyticsEvent>;
-    const shipment = values[2]![0] as Readonly<AnalyticsEvent>;
+    if (error !== undefined) {
+      this.#logger.error(context, "join of analytics events failed", err(error));
+      return false;
+    }
+    if (values.length !== 3) return false;
+    const order = values[0][0];
+    const payment = values[1]?.[0] as Readonly<AnalyticsEvent> | undefined;
+    const shipment = values[2]?.[0] as Readonly<AnalyticsEvent> | undefined;
+    if (order === undefined || payment === undefined || shipment === undefined) return false;
     await out.out(context, {
       key,
       total: order.value + payment.value + shipment.value,
@@ -42,13 +54,14 @@ export class MultiJoinAnalyticsEvents implements MultiJoinFunction<
 /** Construct MultiJoinAnalyticsEvents asynchronously while the service graph is initialized. */
 export class MultiJoinAnalyticsEventsDependencies {}
 
-export async function makeMultiJoinAnalyticsEvents(
+export function makeMultiJoinAnalyticsEvents(
   context: MessageContext,
   _config: MultiJoinStreamConfig,
   environment: ServiceEnvironment,
   _dependencies: MultiJoinAnalyticsEventsDependencies | undefined
 ): Promise<MultiJoinAnalyticsEvents> {
   void context;
-  void environment;
-  return new MultiJoinAnalyticsEvents();
+  return new Promise((resolve) => {
+    resolve(new MultiJoinAnalyticsEvents(environment.log()));
+  });
 }

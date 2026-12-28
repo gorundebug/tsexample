@@ -18,7 +18,10 @@ import type { AnalyticsEvent } from "#internal/types/index.generated.js";
 
 export type AnalyticsOrdersSourceHandlerState = undefined;
 
-/** Produce a deterministic order analytics event for the canonical join examples. */
+/**
+ * Produce two order analytics events for the join examples: key high-value with value 10 and key
+ * standard with value 1.
+ */
 export class AnalyticsOrdersSource
   implements
     DataProducer<AnalyticsEvent>,
@@ -86,11 +89,13 @@ export class AnalyticsOrdersSource
 /** Construct AnalyticsOrdersSource asynchronously while the service graph is initialized. */
 export class AnalyticsOrdersSourceDependencies {}
 
-export async function makeAnalyticsOrdersSource(
+export function makeAnalyticsOrdersSource(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: AnalyticsOrdersSourceDependencies | undefined
 ): Promise<AnalyticsOrdersSource> {
-  return new AnalyticsOrdersSource();
+  return new Promise((resolve) => {
+    resolve(new AnalyticsOrdersSource());
+  });
 }

@@ -18,21 +18,21 @@ void test("ProcessWorkflowJob continues once and returns its final result", asyn
   });
   const first = new MessageContext().withDurableCallContext(
     new DurableCallContext("workflow-1", "Workflow", {
-      timer: async () => {}
+      timer: () => Promise.resolve()
     })
   );
 
   await assert.rejects(
-    function_.map(first, undefined!, "job-1", collector),
+    function_.map(first, undefined as never, "job-1", collector),
     (error: unknown) =>
       error instanceof TemporalContinueAsNewRequest && error.nextInput === "continued:job-1"
   );
 
   const second = new MessageContext().withDurableCallContext(
     new DurableCallContext("workflow-2", "Workflow", {
-      timer: async () => {}
+      timer: () => Promise.resolve()
     })
   );
-  await function_.map(second, undefined!, "sequential:b:sequential:a:continued:job-1", collector);
+  await function_.map(second, undefined as never, "sequential:b:sequential:a:continued:job-1", collector);
   assert.deepEqual(collected, ["workflow:processed:sequential:b:sequential:a:job-1"]);
 });

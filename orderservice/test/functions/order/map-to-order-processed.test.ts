@@ -62,3 +62,52 @@ void test("MapToOrderProcessed preserves state and counts reserved items", async
     }
   ]);
 });
+
+async function eventOf(status: string, itemIds: readonly string[]): Promise<OrderProcessed> {
+  const events: OrderProcessed[] = [];
+  await new MapToOrderProcessed().map(
+    new MessageContext(),
+    new TestStream(),
+    {
+      orderId: "order-1",
+      status,
+      processedAt: new Date("2026-08-16T12:30:00.000Z"),
+      totalAmount: 0,
+      confirmedItems: itemIds.map((itemId) => ({
+        orderId: "order-1",
+        itemId,
+        sku: "SKU-001",
+        requestedQty: 1,
+        availableQty: 1,
+        reserved: true,
+        status: "CONFIRMED",
+        unitPrice: 5,
+        error: ""
+      }))
+    },
+    new FunctionCollector((_context, value) => {
+      events.push(value);
+    })
+  );
+  const event = events.at(0);
+  assert.ok(event !== undefined);
+  assert.equal(events.length, 1);
+  return event;
+}
+
+void test("MapToOrderProcessed keeps the event ID of a confirmed order on replay", async () => {
+  const event = await eventOf("CONFIRMED", ["item-2", "item-1"]);
+  const replay = await eventOf("CONFIRMED", ["item-1", "item-2"]);
+  assert.equal(event.eventId, "7:order-15:items6:item-16:item-2");
+  assert.equal(replay.eventId, event.eventId);
+  assert.equal(event.confirmedItems, 2);
+  assert.equal(event.failureReason, "");
+});
+
+void test("MapToOrderProcessed gives a timeout its own event ID", async () => {
+  const event = await eventOf("TIMED_OUT", []);
+  assert.equal(event.eventId, "7:order-17:timeout");
+  assert.deepEqual(event.processedAt, new Date("2026-08-16T12:30:00.000Z"));
+  assert.equal(event.totalItems, 0);
+  assert.equal(event.failureReason, "TIMED_OUT");
+});

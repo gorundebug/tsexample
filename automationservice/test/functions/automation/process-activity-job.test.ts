@@ -21,7 +21,7 @@ void test("ProcessActivityJob records progress and returns a result", async () =
 
   await function_.map(
     context,
-    undefined!,
+    undefined as never,
     "job-1",
     new FunctionCollector((_context, value) => {
       collected.push(value);

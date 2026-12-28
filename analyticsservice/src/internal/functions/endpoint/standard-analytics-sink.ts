@@ -13,7 +13,10 @@ import type { AnalyticsResult } from "#internal/types/index.generated.js";
 
 export type StandardAnalyticsSinkHandlerState = undefined;
 
-/** Validate and record analytics results routed to the standard Case branch. */
+/**
+ * Accept only the multi-way join result with key standard and total 6; return an error for any
+ * other result.
+ */
 export class StandardAnalyticsSink implements CustomSinkEndpointHandler<
   StandardAnalyticsSinkHandlerState,
   AnalyticsResult,
@@ -49,11 +52,13 @@ export class StandardAnalyticsSink implements CustomSinkEndpointHandler<
 /** Construct StandardAnalyticsSink asynchronously while the service graph is initialized. */
 export class StandardAnalyticsSinkDependencies {}
 
-export async function makeStandardAnalyticsSink(
+export function makeStandardAnalyticsSink(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: StandardAnalyticsSinkDependencies | undefined
 ): Promise<StandardAnalyticsSink> {
-  return new StandardAnalyticsSink();
+  return new Promise((resolve) => {
+    resolve(new StandardAnalyticsSink());
+  });
 }

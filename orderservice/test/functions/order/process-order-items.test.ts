@@ -30,13 +30,10 @@ void test("ProcessOrderItems emits every item with its parent order ID", async (
     })
   );
 
-  assert.deepEqual(
-    items.map((item) => [item.orderId, item.itemId]),
-    [
-      ["order-123", "item-1"],
-      ["order-123", "item-2"]
-    ]
-  );
+  assert.deepEqual(items, [
+    { orderId: "order-123", itemId: "item-1", sku: "SKU-001", quantity: 2, unitPrice: 10 },
+    { orderId: "order-123", itemId: "item-2", sku: "SKU-002", quantity: 1, unitPrice: 5 }
+  ]);
 });
 
 void test("ProcessOrderItems emits nothing for an empty order", async () => {

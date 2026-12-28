@@ -4,14 +4,16 @@ import type { TemporalEndpointConfig } from "@gorundebug/tsservicelib/runtime/co
 import type {
   MessageContext,
   ServiceEnvironment,
-  Stream,
-  StreamContext
+  Stream
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { TemporalEndpointHandler } from "@gorundebug/tsservicelib/datasink/temporal";
 
 export type WorkflowJobEndpointSinkHandlerState = undefined;
 
-/** Implement WorkflowJobEndpointSink. */
+/**
+ * Run one automation job as an on-demand Temporal Workflow and return its result.
+ * Use the stream ID as the job identity and pass the job through unchanged.
+ */
 export class WorkflowJobEndpointSink implements TemporalEndpointHandler<
   WorkflowJobEndpointSinkHandlerState,
   string
@@ -42,14 +44,16 @@ export class WorkflowJobEndpointSink implements TemporalEndpointHandler<
   }
 }
 
-/** Construct WorkflowJobEndpointSink once while the service graph is initialized. */
 export class WorkflowJobEndpointSinkDependencies {}
 
-export async function makeWorkflowJobEndpointSink(
+/** Construct WorkflowJobEndpointSink once while the service graph is initialized. */
+export function makeWorkflowJobEndpointSink(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: WorkflowJobEndpointSinkDependencies | undefined
 ): Promise<WorkflowJobEndpointSink> {
-  return new WorkflowJobEndpointSink();
+  return new Promise((resolve) => {
+    resolve(new WorkflowJobEndpointSink());
+  });
 }

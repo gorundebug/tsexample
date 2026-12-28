@@ -54,7 +54,13 @@ void test("MapOrderItemResultToOrderState maps reserved and rejected items", asy
   assert.ok(rejected !== undefined);
   assert.equal(confirmed.orderId, "order-1");
   assert.equal(confirmed.status, "CONFIRMED");
-  assert.equal(confirmed.confirmedItems.length, 1);
+  assert.deepEqual(
+    confirmed.confirmedItems.map((item) => [item.itemId, item.reserved]),
+    [["item-1", true]]
+  );
   assert.equal(rejected.orderId, "order-2");
   assert.equal(rejected.status, "PARTIALLY_CONFIRMED");
+  for (const state of [confirmed, rejected]) {
+    assert.ok(Math.abs(Date.now() - state.processedAt.getTime()) < 60_000);
+  }
 });

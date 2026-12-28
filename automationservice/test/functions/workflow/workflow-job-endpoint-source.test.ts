@@ -9,9 +9,9 @@ void test("Preserves the request context and payload", async () => {
   const context = new MessageContext();
   const collected: string[] = [];
   const stream = new StreamContext<string, string, Error>(
-    undefined!,
+    undefined as never,
     undefined,
-    undefined!,
+    undefined as never,
     new FunctionCollector((actualContext, value) => {
       assert.equal(actualContext, context);
       collected.push(value);
@@ -20,7 +20,7 @@ void test("Preserves the request context and payload", async () => {
       throw error;
     })
   );
-  const begin = await fn.beginRequest(context, stream);
+  const begin = fn.beginRequest(context, stream);
   assert.equal(begin.context, context);
   await fn.consumeMessage(begin.context, stream, begin.state, "job-1");
   assert.deepEqual(collected, ["job-1"]);

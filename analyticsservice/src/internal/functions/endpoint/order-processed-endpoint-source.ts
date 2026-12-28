@@ -16,9 +16,14 @@ import type { OrderProcessed } from "@gorundebug/model";
 
 export type OrderProcessedEndpointSourceHandlerState = undefined;
 
-/** Exchange OrderProcessed events keyed by order ID.
-Producers include the final status, processing time, total and confirmed item counts, and a failure reason for unsuccessful orders.
-Consumers decode the event and mark its Kafka message processed only after the pipeline handles it successfully. */
+/**
+ * Exchange at-least-once OrderProcessed events keyed by order ID for partitioning. Include a
+ * stable event ID so consumers can recognize redelivery of the same result.
+ * Producers include the final status, processing time, total and confirmed item counts, and a
+ * failure reason for unsuccessful orders.
+ * Consumers decode the event and mark its Kafka message processed only after the pipeline
+ * handles it successfully.
+ */
 export class OrderProcessedEndpointSource implements KafkaSourceEndpointHandler<
   OrderProcessedEndpointSourceHandlerState,
   OrderProcessed,
@@ -144,14 +149,16 @@ function requiredDate(value: Record<string, unknown>, name: string): Date {
   return date;
 }
 
-/** Construct OrderProcessedEndpointSource once while the service graph is initialized. */
 export class OrderProcessedEndpointSourceDependencies {}
 
-export async function makeOrderProcessedEndpointSource(
+/** Construct OrderProcessedEndpointSource once while the service graph is initialized. */
+export function makeOrderProcessedEndpointSource(
   _context: MessageContext,
   _config: KafkaEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: OrderProcessedEndpointSourceDependencies | undefined
 ): Promise<OrderProcessedEndpointSource> {
-  return new OrderProcessedEndpointSource();
+  return new Promise((resolve) => {
+    resolve(new OrderProcessedEndpointSource());
+  });
 }

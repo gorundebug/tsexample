@@ -9,7 +9,7 @@ import type {
 } from "@gorundebug/tsservicelib/runtime/graph";
 import type { MapFunction } from "@gorundebug/tsservicelib/transformation";
 
-/** Return sequential Activity B's typed result to its Temporal sink. */
+/** Return the job prefixed with sequential:b: as the result of Activity B. */
 export class ProcessSequentialActivityB implements MapFunction<string, string> {
   public map(
     context: MessageContext,
@@ -21,10 +21,10 @@ export class ProcessSequentialActivityB implements MapFunction<string, string> {
   }
 }
 
-/** Construct ProcessSequentialActivityB once while the service graph is initialized. */
 export class ProcessSequentialActivityBDependencies {}
 
-export async function makeProcessSequentialActivityB(
+/** Construct ProcessSequentialActivityB once while the service graph is initialized. */
+export function makeProcessSequentialActivityB(
   context: MessageContext,
   _config: MapStreamConfig,
   environment: ServiceEnvironment,
@@ -32,6 +32,7 @@ export async function makeProcessSequentialActivityB(
 ): Promise<ProcessSequentialActivityB> {
   void context;
   void environment;
-
-  return new ProcessSequentialActivityB();
+  return new Promise((resolve) => {
+    resolve(new ProcessSequentialActivityB());
+  });
 }

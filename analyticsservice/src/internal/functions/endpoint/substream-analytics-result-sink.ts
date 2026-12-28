@@ -13,7 +13,10 @@ import type { AnalyticsResult } from "#internal/types/index.generated.js";
 
 export type SubstreamAnalyticsResultSinkHandlerState = undefined;
 
-/** Validate and record the result returned by the service-local SubStream example. */
+/**
+ * Accept only the SubStream result with key substream and total 14; return an error for any
+ * other result.
+ */
 export class SubstreamAnalyticsResultSink implements CustomSinkEndpointHandler<
   SubstreamAnalyticsResultSinkHandlerState,
   AnalyticsResult,
@@ -52,11 +55,13 @@ export class SubstreamAnalyticsResultSink implements CustomSinkEndpointHandler<
 /** Construct SubstreamAnalyticsResultSink asynchronously while the service graph is initialized. */
 export class SubstreamAnalyticsResultSinkDependencies {}
 
-export async function makeSubstreamAnalyticsResultSink(
+export function makeSubstreamAnalyticsResultSink(
   _context: MessageContext,
   _config: CustomEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: SubstreamAnalyticsResultSinkDependencies | undefined
 ): Promise<SubstreamAnalyticsResultSink> {
-  return new SubstreamAnalyticsResultSink();
+  return new Promise((resolve) => {
+    resolve(new SubstreamAnalyticsResultSink());
+  });
 }

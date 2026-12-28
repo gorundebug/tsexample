@@ -12,6 +12,7 @@ import type { ResultContext, Sender } from "@gorundebug/tsservicelib/datasink/gr
 import type { OrderItem, OrderItemResult } from "@gorundebug/model";
 import { ProcessOrderItemSink } from "#internal/functions/endpoint/process-order-item-sink.js";
 import type { OrderState } from "../../../src/internal/types/index.generated.js";
+import { RecordingLogger } from "../../support/logger.js";
 import { makeTestSinkStreamContext } from "../../support/stream.js";
 
 void test("ProcessOrderItemSink sends canonical inventory input and restores caller-owned fields", async () => {
@@ -77,7 +78,12 @@ void test("ProcessOrderItemSink turns transport failure into PROCESSING_ERROR", 
   const function_ = new ProcessOrderItemSink();
   const values: OrderItemResult[] = [];
   const errors: OrderState[] = [];
-  const stream = makeTestSinkStreamContext<OrderItem, OrderItemResult, OrderState>(values, errors);
+  const logger = new RecordingLogger();
+  const stream = makeTestSinkStreamContext<OrderItem, OrderItemResult, OrderState>(
+    values,
+    errors,
+    logger
+  );
   const context = new MessageContext();
   const { state } = function_.beginRequest(context, stream);
   await function_.consumeMessage(
@@ -94,7 +100,8 @@ void test("ProcessOrderItemSink turns transport failure into PROCESSING_ERROR", 
     new RecordingSender(),
     noopResult
   );
-  await function_.endRequest(context, stream, new Error("inventory unavailable"), state);
+  const failure = new Error("inventory unavailable");
+  await function_.endRequest(context, stream, failure, state);
 
   assert.equal(values.length, 1);
   const result = values.at(0);
@@ -102,6 +109,7 @@ void test("ProcessOrderItemSink turns transport failure into PROCESSING_ERROR", 
   assert.equal(result.status, "PROCESSING_ERROR");
   assert.equal(result.error, "inventory unavailable");
   assert.equal(result.unitPrice, 7);
+  assert.deepEqual(logger.errors, [failure]);
 });
 
 class RecordingSender implements Sender<ProcessOrderItemRequest> {

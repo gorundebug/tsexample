@@ -11,7 +11,10 @@ import type {
 
 export type TemporalWorkflowScheduleSourceHandlerState = undefined;
 
-/** Create a Workflow job message identifying the durable scheduled firing. */
+/**
+ * Create a job message for the durable scheduled firing: scheduled-workflow, the schedule ID and
+ * the trigger ID, joined by colons.
+ */
 export class TemporalWorkflowScheduleSource implements ScheduleEndpointFunction<
   TemporalWorkflowScheduleSourceHandlerState,
   string,
@@ -34,18 +37,20 @@ export class TemporalWorkflowScheduleSource implements ScheduleEndpointFunction<
     _context: MessageContext,
     _stream: StreamContext<string, string, Error>,
     _error: Error | undefined,
-    _state: TemporalWorkflowScheduleSourceHandlerState | undefined
+    _state?: TemporalWorkflowScheduleSourceHandlerState
   ): void {}
 }
 
-/** Construct TemporalWorkflowScheduleSource once while the service graph is initialized. */
 export class TemporalWorkflowScheduleSourceDependencies {}
 
-export async function makeTemporalWorkflowScheduleSource(
+/** Construct TemporalWorkflowScheduleSource once while the service graph is initialized. */
+export function makeTemporalWorkflowScheduleSource(
   _context: MessageContext,
   _config: TemporalEndpointConfig,
   _environment: ServiceEnvironment,
   _dependencies: TemporalWorkflowScheduleSourceDependencies | undefined
 ): Promise<TemporalWorkflowScheduleSource> {
-  return new TemporalWorkflowScheduleSource();
+  return new Promise((resolve) => {
+    resolve(new TemporalWorkflowScheduleSource());
+  });
 }

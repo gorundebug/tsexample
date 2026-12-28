@@ -12,8 +12,12 @@ import type { ProcessFunction } from "@gorundebug/tsservicelib/transformation";
 
 import type { OrderProcessed } from "@gorundebug/model";
 
-/** Count distinct result events and forward every delivery.
- * The instance-local FIFO retains 65536 IDs; eviction, restart or partition reassignment may recount older events.
+/**
+ * Count successful and unsuccessful order result events using the event ID to recognize
+ * redelivery, then return every event unchanged for acknowledgement.
+ *
+ * Identities are kept in a local FIFO window of 65536; eviction, restart or partition
+ * reassignment may recount older events.
  */
 export class CountOrderProcessed implements ProcessFunction<OrderProcessed, OrderProcessed, Error> {
   readonly #ordersTotal: Int64CounterVec;
@@ -43,21 +47,23 @@ export class CountOrderProcessed implements ProcessFunction<OrderProcessed, Orde
   }
 }
 
-/** Construct CountOrderProcessed once while the service graph is initialized. */
 export class CountOrderProcessedDependencies {}
 
-export async function makeCountOrderProcessed(
+/** Construct CountOrderProcessed once while the service graph is initialized. */
+export function makeCountOrderProcessed(
   _context: MessageContext,
   _config: ProcessStreamConfig,
   environment: ServiceEnvironment,
   _dependencies: CountOrderProcessedDependencies | undefined
 ): Promise<CountOrderProcessed> {
-  const counter = environment
-    .metrics()
-    .scope("analytics")
-    .counterVec(
-      "orders_total",
-      "Distinct order result events observed by result (recent ID window)"
-    );
-  return new CountOrderProcessed(counter);
+  return new Promise((resolve) => {
+    const counter = environment
+      .metrics()
+      .scope("analytics")
+      .counterVec(
+        "orders_total",
+        "Distinct order result events observed by result (recent ID window)"
+      );
+    resolve(new CountOrderProcessed(counter));
+  });
 }
